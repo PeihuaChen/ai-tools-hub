@@ -1,6 +1,24 @@
 {
-  "total": 221,
+  "total": 222,
   "posts": [
+    {
+      "slug": "github-agent-host-protocol-open-standard-2026",
+      "title": "GitHub 开源 Agent Host Protocol：让 AI Agent 会话跨设备延续的开放标准",
+      "date": "2026-11-30",
+      "category": "AI开发平台",
+      "description": "微软与 GitHub 开源 Agent Host Protocol，让 AI Agent 会话在编辑器、手机与云端同步延续。通道加纯函数 reducer 管理状态，与 MCP、A2A、ANP 各占一层，互为补充。",
+      "keywords": [
+        "Agent Host Protocol",
+        "AHP",
+        "GitHub",
+        "VS Code",
+        "AI Agent 协议"
+      ],
+      "read_time": "12 分钟",
+      "word_count": 7693,
+      "view_count": 0,
+      "created_at": "2026-11-30 09:45:11"
+    },
     {
       "slug": "baidu-ernie-open-source-strategy-2026",
       "title": "从「开源成本最高」到主动开源：百度文心战略转身始末",
