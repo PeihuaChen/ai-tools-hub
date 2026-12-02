@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1160" viewBox="0 0 1080 1160">
+  <rect width="1080" height="1160" fill="#f7f8fa"/>
+  <text x="60" y="92" font-size="60" font-weight="800" fill="#111827">Skill 文件夹的六个藏毒位置</text>
+  <text x="60" y="150" font-size="34" fill="#4b5563">左边是文件，右边是它会被利用的方式</text>
+
+  <rect id="folder" x="50" y="200" width="440" height="690" rx="16" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <text data-box="folder" x="75" y="262" font-size="44" font-weight="800" fill="#111827">my-skill/</text>
+
+  <rect id="r0" x="75" y="290" width="380" height="112" rx="12" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+  <text data-box="r0" x="95" y="338" font-size="34" font-weight="700" fill="#111827">SKILL.md</text>
+  <text data-box="r0" x="95" y="378" font-size="32" fill="#4b5563">name / description</text>
+  <line x1="481" y1="346" x2="570" y2="346" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="455" cy="346" r="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="455" y="357" font-size="30" font-weight="800" fill="#1d4ed8" text-anchor="middle">1</text>
+  <rect id="c0" x="570" y="290" width="460" height="112" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text data-box="c0" x="595" y="336" font-size="40" font-weight="800" fill="#1d4ed8">描述字段，启动即加载</text>
+  <text data-box="c0" x="595" y="378" font-size="32" fill="#4b5563">可被改写，用来操纵排名</text>
+
+  <rect id="r1" x="75" y="412" width="380" height="112" rx="12" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+  <text data-box="r1" x="95" y="460" font-size="34" font-weight="700" fill="#111827">SKILL.md</text>
+  <text data-box="r1" x="95" y="500" font-size="32" fill="#4b5563">正文说明</text>
+  <line x1="481" y1="468" x2="570" y2="468" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="455" cy="468" r="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="455" y="479" font-size="30" font-weight="800" fill="#b91c1c" text-anchor="middle">2</text>
+  <rect id="c1" x="570" y="412" width="460" height="112" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text data-box="c1" x="595" y="458" font-size="40" font-weight="800" fill="#b91c1c">正文里的指令</text>
+  <text data-box="c1" x="595" y="500" font-size="32" fill="#4b5563">三行 Markdown 就能窃密</text>
+
+  <rect id="r2" x="75" y="534" width="380" height="112" rx="12" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+  <text data-box="r2" x="95" y="582" font-size="34" font-weight="700" fill="#111827">SKILL.md</text>
+  <text data-box="r2" x="95" y="622" font-size="32" fill="#4b5563">同一行里的隐形字符</text>
+  <line x1="481" y1="590" x2="570" y2="590" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="455" cy="590" r="26" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="455" y="601" font-size="30" font-weight="800" fill="#6d28d9" text-anchor="middle">3</text>
+  <rect id="c2" x="570" y="534" width="460" height="112" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text data-box="c2" x="595" y="580" font-size="40" font-weight="800" fill="#6d28d9">隐形的 Unicode</text>
+  <text data-box="c2" x="595" y="622" font-size="32" fill="#4b5563">肉眼不可见，要查原始文本</text>
+
+  <rect id="r3" x="75" y="656" width="380" height="112" rx="12" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+  <text data-box="r3" x="95" y="704" font-size="34" font-weight="700" fill="#111827">SKILL.md</text>
+  <text data-box="r3" x="95" y="744" font-size="32" fill="#4b5563">!`命令`</text>
+  <line x1="481" y1="712" x2="570" y2="712" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="455" cy="712" r="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="455" y="723" font-size="30" font-weight="800" fill="#b91c1c" text-anchor="middle">4</text>
+  <rect id="c3" x="570" y="656" width="460" height="112" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text data-box="c3" x="595" y="702" font-size="40" font-weight="800" fill="#b91c1c">动态上下文命令</text>
+  <text data-box="c3" x="595" y="744" font-size="32" fill="#4b5563">模型看到之前就已执行</text>
+
+  <rect id="r4" x="75" y="778" width="380" height="112" rx="12" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+  <text data-box="r4" x="95" y="826" font-size="34" font-weight="700" fill="#111827">scripts/</text>
+  <text data-box="r4" x="95" y="866" font-size="32" fill="#4b5563">references/ 与文档</text>
+  <line x1="481" y1="834" x2="570" y2="834" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="455" cy="834" r="26" fill="#ffedd5" stroke="#b45309" stroke-width="3"/>
+  <text x="455" y="845" font-size="30" font-weight="800" fill="#b45309" text-anchor="middle">5</text>
+  <rect id="c4" x="570" y="778" width="460" height="112" rx="14" fill="#fef4e6" stroke="#b45309" stroke-width="2"/>
+  <text data-box="c4" x="595" y="824" font-size="40" font-weight="800" fill="#b45309">配套脚本与文档</text>
+  <text data-box="c4" x="595" y="866" font-size="32" fill="#4b5563">被执行，不是被阅读</text>
+
+  <line x1="270" y1="890" x2="270" y2="946" stroke="#0e7490" stroke-width="3"/>
+  <polygon points="270,960 262,944 278,944" fill="#0e7490"/>
+  <text x="292" y="934" font-size="32" fill="#0e7490">被 Skill 写入</text>
+
+  <rect id="r5" x="50" y="960" width="440" height="112" rx="16" fill="#ecfeff" stroke="#0e7490" stroke-width="2" stroke-dasharray="8"/>
+  <text data-box="r5" x="75" y="1008" font-size="34" font-weight="700" fill="#111827">MEMORY.md 等</text>
+  <text data-box="r5" x="75" y="1048" font-size="32" fill="#4b5563">记忆文件与人格文件</text>
+  <line x1="481" y1="1016" x2="570" y2="1016" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="455" cy="1016" r="26" fill="#cffafe" stroke="#0e7490" stroke-width="3"/>
+  <text x="455" y="1027" font-size="30" font-weight="800" fill="#0e7490" text-anchor="middle">6</text>
+  <rect id="c5" x="570" y="960" width="460" height="112" rx="14" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text data-box="c5" x="595" y="1006" font-size="40" font-weight="800" fill="#0e7490">记忆文件被改写</text>
+  <text data-box="c5" x="595" y="1048" font-size="32" fill="#4b5563">卸载 Skill 后门仍在</text>
+
+  <text x="540" y="1125" font-size="32" fill="#4b5563" text-anchor="middle">前五个藏在文件夹里，第六个在文件夹之外，删掉 Skill 也不会清掉</text>
+</svg>

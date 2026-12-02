@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1130" viewBox="0 0 1080 1130">
+  <rect width="1080" height="1130" fill="#f7f8fa"/>
+  <text x="60" y="92" font-size="60" font-weight="800" fill="#111827">Skill 自查的三层防线</text>
+  <text x="60" y="150" font-size="34" fill="#4b5563">每层回答一个问题，扫描器只是过滤器</text>
+
+  <rect id="card0" x="50" y="200" width="980" height="252" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect id="lab0" x="70" y="220" width="210" height="212" rx="12" fill="#dbeafe"/>
+  <text data-box="lab0" x="175" y="316" font-size="44" font-weight="800" fill="#1d4ed8" text-anchor="middle">安装前</text>
+  <text data-box="lab0" x="175" y="376" font-size="32" fill="#1d4ed8" text-anchor="middle">人来把关</text>
+  <rect x="320" y="240" width="14" height="14" fill="#1d4ed8"/>
+  <text data-box="card0" x="350" y="254" font-size="34" fill="#111827">看作者与产出，警惕一字之差的仿冒名</text>
+  <rect x="320" y="292" width="14" height="14" fill="#1d4ed8"/>
+  <text data-box="card0" x="350" y="306" font-size="34" fill="#111827">用原始视图查隐形 Unicode 字符</text>
+  <rect x="320" y="344" width="14" height="14" fill="#1d4ed8"/>
+  <text data-box="card0" x="350" y="358" font-size="34" fill="#111827">读每一个脚本，核对域名与依赖包</text>
+  <rect x="320" y="396" width="14" height="14" fill="#1d4ed8"/>
+  <text data-box="card0" x="350" y="410" font-size="34" fill="#111827">钉到 tag 或 commit SHA，不追 main</text>
+
+  <line x1="540" y1="452" x2="540" y2="478" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="540,492 532,476 548,476" fill="#94a3b8"/>
+
+  <rect id="card1" x="50" y="492" width="980" height="252" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <rect id="lab1" x="70" y="512" width="210" height="212" rx="12" fill="#dcfce7"/>
+  <text data-box="lab1" x="175" y="608" font-size="44" font-weight="800" fill="#15803d" text-anchor="middle">运行中</text>
+  <text data-box="lab1" x="175" y="668" font-size="32" fill="#15803d" text-anchor="middle">机制兜底</text>
+  <rect x="320" y="532" width="14" height="14" fill="#15803d"/>
+  <text data-box="card1" x="350" y="546" font-size="34" fill="#111827">最小权限，关闭动态上下文</text>
+  <rect x="320" y="584" width="14" height="14" fill="#15803d"/>
+  <text data-box="card1" x="350" y="598" font-size="34" fill="#111827">网络出口白名单，沙箱隔离</text>
+  <rect x="320" y="636" width="14" height="14" fill="#15803d"/>
+  <text data-box="card1" x="350" y="650" font-size="34" fill="#111827">记忆与身份文件默认禁止写入</text>
+  <rect x="320" y="688" width="14" height="14" fill="#15803d"/>
+  <text data-box="card1" x="350" y="702" font-size="34" fill="#111827">打开工具调用日志，只装用得上的</text>
+
+  <line x1="540" y1="744" x2="540" y2="770" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="540,784 532,768 548,768" fill="#94a3b8"/>
+
+  <rect id="card2" x="50" y="784" width="980" height="252" rx="16" fill="#fef4e6" stroke="#b45309" stroke-width="2"/>
+  <rect id="lab2" x="70" y="804" width="210" height="212" rx="12" fill="#ffedd5"/>
+  <text data-box="lab2" x="175" y="900" font-size="44" font-weight="800" fill="#b45309" text-anchor="middle">出事后</text>
+  <text data-box="lab2" x="175" y="960" font-size="32" fill="#b45309" text-anchor="middle">处置有序</text>
+  <rect x="320" y="824" width="14" height="14" fill="#b45309"/>
+  <text data-box="card2" x="350" y="838" font-size="34" fill="#111827">先轮换可能接触过的全部凭据</text>
+  <rect x="320" y="876" width="14" height="14" fill="#b45309"/>
+  <text data-box="card2" x="350" y="890" font-size="34" fill="#111827">再查记忆文件有没有被改写</text>
+  <rect x="320" y="928" width="14" height="14" fill="#b45309"/>
+  <text data-box="card2" x="350" y="942" font-size="34" fill="#111827">审计会话记录与后台进程</text>
+  <rect x="320" y="980" width="14" height="14" fill="#b45309"/>
+  <text data-box="card2" x="350" y="994" font-size="34" fill="#111827">复盘安装路径，同源的一并排查</text>
+
+  <text x="540" y="1100" font-size="32" fill="#4b5563" text-anchor="middle">扫描器会被绕过，下载量可以刷：第一层必须是人</text>
+</svg>

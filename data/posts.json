@@ -1,6 +1,26 @@
 {
-  "total": 223,
+  "total": 224,
   "posts": [
+    {
+      "slug": "chatdev-2-devall-multi-agent-deep-dive-2026",
+      "title": "ChatDev 2.0 深度调研：清华系明星项目如何从写代码转向「编排一切」",
+      "date": "2026-12-02",
+      "category": "AI开发平台",
+      "description": "GitHub 34.9k Star 的清华系项目 ChatDev，靠「虚拟软件公司」爆红三年后转型零代码多智能体平台 DevAll。本文梳理其技术演化、CADET 调度引擎与平台定位差异。",
+      "keywords": [
+        "ChatDev",
+        "DevAll",
+        "多智能体",
+        "OpenBMB",
+        "零代码",
+        "AI Agent",
+        "清华"
+      ],
+      "read_time": "13 分钟",
+      "word_count": 7971,
+      "view_count": 0,
+      "created_at": "2026-12-02 11:20:57"
+    },
     {
       "slug": "craft-anything-clean-room-rebuild-engine-2026",
       "title": "Claude 不让逆向，他们干脆开源了一个逆向引擎：Craft Anything 的复刻流水线",

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760">
+  <rect width="1080" height="760" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="54" y="72" font-size="48" font-weight="bold" fill="#111827">VoiceStudio：一个应用，两排引擎</text>
+  <text x="54" y="118" font-size="32" fill="#4b5563">默认路径 OmniVoice + WhisperX，其余按语言和硬件替换</text>
+
+  <!-- Top row: TTS -->
+  <text x="54" y="190" font-size="36" font-weight="bold" fill="#1d4ed8">语音合成引擎 · 20 个</text>
+
+  <g transform="translate(54, 212)">
+    <!-- Row 1: 4 cards, width 230, gap 16 -->
+    <rect x="0" y="0" width="230" height="96" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="115" y="42" font-size="32" font-weight="bold" fill="#1d4ed8" text-anchor="middle">OmniVoice</text>
+    <text x="115" y="78" font-size="30" fill="#1d4ed8" text-anchor="middle">默认 · 646 语言</text>
+
+    <rect x="246" y="0" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="361" y="42" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">CosyVoice 3</text>
+    <text x="361" y="78" font-size="30" fill="#4b5563" text-anchor="middle">阿里 · 中英日韩</text>
+
+    <rect x="492" y="0" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="607" y="42" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">IndexTTS 2.5</text>
+    <text x="607" y="78" font-size="30" fill="#4b5563" text-anchor="middle">B 站 · 情绪控制</text>
+
+    <rect x="738" y="0" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="853" y="42" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">GPT-SoVITS</text>
+    <text x="853" y="78" font-size="30" fill="#4b5563" text-anchor="middle">MIT · 少样本</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="112" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="115" y="154" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">VoxCPM2</text>
+    <text x="115" y="190" font-size="30" fill="#4b5563" text-anchor="middle">面壁 · 多语言</text>
+
+    <rect x="246" y="112" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="361" y="154" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">Qwen3-TTS</text>
+    <text x="361" y="190" font-size="30" fill="#4b5563" text-anchor="middle">阿里 · 声音设计</text>
+
+    <rect x="492" y="112" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="607" y="154" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">MOSS-TTS</text>
+    <text x="607" y="190" font-size="30" fill="#4b5563" text-anchor="middle">复旦 · 多语言</text>
+
+    <!-- Row 2, card 4: "others" card - 3 lines max -->
+    <rect x="738" y="112" width="230" height="96" rx="14" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="853" y="150" font-size="30" font-weight="bold" fill="#4b5563" text-anchor="middle">另有 12 个</text>
+    <text x="853" y="188" font-size="30" fill="#4b5563" text-anchor="middle">端侧 / 运行时</text>
+  </g>
+
+  <!-- Bottom row: ASR -->
+  <text x="54" y="474" font-size="36" font-weight="bold" fill="#0e7490">语音识别引擎 · 10 个</text>
+
+  <g transform="translate(54, 496)">
+    <rect x="0" y="0" width="230" height="96" rx="14" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/>
+    <text x="115" y="42" font-size="32" font-weight="bold" fill="#0e7490" text-anchor="middle">WhisperX</text>
+    <text x="115" y="78" font-size="30" fill="#0e7490" text-anchor="middle">默认 · 多语言</text>
+
+    <rect x="246" y="0" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="361" y="42" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">FunASR</text>
+    <text x="361" y="78" font-size="30" fill="#4b5563" text-anchor="middle">阿里 · 中文优先</text>
+
+    <rect x="492" y="0" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="607" y="42" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">SenseVoice</text>
+    <text x="607" y="78" font-size="30" fill="#4b5563" text-anchor="middle">FunAudioLLM</text>
+
+    <rect x="738" y="0" width="230" height="96" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="853" y="42" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">sherpa-onnx</text>
+    <text x="853" y="78" font-size="30" fill="#4b5563" text-anchor="middle">实时听写</text>
+
+    <!-- Row 2: others bar, correctly positioned below cards -->
+    <rect x="0" y="112" width="968" height="72" rx="14" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="484" y="158" font-size="30" fill="#4b5563" text-anchor="middle">另有 6 个：Faster-Whisper · MLX Whisper · Parakeet · Moonshine 等</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="54" y="722" font-size="30" fill="#6b7280">中文常见组合：CosyVoice 3 / IndexTTS 2.5 + FunASR</text>
+</svg>

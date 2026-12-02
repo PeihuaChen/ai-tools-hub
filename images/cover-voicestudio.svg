@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="383" viewBox="0 0 900 383">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a1e"/>
+      <stop offset="50%" stop-color="#161638"/>
+      <stop offset="100%" stop-color="#0d0d25"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="383" fill="url(#bg)"/>
+
+  <!-- Grid -->
+  <g opacity="0.04" stroke="#fff" stroke-width="0.5">
+    <line x1="0" y1="96" x2="900" y2="96"/><line x1="0" y1="192" x2="900" y2="192"/><line x1="0" y1="288" x2="900" y2="288"/>
+    <line x1="180" y1="0" x2="180" y2="383"/><line x1="360" y1="0" x2="360" y2="383"/>
+    <line x1="540" y1="0" x2="540" y2="383"/><line x1="720" y1="0" x2="720" y2="383"/>
+  </g>
+
+  <!-- Top / bottom accent -->
+  <rect x="0" y="0" width="300" height="4" fill="url(#cyan)"/>
+  <rect x="300" y="0" width="300" height="4" fill="url(#pink)"/>
+  <rect x="600" y="0" width="300" height="4" fill="url(#amber)"/>
+  <rect x="0" y="379" width="300" height="4" fill="url(#cyan)"/>
+  <rect x="300" y="379" width="300" height="4" fill="url(#pink)"/>
+  <rect x="600" y="379" width="300" height="4" fill="url(#amber)"/>
+
+  <!-- Right: engine rack + waveform -->
+  <g transform="translate(600, 68)">
+    <rect x="0" y="0" width="240" height="204" rx="12" fill="#1e1e3a" stroke="url(#cyan)" stroke-width="2.5"/>
+
+    <!-- Six function tiles -->
+    <g transform="translate(16, 16)">
+      <rect x="0" y="0" width="64" height="30" rx="6" fill="#1a1a2e" stroke="#22d3ee" stroke-width="1"/>
+      <text x="32" y="20" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#a5f3fc" text-anchor="middle">克隆</text>
+      <rect x="72" y="0" width="64" height="30" rx="6" fill="#1a1a2e" stroke="#22d3ee" stroke-width="1"/>
+      <text x="104" y="20" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#a5f3fc" text-anchor="middle">设计</text>
+      <rect x="144" y="0" width="64" height="30" rx="6" fill="#1a1a2e" stroke="#22d3ee" stroke-width="1"/>
+      <text x="176" y="20" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#a5f3fc" text-anchor="middle">配音</text>
+
+      <rect x="0" y="40" width="64" height="30" rx="6" fill="#1a1a2e" stroke="#ec4899" stroke-width="1"/>
+      <text x="32" y="60" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#f9a8d4" text-anchor="middle">听写</text>
+      <rect x="72" y="40" width="64" height="30" rx="6" fill="#1a1a2e" stroke="#ec4899" stroke-width="1"/>
+      <text x="104" y="60" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#f9a8d4" text-anchor="middle">转写</text>
+      <rect x="144" y="40" width="64" height="30" rx="6" fill="#1a1a2e" stroke="#ec4899" stroke-width="1"/>
+      <text x="176" y="60" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#f9a8d4" text-anchor="middle">有声书</text>
+    </g>
+
+    <!-- Engine count row -->
+    <g transform="translate(16, 98)">
+      <text x="0" y="14" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="#ffffff">20</text>
+      <text x="28" y="14" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#94a3b8">TTS 引擎</text>
+      <text x="108" y="14" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="#ffffff">10</text>
+      <text x="134" y="14" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#94a3b8">ASR 引擎</text>
+    </g>
+
+    <!-- Waveform -->
+    <g transform="translate(16, 128)" stroke-width="4" stroke-linecap="round">
+      <g stroke="#22d3ee">
+        <line x1="4" y1="22" x2="4" y2="34"/><line x1="16" y1="12" x2="16" y2="44"/><line x1="28" y1="6" x2="28" y2="50"/>
+        <line x1="40" y1="16" x2="40" y2="40"/><line x1="52" y1="10" x2="52" y2="46"/>
+      </g>
+      <g stroke="#ec4899">
+        <line x1="70" y1="24" x2="70" y2="32"/><line x1="82" y1="20" x2="82" y2="36"/><line x1="94" y1="26" x2="94" y2="30"/>
+        <line x1="106" y1="22" x2="106" y2="34"/><line x1="118" y1="25" x2="118" y2="31"/>
+      </g>
+      <g stroke="#f59e0b">
+        <line x1="136" y1="14" x2="136" y2="42"/><line x1="148" y1="6" x2="148" y2="50"/><line x1="160" y1="18" x2="160" y2="38"/>
+        <line x1="172" y1="10" x2="172" y2="46"/><line x1="184" y1="20" x2="184" y2="36"/>
+      </g>
+      <g stroke="#8b5cf6">
+        <line x1="202" y1="24" x2="202" y2="32"/><line x1="214" y1="18" x2="214" y2="38"/>
+      </g>
+    </g>
+
+    <!-- Local badge -->
+    <g transform="translate(16, 176)">
+      <rect x="0" y="0" width="208" height="16" rx="3" fill="#0f172a"/>
+      <circle cx="10" cy="8" r="4" fill="#10b981"/>
+      <text x="20" y="12" font-family="'Courier New',monospace" font-size="10" fill="#6ee7b7">localhost:3900 · offline · no account</text>
+    </g>
+  </g>
+
+  <!-- Tag -->
+  <g transform="translate(50, 28)">
+    <rect x="0" y="0" width="230" height="30" rx="4" fill="#1a1020" stroke="url(#cyan)" stroke-width="1"/>
+    <text x="115" y="20" font-family="'Courier New','Microsoft YaHei',monospace" font-weight="bold" font-size="14" fill="#22d3ee" text-anchor="middle">AI 行业观察 · 本地语音</text>
+  </g>
+
+  <text x="50" y="108" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="bold" fill="#ffffff">全本地语音工厂</text>
+  <text x="50" y="148" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="19" font-weight="bold" fill="url(#cyan)">VoiceStudio · 8 个月 12 万 Star</text>
+
+  <!-- Key highlights -->
+  <g transform="translate(50, 178)">
+    <text x="0" y="0" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#22d3ee">20 个 TTS 引擎 · 10 个识别引擎 · 646 种语言</text>
+    <text x="0" y="22" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#ec4899">克隆 / 配音 / 听写 / 有声书 · 手机端离线</text>
+    <text x="0" y="44" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#f59e0b">应用 AGPL 可商用 · 默认模型 CC-BY-NC</text>
+  </g>
+
+  <!-- Tags -->
+  <g transform="translate(50, 248)">
+    <rect x="0" y="0" width="80" height="24" rx="12" fill="#1e1e3a" stroke="#22d3ee" stroke-width="0.8"/>
+    <text x="40" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#a5f3fc" text-anchor="middle">AGPL-3.0</text>
+
+    <rect x="88" y="0" width="80" height="24" rx="12" fill="#1e1e3a" stroke="#ec4899" stroke-width="0.8"/>
+    <text x="128" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#f9a8d4" text-anchor="middle">OmniVoice</text>
+
+    <rect x="176" y="0" width="68" height="24" rx="12" fill="#1e1e3a" stroke="#8b5cf6" stroke-width="0.8"/>
+    <text x="210" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#c4b5fd" text-anchor="middle">MCP</text>
+
+    <rect x="252" y="0" width="68" height="24" rx="12" fill="#1e1e3a" stroke="#f59e0b" stroke-width="0.8"/>
+    <text x="286" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#fde047" text-anchor="middle">水印</text>
+
+    <rect x="328" y="0" width="90" height="24" rx="12" fill="#1e1e3a" stroke="#10b981" stroke-width="0.8"/>
+    <text x="373" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle">许可红线</text>
+  </g>
+
+  <!-- Divider -->
+  <rect x="50" y="290" width="500" height="1" fill="#fff" opacity="0.06"/>
+  <text x="50" y="315" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="11" fill="#4a4f70">引擎矩阵 · 语言数据 · 硬件门槛 · 许可分层 · MCP 集成</text>
+  <text x="50" y="348" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="10" fill="#33385a">公众号 - 最新AI知识宇宙 | 2026.12</text>
+
+  <!-- Year badge -->
+  <g transform="translate(835, 30)">
+    <rect x="0" y="0" width="40" height="28" rx="4" fill="none" stroke="url(#cyan)" stroke-width="1.5"/>
+    <text x="20" y="19" font-family="Arial,sans-serif" font-weight="bold" font-size="14" fill="#22d3ee" text-anchor="middle">26</text>
+  </g>
+</svg>

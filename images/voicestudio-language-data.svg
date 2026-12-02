@@ -1,0 +1,125 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1060" viewBox="0 0 1080 1060">
+  <rect width="1080" height="1060" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="54" y="72" font-size="48" font-weight="bold" fill="#111827">646 种语言，581k 小时：数据都在头部</text>
+  <text x="54" y="118" font-size="32" fill="#4b5563">OmniVoice 各语言训练时长（对数刻度，每格 10 倍）</text>
+
+  <!-- Chart area -->
+  <g transform="translate(54, 160)">
+    <!-- Axis gridlines (log scale: 0.01h -> 300000h across 820px, 7 decades) -->
+    <!-- x = 220 + decade * 117 ; 0.01 at 0, 0.1 at 117, 1 at 234, 10 at 351, 100 at 468, 1k at 585, 10k at 702, 100k at 819 -->
+    <g stroke="#e5e7eb" stroke-width="2">
+      <line x1="220" y1="0" x2="220" y2="680"/>
+      <line x1="337" y1="0" x2="337" y2="680"/>
+      <line x1="454" y1="0" x2="454" y2="680"/>
+      <line x1="571" y1="0" x2="571" y2="680"/>
+      <line x1="688" y1="0" x2="688" y2="680"/>
+      <line x1="805" y1="0" x2="805" y2="680"/>
+      <line x1="922" y1="0" x2="922" y2="680"/>
+    </g>
+
+    <!-- Axis labels -->
+    <g font-size="30" fill="#6b7280" text-anchor="middle">
+      <text x="220" y="742">0.01h</text>
+      <text x="337" y="742">0.1h</text>
+      <text x="454" y="742">1h</text>
+      <text x="571" y="742">10h</text>
+      <text x="688" y="742">100h</text>
+      <text x="805" y="742">1k h</text>
+      <text x="922" y="742">10k h</text>
+      <text x="1072" y="742" text-anchor="end">100k h</text>
+    </g>
+
+    <!-- Bars: row height 46, label at left -->
+    <!-- English 206061h -> log10=5.314 -> x=220+5.314*117=842 -->
+    <g transform="translate(0, 10)">
+      <text x="0" y="34" font-size="32" fill="#111827">英语</text>
+      <rect x="220" y="8" width="622" height="38" rx="6" fill="#1d4ed8"/>
+      <text x="852" y="36" font-size="30" font-weight="bold" fill="#1d4ed8">206,061 h</text>
+    </g>
+    <!-- Chinese 111343h -> log10=5.047 -> x=810 -->
+    <g transform="translate(0, 66)">
+      <text x="0" y="34" font-size="32" fill="#111827">汉语</text>
+      <rect x="220" y="8" width="590" height="38" rx="6" fill="#1d4ed8"/>
+      <text x="820" y="36" font-size="30" font-weight="bold" fill="#1d4ed8">111,343 h</text>
+    </g>
+    <!-- Japanese 36914h -> log10=4.567 -> x=754 -->
+    <g transform="translate(0, 122)">
+      <text x="0" y="34" font-size="32" fill="#111827">日语</text>
+      <rect x="220" y="8" width="534" height="38" rx="6" fill="#1d4ed8"/>
+      <text x="764" y="36" font-size="30" font-weight="bold" fill="#1d4ed8">36,914 h</text>
+    </g>
+    <!-- French 23675h -> 4.374 -> 732 -->
+    <g transform="translate(0, 178)">
+      <text x="0" y="34" font-size="32" fill="#111827">法语</text>
+      <rect x="220" y="8" width="512" height="38" rx="6" fill="#3b82f6"/>
+      <text x="742" y="36" font-size="30" font-weight="bold" fill="#3b82f6">23,675 h</text>
+    </g>
+    <!-- German 21927h -> 4.341 -> 728 -->
+    <g transform="translate(0, 234)">
+      <text x="0" y="34" font-size="32" fill="#111827">德语</text>
+      <rect x="220" y="8" width="508" height="38" rx="6" fill="#3b82f6"/>
+      <text x="738" y="36" font-size="30" font-weight="bold" fill="#3b82f6">21,927 h</text>
+    </g>
+    <!-- Cantonese 13302h -> 4.124 -> 702 -->
+    <g transform="translate(0, 290)">
+      <text x="0" y="34" font-size="32" fill="#111827">粤语</text>
+      <rect x="220" y="8" width="482" height="38" rx="6" fill="#3b82f6"/>
+      <text x="712" y="36" font-size="30" font-weight="bold" fill="#3b82f6">13,302 h</text>
+    </g>
+    <!-- Indonesian 6327h -> 3.801 -> 665 -->
+    <g transform="translate(0, 346)">
+      <text x="0" y="34" font-size="32" fill="#111827">印尼语</text>
+      <rect x="220" y="8" width="445" height="38" rx="6" fill="#3b82f6"/>
+      <text x="675" y="36" font-size="30" font-weight="bold" fill="#3b82f6">6,327 h</text>
+    </g>
+    <!-- Bengali 271h -> 2.433 -> 505 -->
+    <g transform="translate(0, 402)">
+      <text x="0" y="34" font-size="32" fill="#111827">孟加拉语</text>
+      <rect x="220" y="8" width="285" height="38" rx="6" fill="#0e7490"/>
+      <text x="515" y="36" font-size="30" font-weight="bold" fill="#0e7490">271 h</text>
+    </g>
+    <!-- Abkhazian 57h -> 1.756 -> 425 -->
+    <g transform="translate(0, 458)">
+      <text x="0" y="34" font-size="32" fill="#111827">阿布哈兹语</text>
+      <rect x="220" y="8" width="205" height="38" rx="6" fill="#b45309"/>
+      <text x="435" y="36" font-size="30" font-weight="bold" fill="#b45309">57 h</text>
+    </g>
+    <!-- Abadi 9.73h -> 0.988 -> 336 -->
+    <g transform="translate(0, 514)">
+      <text x="0" y="34" font-size="32" fill="#111827">阿巴迪语</text>
+      <rect x="220" y="8" width="116" height="38" rx="6" fill="#b45309"/>
+      <text x="346" y="36" font-size="30" font-weight="bold" fill="#b45309">9.7 h</text>
+    </g>
+    <!-- Afrikaans 4.4h -> 0.643 -> 295 -->
+    <g transform="translate(0, 570)">
+      <text x="0" y="34" font-size="32" fill="#111827">南非荷兰语</text>
+      <rect x="220" y="8" width="75" height="38" rx="6" fill="#b45309"/>
+      <text x="305" y="36" font-size="30" font-weight="bold" fill="#b45309">4.4 h</text>
+    </g>
+    <!-- Ayacucho Quechua 0.05h -> -1.301 -> 68 -->
+    <g transform="translate(0, 626)">
+      <text x="0" y="34" font-size="32" fill="#111827">阿亚库乔语</text>
+      <rect x="220" y="8" width="8" height="38" rx="3" fill="#b91c1c"/>
+      <text x="238" y="36" font-size="30" font-weight="bold" fill="#b91c1c">0.05 h ≈ 3 分钟</text>
+    </g>
+  </g>
+
+  <!-- Zone annotations -->
+  <g transform="translate(54, 160)">
+    <rect x="571" y="-8" width="351" height="26" rx="6" fill="#eff6ff"/>
+    <text x="746" y="12" font-size="28" fill="#1d4ed8" text-anchor="middle">不到 60 种语言</text>
+    <rect x="454" y="-8" width="117" height="26" rx="6" fill="#fef3c7"/>
+    <text x="512" y="12" font-size="28" fill="#b45309" text-anchor="middle">约 40 种</text>
+    <rect x="220" y="-8" width="234" height="26" rx="6" fill="#fef2f2"/>
+    <text x="337" y="12" font-size="28" fill="#b91c1c" text-anchor="middle">数百种语言</text>
+  </g>
+
+  <!-- Bottom callout -->
+  <g transform="translate(54, 920)">
+    <rect x="0" y="0" width="972" height="110" rx="14" fill="#f7f8fa" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="30" y="46" font-size="32" font-weight="bold" fill="#111827">英语和汉语合计 317k 小时，占 581k 的 55%</text>
+    <text x="30" y="88" font-size="30" fill="#4b5563">列表里绝大多数语言的训练量落在 8 到 12 小时之间</text>
+  </g>
+</svg>

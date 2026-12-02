@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="900" viewBox="0 0 1080 900">
+  <rect width="1080" height="900" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="54" y="72" font-size="48" font-weight="bold" fill="#111827">「免费」和「可商用」是两层</text>
+  <text x="54" y="118" font-size="32" fill="#4b5563">应用代码和模型权重各有各的许可，Pro 只覆盖前者</text>
+
+  <!-- Layer 1: App -->
+  <g transform="translate(54, 160)">
+    <rect x="0" y="0" width="972" height="150" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+    <text x="36" y="58" font-size="40" font-weight="bold" fill="#1d4ed8">第一层 · 应用代码 · AGPL-3.0</text>
+    <text x="36" y="104" font-size="32" fill="#1d4ed8">免费使用、修改、分发，包括商业和内部业务使用</text>
+    <text x="36" y="138" font-size="30" fill="#4b5563">附加义务：修改后通过网络提供服务，须开源修改版</text>
+  </g>
+
+  <!-- Layer 2: Model weights -->
+  <g transform="translate(54, 336)">
+    <rect x="0" y="0" width="972" height="330" rx="16" fill="#fef2f2" stroke="#b91c1c" stroke-width="3"/>
+    <text x="36" y="58" font-size="40" font-weight="bold" fill="#b91c1c">第二层 · 模型权重 · 各有各的许可</text>
+
+    <!-- Left: default model -->
+    <rect x="36" y="84" width="440" height="130" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+    <text x="256" y="134" font-size="34" font-weight="bold" fill="#b91c1c" text-anchor="middle">默认引擎 OmniVoice</text>
+    <text x="256" y="182" font-size="32" font-weight="bold" fill="#b91c1c" text-anchor="middle">权重 CC-BY-NC</text>
+
+    <!-- Right: permissive engines -->
+    <rect x="496" y="84" width="440" height="130" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+    <text x="716" y="134" font-size="34" font-weight="bold" fill="#15803d" text-anchor="middle">换用宽松许可引擎</text>
+    <text x="716" y="182" font-size="32" font-weight="bold" fill="#15803d" text-anchor="middle">Apache-2.0 / MIT</text>
+
+    <!-- Bottom notes, one per column -->
+    <text x="36" y="262" font-size="30" fill="#b91c1c">不可商用，买 Pro 也不解决</text>
+    <text x="496" y="262" font-size="30" fill="#15803d">CosyVoice 3 · VoxCPM2 等</text>
+    <text x="36" y="306" font-size="30" fill="#4b5563">NLLB-200 翻译同为非商用</text>
+    <text x="496" y="306" font-size="30" fill="#4b5563">Qwen3-TTS · Kokoro 等</text>
+  </g>
+
+  <!-- Layer 3: Pro -->
+  <g transform="translate(54, 692)">
+    <rect x="0" y="0" width="972" height="160" rx="16" fill="#f7f8fa" stroke="#d9e2ec" stroke-width="3"/>
+    <text x="36" y="58" font-size="40" font-weight="bold" fill="#111827">第三层 · VoiceStudio Pro · 年付 $99 / 终身 $199</text>
+    <text x="36" y="104" font-size="32" fill="#111827">卖的是商业许可 + 远程 GPU + 多设备，功能与免费版相同</text>
+    <text x="36" y="140" font-size="30" fill="#b91c1c">许可只覆盖 VoiceStudio 自家代码，不覆盖任何模型权重</text>
+  </g>
+</svg>

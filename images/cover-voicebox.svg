@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="383" viewBox="0 0 900 383">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a1e"/>
+      <stop offset="50%" stop-color="#161638"/>
+      <stop offset="100%" stop-color="#0d0d25"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="383" fill="url(#bg)"/>
+
+  <!-- Grid -->
+  <g opacity="0.04" stroke="#fff" stroke-width="0.5">
+    <line x1="0" y1="96" x2="900" y2="96"/><line x1="0" y1="192" x2="900" y2="192"/><line x1="0" y1="288" x2="900" y2="288"/>
+    <line x1="180" y1="0" x2="180" y2="383"/><line x1="360" y1="0" x2="360" y2="383"/>
+    <line x1="540" y1="0" x2="540" y2="383"/><line x1="720" y1="0" x2="720" y2="383"/>
+  </g>
+
+  <!-- Top / bottom accent -->
+  <rect x="0" y="0" width="225" height="4" fill="url(#cyan)"/>
+  <rect x="225" y="0" width="225" height="4" fill="url(#pink)"/>
+  <rect x="450" y="0" width="225" height="4" fill="url(#amber)"/>
+  <rect x="675" y="0" width="225" height="4" fill="url(#green)"/>
+  <rect x="0" y="379" width="225" height="4" fill="url(#cyan)"/>
+  <rect x="225" y="379" width="225" height="4" fill="url(#pink)"/>
+  <rect x="450" y="379" width="225" height="4" fill="url(#amber)"/>
+  <rect x="675" y="379" width="225" height="4" fill="url(#green)"/>
+
+  <!-- Right: I/O loop diagram -->
+  <g transform="translate(600, 60)">
+    <rect x="0" y="0" width="250" height="220" rx="12" fill="#1e1e3a" stroke="url(#cyan)" stroke-width="2.5"/>
+
+    <!-- Mic (input) -->
+    <g transform="translate(18, 22)">
+      <rect x="8" y="0" width="16" height="28" rx="8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <path d="M2 22 Q2 38 16 38 Q30 38 30 22" fill="none" stroke="#22d3ee" stroke-width="2"/>
+      <line x1="16" y1="38" x2="16" y2="46" stroke="#22d3ee" stroke-width="2"/>
+      <text x="16" y="62" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#a5f3fc" text-anchor="middle">听写</text>
+    </g>
+
+    <!-- Arrow right: mic -> LLM -->
+    <path d="M62 44 L92 44" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5"/>
+    <path d="M86 39 L94 44 L86 49 Z" fill="#94a3b8"/>
+
+    <!-- LLM hub -->
+    <g transform="translate(100, 20)">
+      <rect x="0" y="0" width="50" height="48" rx="8" fill="#1a1a2e" stroke="#8b5cf6" stroke-width="2"/>
+      <text x="25" y="20" font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#c4b5fd" text-anchor="middle">Qwen3</text>
+      <text x="25" y="37" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">本地LLM</text>
+    </g>
+
+    <!-- Arrow right: LLM -> speaker -->
+    <path d="M158 44 L188 44" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5"/>
+    <path d="M182 39 L190 44 L182 49 Z" fill="#94a3b8"/>
+
+    <!-- Speaker (output) -->
+    <g transform="translate(196, 22)">
+      <path d="M0 12 L8 12 L18 2 L18 34 L8 24 L0 24 Z" fill="none" stroke="#ec4899" stroke-width="2"/>
+      <path d="M24 8 Q30 18 24 28" fill="none" stroke="#ec4899" stroke-width="2"/>
+      <path d="M29 3 Q38 18 29 33" fill="none" stroke="#ec4899" stroke-width="2"/>
+      <text x="18" y="62" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#f9a8d4" text-anchor="middle">克隆合成</text>
+    </g>
+
+    <!-- Loop back arrow -->
+    <path d="M214 84 L214 96 L34 96 L34 84" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4"/>
+    <path d="M29 90 L34 82 L39 90 Z" fill="#22d3ee"/>
+    <text x="125" y="112" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle">同一个悬浮胶囊 · MCP 让 Agent 插入</text>
+
+    <!-- Engine row -->
+    <g transform="translate(18, 128)">
+      <rect x="0" y="0" width="214" height="36" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="10" y="15" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#ffffff">9</text>
+      <text x="24" y="15" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="10" fill="#94a3b8">TTS 引擎</text>
+      <text x="82" y="15" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#ffffff">23</text>
+      <text x="104" y="15" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="10" fill="#94a3b8">语言</text>
+      <text x="140" y="15" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#ffffff">11</text>
+      <text x="162" y="15" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="10" fill="#94a3b8">MCP 工具</text>
+      <text x="10" y="30" font-family="'Courier New',monospace" font-size="10" fill="#6ee7b7">Whisper STT · Qwen3 LLM · MIT</text>
+    </g>
+
+    <!-- Waveform -->
+    <g transform="translate(18, 180)" stroke-width="3" stroke-linecap="round">
+      <g stroke="#22d3ee">
+        <line x1="4" y1="14" x2="4" y2="26"/><line x1="14" y1="6" x2="14" y2="34"/><line x1="24" y1="2" x2="24" y2="38"/>
+        <line x1="34" y1="10" x2="34" y2="30"/><line x1="44" y1="4" x2="44" y2="36"/>
+      </g>
+      <g stroke="#ec4899">
+        <line x1="60" y1="16" x2="60" y2="24"/><line x1="70" y1="12" x2="70" y2="28"/><line x1="80" y1="18" x2="80" y2="22"/>
+        <line x1="90" y1="14" x2="90" y2="26"/><line x1="100" y1="17" x2="100" y2="23"/>
+      </g>
+      <g stroke="#f59e0b">
+        <line x1="116" y1="8" x2="116" y2="32"/><line x1="126" y1="2" x2="126" y2="38"/><line x1="136" y1="12" x2="136" y2="28"/>
+        <line x1="146" y1="5" x2="146" y2="35"/><line x1="156" y1="14" x2="156" y2="26"/>
+      </g>
+      <g stroke="#8b5cf6">
+        <line x1="172" y1="16" x2="172" y2="24"/><line x1="182" y1="10" x2="182" y2="30"/><line x1="192" y1="14" x2="192" y2="26"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Tag -->
+  <g transform="translate(50, 28)">
+    <rect x="0" y="0" width="250" height="30" rx="4" fill="#1a1020" stroke="url(#cyan)" stroke-width="1"/>
+    <text x="125" y="20" font-family="'Courier New','Microsoft YaHei',monospace" font-weight="bold" font-size="14" fill="#22d3ee" text-anchor="middle">AI 行业观察 · 本地语音 I/O</text>
+  </g>
+
+  <text x="50" y="108" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="bold" fill="#ffffff">一个开源项目</text>
+  <text x="50" y="146" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="bold" fill="#ffffff">干掉 ElevenLabs 和 WisprFlow</text>
+  <text x="50" y="178" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="19" font-weight="bold" fill="url(#cyan)">Voicebox · 10 个月 6 万 Star</text>
+
+  <!-- Key highlights -->
+  <g transform="translate(50, 206)">
+    <text x="0" y="0" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#22d3ee">9 个 TTS 引擎 · 23 种语言 · 3 秒克隆</text>
+    <text x="0" y="22" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#ec4899">全局热键听写 · Whisper + Qwen3 本地润色</text>
+    <text x="0" y="44" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#f59e0b">MCP 让 Claude Code 用你的声音说话</text>
+  </g>
+
+  <!-- Tags -->
+  <g transform="translate(50, 268)">
+    <rect x="0" y="0" width="62" height="24" rx="12" fill="#1e1e3a" stroke="#10b981" stroke-width="0.8"/>
+    <text x="31" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle">MIT</text>
+
+    <rect x="70" y="0" width="92" height="24" rx="12" fill="#1e1e3a" stroke="#22d3ee" stroke-width="0.8"/>
+    <text x="116" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#a5f3fc" text-anchor="middle">Qwen3-TTS</text>
+
+    <rect x="170" y="0" width="68" height="24" rx="12" fill="#1e1e3a" stroke="#8b5cf6" stroke-width="0.8"/>
+    <text x="204" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#c4b5fd" text-anchor="middle">MCP</text>
+
+    <rect x="246" y="0" width="108" height="24" rx="12" fill="#1e1e3a" stroke="#ec4899" stroke-width="0.8"/>
+    <text x="300" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#f9a8d4" text-anchor="middle">OpenAI 兼容</text>
+
+    <rect x="362" y="0" width="68" height="24" rx="12" fill="#1e1e3a" stroke="#f59e0b" stroke-width="0.8"/>
+    <text x="396" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#fde047" text-anchor="middle">Tauri</text>
+  </g>
+
+  <!-- Divider -->
+  <rect x="50" y="306" width="500" height="1" fill="#fff" opacity="0.06"/>
+  <text x="50" y="328" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="11" fill="#4a4f70">I/O 闭环 · MCP 接入 · OpenAI 兼容 · 模型许可 · 同意争议</text>
+  <text x="50" y="352" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="10" fill="#33385a">公众号 - 最新AI知识宇宙 | 2026.12</text>
+
+  <!-- Year badge -->
+  <g transform="translate(835, 30)">
+    <rect x="0" y="0" width="40" height="28" rx="4" fill="none" stroke="url(#cyan)" stroke-width="1.5"/>
+    <text x="20" y="19" font-family="Arial,sans-serif" font-weight="bold" font-size="14" fill="#22d3ee" text-anchor="middle">26</text>
+  </g>
+</svg>

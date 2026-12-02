@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1180" viewBox="0 0 1080 1180">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0e7490"/>
+    </marker>
+    <marker id="arrPink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1180" fill="#f7f8fa"/>
+
+  <!-- Title -->
+  <text x="60" y="80" font-size="56" font-weight="bold" fill="#111827">Voicebox 语音 I/O 闭环</text>
+  <text x="60" y="130" font-size="32" fill="#4b5563">输入端听写、输出端克隆合成，中间一个本地 LLM</text>
+
+  <!-- ===== Input row ===== -->
+  <text x="60" y="200" font-size="40" font-weight="bold" fill="#0e7490">输入 · 听写</text>
+
+  <g transform="translate(60, 230)">
+    <!-- Mic -->
+    <rect x="0" y="0" width="200" height="140" rx="16" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+    <rect x="88" y="22" width="24" height="46" rx="12" fill="none" stroke="#0e7490" stroke-width="3"/>
+    <path d="M74 60 Q74 84 100 84 Q126 84 126 60" fill="none" stroke="#0e7490" stroke-width="3"/>
+    <line x1="100" y1="84" x2="100" y2="96" stroke="#0e7490" stroke-width="3"/>
+    <text x="100" y="126" font-size="32" fill="#0e7490" text-anchor="middle">按住热键说话</text>
+  </g>
+
+  <line x1="270" y1="300" x2="330" y2="300" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <g transform="translate(340, 230)">
+    <rect x="0" y="0" width="200" height="140" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="100" y="58" font-size="36" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Whisper</text>
+    <text x="100" y="100" font-size="32" fill="#1d4ed8" text-anchor="middle">语音转文字</text>
+    <text x="100" y="128" font-size="30" fill="#4b5563" text-anchor="middle">去循环幻觉</text>
+  </g>
+
+  <line x1="550" y1="300" x2="610" y2="300" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <g transform="translate(620, 230)">
+    <rect x="0" y="0" width="200" height="140" rx="16" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="100" y="58" font-size="36" font-weight="bold" fill="#6d28d9" text-anchor="middle">Qwen3</text>
+    <text x="100" y="100" font-size="32" fill="#6d28d9" text-anchor="middle">本地 LLM</text>
+    <text x="100" y="128" font-size="30" fill="#4b5563" text-anchor="middle">润色 / 去口误</text>
+  </g>
+
+  <line x1="830" y1="300" x2="890" y2="300" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <g transform="translate(900, 230)">
+    <rect x="0" y="0" width="120" height="140" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <text x="60" y="62" font-size="36" font-weight="bold" fill="#15803d" text-anchor="middle">粘贴</text>
+    <text x="60" y="108" font-size="30" fill="#15803d" text-anchor="middle">任意应用</text>
+  </g>
+
+  <!-- ===== Output row ===== -->
+  <text x="60" y="460" font-size="40" font-weight="bold" fill="#b91c1c">输出 · 克隆合成</text>
+
+  <g transform="translate(60, 490)">
+    <rect x="0" y="0" width="200" height="140" rx="16" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="100" y="52" font-size="36" font-weight="bold" fill="#b91c1c" text-anchor="middle">文字输入</text>
+    <text x="100" y="98" font-size="30" fill="#4b5563" text-anchor="middle">或 Agent 发来</text>
+    <text x="100" y="128" font-size="30" fill="#4b5563" text-anchor="middle">去掉 Markdown</text>
+  </g>
+
+  <line x1="270" y1="560" x2="330" y2="560" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <g transform="translate(340, 490)">
+    <rect x="0" y="0" width="400" height="140" rx="16" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+    <text x="200" y="54" font-size="36" font-weight="bold" fill="#b45309" text-anchor="middle">9 个 TTS 引擎选一个</text>
+    <text x="200" y="94" font-size="30" fill="#4b5563" text-anchor="middle">Qwen3-TTS · Chatterbox · Kokoro</text>
+    <text x="200" y="126" font-size="30" fill="#4b5563" text-anchor="middle">LuxTTS · TADA · OmniVoice …</text>
+  </g>
+
+  <line x1="750" y1="560" x2="890" y2="560" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <g transform="translate(900, 490)">
+    <rect x="0" y="0" width="120" height="140" rx="16" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <path d="M22 62 L38 62 L56 42 L56 98 L38 78 L22 78 Z" fill="none" stroke="#b91c1c" stroke-width="3"/>
+    <path d="M68 54 Q78 70 68 86" fill="none" stroke="#b91c1c" stroke-width="3"/>
+    <text x="60" y="126" font-size="32" fill="#b91c1c" text-anchor="middle">克隆声音</text>
+  </g>
+
+  <!-- ===== Shared pill ===== -->
+  <g transform="translate(60, 680)">
+    <rect x="0" y="0" width="960" height="120" rx="16" fill="#111827"/>
+    <circle cx="50" cy="60" r="14" fill="#22d3ee"/>
+    <text x="90" y="52" font-size="34" font-weight="bold" fill="#ffffff">同一个屏幕悬浮胶囊</text>
+    <text x="90" y="96" font-size="30" fill="#cbd5e1">录音中 → 转写中 → 润色中 ｜ Agent 说话中 · Morgan · 00:03</text>
+  </g>
+
+  <!-- ===== MCP entry ===== -->
+  <line x1="540" y1="800" x2="540" y2="850" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <g transform="translate(60, 860)">
+    <rect x="0" y="0" width="960" height="260" rx="16" fill="#f0f9ff" stroke="#0e7490" stroke-width="2"/>
+    <text x="480" y="56" font-size="40" font-weight="bold" fill="#0e7490" text-anchor="middle">MCP 服务器 · 11 个工具</text>
+    <text x="480" y="108" font-size="32" fill="#4b5563" text-anchor="middle">Claude Code · Cursor · Windsurf · Cline · VS Code</text>
+    <text x="480" y="156" font-size="32" fill="#4b5563" text-anchor="middle">每个 Agent 绑定一个声音，调用 voicebox_speak</text>
+    <text x="480" y="222" font-size="34" fill="#0e7490" text-anchor="middle">http://127.0.0.1:17493/mcp</text>
+  </g>
+
+  <!-- Bottom caption -->
+  <text x="60" y="1160" font-size="30" fill="#6b7280">全部在本机运行 · 联网只在下载模型时发生</text>
+</svg>
