@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="960" viewBox="0 0 1080 960">
+  <rect width="1080" height="960" fill="#f7f8fa"/>
+  <text x="48" y="86" font-size="56" fill="#111827" font-weight="800">DevAll 架构：编排与调度分离</text>
+  <text x="48" y="136" font-size="34" fill="#4b5563">用户声明图结构，循环展开与状态保持交给引擎</text>
+
+  <rect x="48" y="170" width="984" height="150" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="76" y="226" font-size="44" fill="#1d4ed8" font-weight="800">可视化画布</text>
+  <text x="1004" y="222" font-size="30" fill="#1d4ed8" text-anchor="end">拖拽节点连边，支持 Human 介入</text>
+  <rect x="76" y="254" width="96" height="48" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="124" y="287" font-size="30" fill="#1d4ed8" text-anchor="middle">教程</text>
+  <rect x="188" y="254" width="96" height="48" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="236" y="287" font-size="30" fill="#1d4ed8" text-anchor="middle">编排</text>
+  <rect x="300" y="254" width="96" height="48" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="348" y="287" font-size="30" fill="#1d4ed8" text-anchor="middle">执行</text>
+  <rect x="412" y="254" width="96" height="48" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="460" y="287" font-size="30" fill="#1d4ed8" text-anchor="middle">检视</text>
+
+  <line x1="540" y1="328" x2="540" y2="358" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M540 366l-8-12h16z" fill="#94a3b8"/>
+
+  <rect x="48" y="374" width="984" height="150" rx="14" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="76" y="430" font-size="44" fill="#0e7490" font-weight="800">MAS 编译引擎</text>
+  <text x="1004" y="426" font-size="30" fill="#0e7490" text-anchor="end">YAML 规范编译为可执行图</text>
+  <rect x="76" y="458" width="440" height="48" rx="10" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
+  <text x="296" y="491" font-size="30" fill="#0e7490" text-anchor="middle">七类异构节点</text>
+  <rect x="540" y="458" width="468" height="48" rx="10" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
+  <text x="774" y="491" font-size="30" fill="#0e7490" text-anchor="middle">语义边：激活 · 数据 · 控制</text>
+
+  <line x1="540" y1="532" x2="540" y2="562" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M540 570l-8-12h16z" fill="#94a3b8"/>
+
+  <rect x="48" y="578" width="984" height="230" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="76" y="634" font-size="44" fill="#6d28d9" font-weight="800">CADET 执行引擎</text>
+  <text x="1004" y="630" font-size="30" fill="#6d28d9" text-anchor="end">环感知动态执行拓扑</text>
+  <rect x="76" y="664" width="293" height="120" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="222" y="706" font-size="32" fill="#6d28d9" font-weight="700" text-anchor="middle">SCC 凝聚</text>
+  <text x="222" y="754" font-size="30" fill="#6d28d9" text-anchor="middle">循环收缩成节点</text>
+  <text x="381" y="724" font-size="30" fill="#6d28d9" text-anchor="middle">→</text>
+  <rect x="393" y="664" width="293" height="120" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="539" y="706" font-size="32" fill="#6d28d9" font-weight="700" text-anchor="middle">分层调度</text>
+  <text x="539" y="754" font-size="30" fill="#6d28d9" text-anchor="middle">无环图逐层推进</text>
+  <text x="698" y="724" font-size="30" fill="#6d28d9" text-anchor="middle">→</text>
+  <rect x="710" y="664" width="293" height="120" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="856" y="706" font-size="32" fill="#6d28d9" font-weight="700" text-anchor="middle">回边迭代</text>
+  <text x="856" y="754" font-size="30" fill="#6d28d9" text-anchor="middle">输出递延下一轮</text>
+
+  <line x1="540" y1="816" x2="540" y2="846" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M540 854l-8-12h16z" fill="#94a3b8"/>
+
+  <rect x="48" y="862" width="984" height="72" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="540" y="908" font-size="32" fill="#15803d" font-weight="700" text-anchor="middle">产出：跨域产物 + 执行轨迹 + token 用量</text>
+</svg>

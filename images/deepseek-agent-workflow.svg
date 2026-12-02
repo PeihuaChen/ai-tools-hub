@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1160" viewBox="0 0 1080 1160">
+  <rect width="1080" height="1160" fill="#f7f8fa"/>
+  <text x="48" y="105" font-size="60" font-weight="800" fill="#111827">主动式 Agent 的工作流</text>
+  <text x="48" y="158" font-size="34" fill="#4b5563">七个核心概念，五个阶段，一条直线</text>
+  <rect x="180" y="190" width="720" height="144" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="244" cy="260" r="30" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/><text x="244" y="272" font-size="34" font-weight="800" fill="#1d4ed8" text-anchor="middle">1</text>
+  <text x="300" y="246" font-size="40" font-weight="800" fill="#111827">监听 Source · Trigger</text>
+  <text x="300" y="306" font-size="32" fill="#4b5563">GitHub 与飞书的事件流</text>
+  <line x1="540" y1="336" x2="540" y2="366" stroke="#94a3b8" stroke-width="2.5"/><path d="M533 362 L547 362 L540 376 Z" fill="#94a3b8"/>
+  <rect x="180" y="378" width="720" height="144" rx="14" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <circle cx="244" cy="448" r="30" fill="#ffffff" stroke="#0e7490" stroke-width="2"/><text x="244" y="460" font-size="34" font-weight="800" fill="#0e7490" text-anchor="middle">2</text>
+  <text x="300" y="434" font-size="40" font-weight="800" fill="#111827">评估 Eval</text>
+  <text x="300" y="494" font-size="32" fill="#4b5563">先过代码关卡，再过模型判断</text>
+  <line x1="540" y1="524" x2="540" y2="554" stroke="#94a3b8" stroke-width="2.5"/><path d="M533 550 L547 550 L540 564 Z" fill="#94a3b8"/>
+  <rect x="180" y="566" width="720" height="144" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <circle cx="244" cy="636" r="30" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/><text x="244" y="648" font-size="34" font-weight="800" fill="#6d28d9" text-anchor="middle">3</text>
+  <text x="300" y="622" font-size="40" font-weight="800" fill="#111827">授权 Ticket · Mandate</text>
+  <text x="300" y="682" font-size="32" fill="#4b5563">一张工单，一纸授权</text>
+  <line x1="540" y1="712" x2="540" y2="742" stroke="#94a3b8" stroke-width="2.5"/><path d="M533 738 L547 738 L540 752 Z" fill="#94a3b8"/>
+  <rect x="180" y="754" width="720" height="144" rx="14" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <circle cx="244" cy="824" r="30" fill="#ffffff" stroke="#b45309" stroke-width="2"/><text x="244" y="836" font-size="34" font-weight="800" fill="#b45309" text-anchor="middle">4</text>
+  <text x="300" y="810" font-size="40" font-weight="800" fill="#111827">执行 Executor</text>
+  <text x="300" y="870" font-size="32" fill="#4b5563">独立会话，独立目录</text>
+  <line x1="540" y1="900" x2="540" y2="930" stroke="#94a3b8" stroke-width="2.5"/><path d="M533 926 L547 926 L540 940 Z" fill="#94a3b8"/>
+  <rect x="180" y="942" width="720" height="144" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <circle cx="244" cy="1012" r="30" fill="#ffffff" stroke="#15803d" stroke-width="2"/><text x="244" y="1024" font-size="34" font-weight="800" fill="#15803d" text-anchor="middle">5</text>
+  <text x="300" y="998" font-size="40" font-weight="800" fill="#111827">回写 Channel</text>
+  <text x="300" y="1058" font-size="32" fill="#4b5563">结果回到原会话</text>
+  <text x="540" y="1130" font-size="32" fill="#4b5563" text-anchor="middle">新业务不加新概念，只变成属性或提示词</text>
+</svg>

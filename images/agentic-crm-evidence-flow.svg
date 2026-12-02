@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760">
+  <rect width="1080" height="760" fill="#f7f8fa"/>
+
+  <!-- title -->
+  <text x="64" y="100" fill="#111827" font-size="60" font-weight="800">证据账本：只认观察，不认猜测</text>
+  <text x="64" y="162" fill="#4b5563" font-size="34">工具不接受置信度评分，只上报在哪看到什么</text>
+
+  <!-- left card: sources -->
+  <rect x="64" y="240" width="300" height="360" rx="16" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="92" y="310" fill="#111827" font-size="44" font-weight="700">观察来源</text>
+  <text x="92" y="380" fill="#1f2937" font-size="34">邮件与签名块</text>
+  <text x="92" y="440" fill="#1f2937" font-size="34">会议出席人</text>
+  <text x="92" y="500" fill="#1f2937" font-size="34">GitHub 与网页</text>
+
+  <!-- arrow: left -> middle -->
+  <line x1="364" y1="420" x2="412" y2="420" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M412 412 L428 420 L412 428 Z" fill="#94a3b8"/>
+
+  <!-- middle card: ledger -->
+  <rect x="428" y="240" width="300" height="360" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="456" y="310" fill="#1d4ed8" font-size="44" font-weight="700">证据账本</text>
+  <text x="456" y="380" fill="#1f2937" font-size="34">为证据定价</text>
+  <text x="456" y="440" fill="#1f2937" font-size="34">不信置信度</text>
+  <text x="456" y="500" fill="#1f2937" font-size="34">强弱两路分流</text>
+
+  <!-- arrows: middle -> outcomes -->
+  <line x1="728" y1="350" x2="748" y2="330" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M748 322 L764 322 L756 336 Z" fill="#94a3b8"/>
+  <line x1="728" y1="490" x2="748" y2="510" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M756 504 L764 518 L748 518 Z" fill="#94a3b8"/>
+
+  <!-- top right card: strong evidence -->
+  <rect x="764" y="240" width="260" height="170" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="792" y="300" fill="#15803d" font-size="44" font-weight="700">强证据</text>
+  <text x="792" y="372" fill="#1f2937" font-size="32">直接写入记录</text>
+
+  <!-- bottom right card: weak evidence -->
+  <rect x="764" y="430" width="260" height="170" rx="16" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="792" y="490" fill="#b45309" font-size="44" font-weight="700">弱证据</text>
+  <text x="792" y="562" fill="#1f2937" font-size="32">交人工确认</text>
+
+  <!-- bottom principle -->
+  <text x="540" y="706" fill="#b91c1c" font-size="36" font-weight="700" text-anchor="middle">一条自信但错误的信息，比空白字段更糟</text>
+</svg>

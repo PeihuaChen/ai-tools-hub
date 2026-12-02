@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1210" viewBox="0 0 1080 1210">
+  <rect width="1080" height="1210" fill="#f7f8fa"/>
+  <text x="48" y="86" font-size="56" fill="#111827" font-weight="800">ChatDev 三年演进线</text>
+  <text x="48" y="136" font-size="34" fill="#4b5563">从「虚拟软件公司」到「零代码编排一切」</text>
+  <line x1="200" y1="220" x2="200" y2="1106" stroke="#94a3b8" stroke-width="2.5"/>
+
+  <text x="186" y="278" font-size="34" fill="#1d4ed8" font-weight="700" text-anchor="end">2023.07</text>
+  <circle cx="200" cy="266" r="10" fill="#1d4ed8" stroke="#ffffff" stroke-width="3"/>
+  <rect x="232" y="196" width="800" height="140" rx="14" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="260" y="248" font-size="36" fill="#111827" font-weight="700">论文发布：虚拟软件公司登场</text>
+  <text x="260" y="308" font-size="30" fill="#4b5563">聊天链 + 交流式去幻觉，后获 ACL 2024 收录</text>
+
+  <text x="186" y="432" font-size="34" fill="#b45309" font-weight="700" text-anchor="end">2023.09</text>
+  <circle cx="200" cy="420" r="10" fill="#b45309" stroke="#ffffff" stroke-width="3"/>
+  <rect x="232" y="350" width="800" height="140" rx="14" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="260" y="402" font-size="36" fill="#111827" font-weight="700">媒体刷屏：7 分钟 1 美元</text>
+  <text x="260" y="462" font-size="30" fill="#4b5563">「7 分钟 / 1 美元造软件」报道出自 NDTV 等</text>
+
+  <text x="186" y="586" font-size="34" fill="#0e7490" font-weight="700" text-anchor="end">2024.06</text>
+  <circle cx="200" cy="574" r="10" fill="#0e7490" stroke="#ffffff" stroke-width="3"/>
+  <rect x="232" y="504" width="800" height="140" rx="14" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="260" y="556" font-size="36" fill="#111827" font-weight="700">MacNet：拓扑升级为 DAG</text>
+  <text x="260" y="616" font-size="30" fill="#4b5563">有向无环图协作，支持上千智能体不爆上下文</text>
+
+  <text x="186" y="740" font-size="34" fill="#6d28d9" font-weight="700" text-anchor="end">2025.09</text>
+  <circle cx="200" cy="728" r="10" fill="#6d28d9" stroke="#ffffff" stroke-width="3"/>
+  <rect x="232" y="658" width="800" height="140" rx="14" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="260" y="710" font-size="36" fill="#111827" font-weight="700">Puppeteer 入选 NeurIPS</text>
+  <text x="260" y="770" font-size="30" fill="#4b5563">强化学习中央编排器，动态激活与排序</text>
+
+  <text x="186" y="894" font-size="34" fill="#b91c1c" font-weight="700" text-anchor="end">2026.01</text>
+  <circle cx="200" cy="882" r="10" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+  <rect x="232" y="812" width="800" height="140" rx="14" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="260" y="864" font-size="36" fill="#111827" font-weight="700">DevAll 2.0 正式发布</text>
+  <text x="260" y="924" font-size="30" fill="#4b5563">转型零代码编排平台，1.0 转入维护</text>
+
+  <text x="186" y="1048" font-size="34" fill="#15803d" font-weight="700" text-anchor="end">2026.11</text>
+  <circle cx="200" cy="1036" r="10" fill="#15803d" stroke="#ffffff" stroke-width="3"/>
+  <rect x="232" y="966" width="800" height="140" rx="14" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="260" y="1018" font-size="36" fill="#111827" font-weight="700">现状：34.9k Stars</text>
+  <text x="260" y="1078" font-size="30" fill="#4b5563">EMNLP 2026 论文，复现三大场景</text>
+
+  <rect x="48" y="1130" width="984" height="56" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="540" y="1167" font-size="32" fill="#1d4ed8" font-weight="700" text-anchor="middle">主线：协作结构从「写死」走向「运行时决定」</text>
+</svg>
