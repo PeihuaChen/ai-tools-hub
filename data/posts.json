@@ -1,6 +1,24 @@
 {
-  "total": 224,
+  "total": 225,
   "posts": [
+    {
+      "slug": "agentic-first-crm-trycompai-deep-dive-2026",
+      "title": "Agent 优先的 CRM 长什么样：开源项目 trycompai/crm 深度调研",
+      "date": "2026-12-03",
+      "category": "AI行业观察",
+      "description": "HubSpot 报价 8 万美元一年，Comp AI 创始人花半天写了个 CRM 并开源，4 个月收获 1.2 万 Star。拆解它的 Agent 优先设计：证据账本、自调度工作队列与断网沙箱。",
+      "keywords": [
+        "AI CRM",
+        "AI Agent",
+        "开源软件",
+        "trycompai",
+        "eve"
+      ],
+      "read_time": "18 分钟",
+      "word_count": 10951,
+      "view_count": 0,
+      "created_at": "2026-12-05 04:27:52"
+    },
     {
       "slug": "chatdev-2-devall-multi-agent-deep-dive-2026",
       "title": "ChatDev 2.0 深度调研：清华系明星项目如何从写代码转向「编排一切」",
@@ -423,7 +441,7 @@
         "推理引擎"
       ],
       "read_time": "16 分钟",
-      "word_count": 11415,
+      "word_count": 11077,
       "view_count": 0,
       "created_at": "2026-10-27 12:12:56"
     },

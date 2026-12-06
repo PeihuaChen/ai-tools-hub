@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent 优先的 CRM 长什么样：开源项目 trycompai/crm 深度调研</title>
+    <meta name="description" content="HubSpot 报价 8 万美元一年，Comp AI 创始人花半天写了个 CRM 并开源，4 个月收获 1.2 万 Star。拆解它的 Agent 优先设计：证据账本、自调度工作队列与断网沙箱。">
+    <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script>
+        // 立即应用主题，避免闪烁
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f6fa3b9fcd145f1b6f00f52f1a39fc7"}'></script><!-- End Cloudflare Web Analytics --></head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="../">← 返回首页</a>
+                <a href="../archive.html">全部文章</a>
+            </nav>
+        </header>
+        
+        <article>
+            <h1 class="post-title">Agent 优先的 CRM 长什么样：开源项目 trycompai/crm 深度调研</h1>
+            <div class="post-meta">
+                <span class="cat">AI行业观察</span>
+                <span>2026-12-03 · 18 分钟</span>
+            </div>
+            <p>2026 年 7 月 31 日，一家销售团队不到 10 人的创业公司，收到了 HubSpot 的报价：一年 8 万美元。</p>
+<p>HubSpot 卖的是 CRM，也就是销售团队用来管理客户、跟进订单的那类软件。</p>
+<p>创始人 Lewis Carhart 没有去讨价还价：他当天花了半天，自己写出一个 CRM 的第一版；第二天，就把代码以 MIT 许可（任何人都可以免费使用、修改，甚至商用）公开到了 GitHub。</p>
+<p>四个月后，这个叫 trycompai/crm 的项目在 GitHub 上拿到了 12,321 个 Star（可以理解为点赞或收藏）和 1,840 个 Fork，版本号更新到了 1.16。</p>
+<p>它的官方定位只有一句话：Agentic-first CRM，翻译过来就是「Agent 优先的 CRM」。</p>
+<p>它想回答的问题也很直接：如果一个 CRM 从第一行代码起，就是为 AI Agent（也叫「智能体」，指能自己调用工具、连续完成任务的 AI 程序）设计的，它会变成什么样？</p>
+<h2 id="hubspot-8">一、起因：HubSpot 报价一年 8 万美元，创始人半天写出替代品</h2>
+<p>先交代一下背景。Comp AI 是美国迈阿密的一家合规自动化公司，主业是帮企业用 AI 完成 SOC 2 这类安全合规审计。</p>
+<p>2026 年 9 月，它刚完成 3,400 万美元的 A 轮融资，由 Roo Capital 和 Grand Ventures 领投，累计融资超过 3,600 万美元。</p>
+<p>一家做合规的公司，为什么会去做 CRM？原因很简单：嫌贵。据日本技术媒体 gihyo.jp 报道，Carhart 在 7 月 31 日的帖子里说，HubSpot 给他们不到 10 人的销售团队开出了年付 8 万美元的报价，他随即花了半天，写出了 CRM 的第一版。</p>
+<p>8 月 1 日，代码以 MIT 许可正式公开。</p>
+<p>有一点需要说明：这个故事来自创始人的自述，再经媒体转述，那张报价单本身并没有公开。不过后续的数据都是公开的：4 个月 1.2 万 Star、两百多个 PR（开发者提交的代码修改请求），还衍生出了 Convex 移植版等社区分支。</p>
+<p>它也不是一个玩具。这个 CRM 能管理联系人、公司、商机（潜在订单）、任务和销售管道，能同步 Gmail 邮件和日历，Comp AI 自己就在用它。项目 README（说明文档）写得很直白：这是一个可以跑在你自己环境里的完整产品。</p>
+<h2 id="agent-ai">二、「Agent 优先」是什么意思：AI 是主角，人只做裁判</h2>
+<p>回到开头的问题：一个为 AI Agent 设计的 CRM，到底哪里不一样？市面上的 CRM，大致可以分为三类：</p>
+<ul>
+<li><strong>传统 CRM</strong>：本质是一个数据库，前面摆着一堆表单，靠销售人员手动往里填</li>
+<li><strong>加了 AI 的 CRM</strong>：在表单旁边加一个聊天框，人可以提问，AI 来回答</li>
+<li><strong>Agent 优先的 CRM</strong>：Agent 自己运转，客户记录是它干活时顺手留下的</li>
+</ul>
+<p>第三类和前两类的区别，不在功能列表的长短，而在运行方式。在这个项目里，Agent 有自己独立的部署、自己的调度和自己的任务队列。下一个调查谁、什么时候回头复查，都由它自己决定；它还有一笔调研预算，花完就停。</p>
+<p>README 里有一句话概括得最到位：<strong>Agent 不是 CRM 的一个功能，CRM 才是 Agent 的笔记本。</strong> 过去是把 AI 当作 CRM 的附加功能，这里正好反过来：Agent 是干活的主体，CRM 只是它随手记录的地方。</p>
+<p>所以你把浏览器关掉，它照样在干活。用技术术语说，整个过程没有任何一个环节是「请求—响应」式的；换成大白话，就是没有任何一步需要等人来发起请求。</p>
+<p>人的角色也跟着变了：不再是往系统里录数据的录入员，而是做裁决的人。Agent 拿不准的事，会变成一条建议，等人来拍板。</p>
+<h2 id="_1">三、三个核心设计</h2>
+<p>这个项目最值得看的，是下面三个设计。</p>
+<h3 id="_2">证据账本：只记看到的，不许猜</h3>
+<p>这个项目有一条铁规矩：<strong>关于一个人的任何信息，都不许猜。</strong></p>
+<p>具体怎么做到？所有工具都不接受「置信度评分」，也就是不允许 AI 自己给一条信息打分，说「这条有 90% 的把握」。README 给的理由是：让模型给自己的确定性打分，它一定会打，而且错误总是偏向「让自己显得有用」的那一边，把没把握的说成有把握。</p>
+<p>替代方案就是「证据账本」。这个名字听着抽象，可以把它想成会计记账：每一笔都要附原始凭证，写清楚是在哪里看到的，不能凭印象记。</p>
+<p>在系统里，工具只负责上报它实际观察到的事实，比如 <code>crm.signature-block</code>（在对方的邮件签名里看到的）和 <code>github.account-identity</code>（从对方的 GitHub 账号确认的）。</p>
+<p>接着由账本给每条证据「定价」，分成两路处理：</p>
+<ul>
+<li><strong>强证据</strong>：直接写进客户记录</li>
+<li><strong>弱证据</strong>：变成一条建议，等人确认</li>
+</ul>
+<p><img alt="证据账本流转：工具只上报观察，强证据写入记录，弱证据交给人工" src="../images/agentic-crm-evidence-flow.png" /></p>
+<p>图里的流程用文字再说一遍：Agent 只能提交「在哪里看到了什么」，判断强弱的是证据账本，人只需要处理弱证据。</p>
+<p>打个比方：如果一条信息是对方在邮件签名里自己写的职位和公司，来源很直接，可以当作强证据；如果只是 Agent 根据网上的零碎线索推测「这个人可能跳槽了」，那就只能算弱证据，要等人确认。</p>
+<p>为什么要这么费劲地防错？README 的解释很实在：一条自信但错误的客户信息，比空白字段更糟，因为空白大家都看得见，而错误的信息没人看得出它是错的。</p>
+<h3 id="agent">工作队列：Agent 自己排班，但必须写明理由</h3>
+<p>前面说 Agent 不用人触发也能自己干活，这件事靠的是 Postgres 数据库里的一个任务队列。</p>
+<p>做法是这样的：每个待办任务在队列里占一行；调度器来领任务时，用数据库的行锁机制（<code>FOR UPDATE SKIP LOCKED</code>）把这一行「租」走。这样做有两个好处：</p>
+<ul>
+<li>同时跑两个调度器，也不会领到同一个任务</li>
+<li>任务跑到一半程序挂了，租约到期后会自动释放，不会一直卡着</li>
+</ul>
+<p>调度器本身（代码文件叫 <code>dispatch.ts</code>）不做任何决策，只负责把到期的任务租出去，每个任务单独开一个会话去跑。</p>
+<p>决定权在 Agent 手里。它想在 14 天后再回头看某个联系人，就必须调用 <code>schedule_recheck</code> 这个功能，并且写明理由。这个理由，销售人员看得到。</p>
+<p>README 对此有一句评价：<strong>一个说不清为什么 14 天后要回来的 Agent，有的不是理由，是默认值。</strong> 意思是，如果它答不上来「14 天后回来干什么」，那这个「14 天」就不是它想出来的安排，只是程序里写死的默认数字。</p>
+<p>整个 Agent 的构成也很精简：</p>
+<ul>
+<li><strong>18 个手写工具</strong>：Agent 能执行的动作，比如 <code>research_person</code>（调研某个人）、<code>enrich_company</code>（补充公司信息）、<code>record_fact</code>（记录一条事实）</li>
+<li><strong>4 个 Markdown 技能文件</strong>：相当于写给 Agent 看的操作手册，分别讲怎么处理证据、怎么匹配身份、哪些数据不能碰、怎么写简报</li>
+<li><strong>1 个调度器</strong>：就是上面说的那个</li>
+</ul>
+<p>工具是代码文件，技能是 Markdown 文档，它们和普通代码一样纳入版本管理，改过什么都有记录可查。</p>
+<h3 id="_3">断网沙箱：不给网络，也不给数据库</h3>
+<p>Agent 干活的地方叫「沙箱」，也就是一个隔离出来的运行环境。里面有 bash 命令行、grep 和 glob 这类查找文本与文件的工具，以及一个工作目录。</p>
+<p>但它受到两条硬限制：<strong>完全不能联网</strong>（出站网络全部禁止），并且<strong>永远拿不到数据库的连接凭证</strong>。</p>
+<p>为什么敢直接断网？因为联网已经有人负责了：要抓网页，由应用运行时的 <code>web_fetch</code> 工具去做；要搜索，用模型服务商提供的 <code>web_search</code>。沙箱自己断网，并不损失任何能力。</p>
+<p>而断网堵住的，是一条很具体的泄露路径：没有网络，客户邮件的正文就不可能被一条 shell 命令悄悄发到外面去。</p>
+<p>README 的说法更直白：<strong>一个既有凭证又能联网的 shell，哪怕只是内部工具，看起来也是一副为数据外泄准备好的样子；两样都没有的 shell，就只是一个文本处理器。</strong></p>
+<h2 id="_4">四、技术栈与部署</h2>
+<p>这一节偏技术，不打算自己部署的读者，可以直接跳到下一节。</p>
+<p>整个项目基于 Bun（一种 JavaScript 运行时）和 Turborepo（管理多子项目的工具）搭建，代码放在同一个仓库里，但拆成三个可以独立部署的部分：</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>技术</th>
+<th>端口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端</td>
+<td>Next.js + shadcn/ui</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>API</td>
+<td>NestJS + tRPC</td>
+<td>3001</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>eve 框架</td>
+<td>独立</td>
+</tr>
+</tbody>
+</table>
+<p>用大白话解释一下：前端就是你在浏览器里看到的界面；API 负责响应界面的各种请求，比如同步邮箱；Agent 是在后台自己干活的那个部分。</p>
+<p>数据存在 Postgres 数据库里（官方推荐云服务 Neon），通过 Prisma 这个工具读写；Redis 是可选项，用来做共享缓存。</p>
+<p>登录功能由 Better Auth 提供，支持 Google 账号、Microsoft 账号，也支持企业自建的登录系统（IdP）。调用大模型则统一经过 Vercel AI Gateway 这个网关，所以不会被绑定在某一家模型厂商上。</p>
+<p>Agent 部分用的 eve 框架值得一提。这是 Vercel 在 2026 年 6 月开源的 Agent 框架，官方把它比作「Agent 界的 Next.js」，而 Next.js 正是 Vercel 出品、在前端圈非常流行的框架。</p>
+<p>eve 采用「文件系统优先」的设计：一个 Agent 就是一个文件夹，指令、工具、接入渠道各放在约定的位置；运行中的会话进度会被保存下来，重新部署也不会丢。trycompai/crm 是它目前最出名的实战案例。</p>
+<p><img alt="部署架构：三个独立进程，共用同一个 Postgres 数据库" src="../images/agentic-crm-architecture.png" /></p>
+<p>这张图的意思是：前端和 API 是给人用的，Agent 是负责维护记录的，三者之间只靠同一个数据库和同一套密钥协作。</p>
+<p>想在本地跑起来，只需要装好 Bun 和 Docker，五行命令：</p>
+<pre><code class="language-sh">git clone https://github.com/trycompai/crm.git
+cd crm &amp;&amp; cp .env.example .env
+bun install
+docker compose up -d
+bun run db:deploy &amp;&amp; bun run dev
+</code></pre>
+<p>依次是：下载代码、复制配置文件、安装依赖、启动数据库、初始化数据库并运行。</p>
+<p>付费数据源全部是可选项。一个 API Key 都不配也能跑，因为你自己邮箱里的往来邮件、会议记录和邮件签名，本身就是最好而且免费的证据。README 的说法是：没有任何一家数据商，能卖给你一封对方本人从自己邮箱发来的回信。</p>
+<p>每多配一个 Key，Agent 就多一条调查渠道：配了 Perplexity，它能搜公开网页；配了 Context，它能拿到公司品牌数据和 LinkedIn 档案。</p>
+<p>每次会话启动时，系统都会告诉 Agent 当前这个实例有哪些渠道可用，并打印在启动日志里。Agent 据此安排调查，而不是挨个去试、失败了才发现缺什么。</p>
+<h2 id="_5">五、它适合谁，不适合谁</h2>
+<p>这个项目在不少地方刻意做得简单，但每一处简单，都对应着一类不适合用它的人。</p>
+<p><strong>它只服务一个团队，也没有角色权限。</strong> 一套系统只给一个人或一个团队用，术语叫「单租户」。</p>
+<p>权限控制只有一个登录白名单，也就是环境变量 <code>ALLOWED_SIGN_IN</code>：名单不配置，就没人能登录。出错时是往「锁死」的方向错，这是安全的一面。</p>
+<p>但只要登录进来，所有人都能读写全部记录，没有销售总监和销售代表的区别。所以它适合一个人用，或者一个愿意共享全部销售数据的小团队。</p>
+<p><strong>它绕不开 Google 和 Vercel。</strong> 登录和邮件同步依赖 Google 或 Microsoft 账号，调用模型依赖 Vercel AI Gateway 的 Key。自己部署完全可行，但这几家绕不开。</p>
+<p>另外，项目发布初期只支持 Google，对 Microsoft 的支持是后来才加上的。</p>
+<p><strong>隐私要自己把关。</strong> Agent 会读邮件正文、会议出席人和邮件签名；一旦启用外部数据源，姓名、邮箱域名、雇主信息就可能被发给第三方。拿真实客户数据来跑之前，要先想清楚登录白名单里放谁、数据会流向哪里。</p>
+<p><strong>它还很年轻。</strong> 项目 2026 年 8 月才发布，到现在才四个多月，目前的版本号是 1.16。</p>
+<p>在技术社区 Hacker News 的讨论里，有人提出了一个更根本的疑问：让 Agent 从邮件里挖出「客户那边的联系人发的牢骚」并存进 CRM，算不算 CRM 该干的事？这个边界，社区还在摸索。</p>
+<h2 id="_6">六、放到行业里看：它站在什么位置</h2>
+<p>这个项目出现的时机并不是偶然。研究机构 Gartner 有一个预测：到 2026 年底，40% 的企业应用会嵌入专门用来执行任务的 AI Agent，而 2025 年这个比例还不到 5%（数字转引自 Sisgain 的行业指南）。</p>
+<p>赛道上的玩家，大致可以分为三类：</p>
+<ul>
+<li><strong>AI 原生的商业产品</strong>：Day.ai、Clarify、Lightfield 等，主打「记录由 AI 自己写，不用人填」</li>
+<li><strong>开源 CRM</strong>：最出名的是 Twenty，定位是 Salesforce 的开源替代品，也在往 AI 方向演进</li>
+<li><strong>老牌厂商加 AI</strong>：Salesforce 的 Agentforce、HubSpot 的 Breeze，都是在现有产品上叠加 Agent 能力</li>
+</ul>
+<p>在这个版图里，trycompai/crm 的位置比较特别：它把 Agent 当成整个系统的中心来设计，同时又采用最开放的 MIT 许可。可以说，目前把「Agent 优先」做到底、还完全开源的，只有它一个。</p>
+<p>1.16 版本还加入了带审核的 MCP 集成：接入外部服务时，按「只读」或「读写」分级授权，工具有变动还需要人工复审。</p>
+<p>MCP（Model Context Protocol）是让 AI 连接外部工具和数据的一个通用接口标准。它的来龙去脉，可以看《<a href="../posts/mcp-vs-a2a-ai-agent-protocols-deep-dive-2026.html">MCP vs A2A：重塑 AI Agent 生态的两大协议深度解析</a>》一文。</p>
+<p>它还带来一个关于定价的思考。当主流 CRM 对不到 10 人的团队报出一年 8 万美元，而一个 MIT 许可的开源替代品，第一版只花了创始人半天时间，这本身就已经是对 SaaS 定价的一次公开质问。</p>
+<p>如果是想真正把这类 Agent 用起来的团队，落地方法可以参考《<a href="../posts/enterprise-ai-agent-deployment-guide-2026.html">企业AI Agent部署实战：从0到1600个Agent的落地路径</a>》；治理和监控上的隐性投入，可以看《<a href="../posts/agent-governance-observability-hidden-costs.html">AI Agent治理与可观测性：企业落地的隐藏成本</a>》。</p>
+<h2 id="_7">小结</h2>
+<p>最后把全文的要点收在一起：</p>
+<ul>
+<li><strong>起因</strong>：HubSpot 一年 8 万美元的报价，让 Comp AI 的创始人花半天写了一个 CRM 并开源，4 个月拿到 1.2 万 Star</li>
+<li><strong>核心理念</strong>：Agent 不是 CRM 的一个功能，CRM 才是 Agent 的笔记本；人从录入员变成了裁判</li>
+<li><strong>证据账本</strong>：只记「在哪看到了什么」，不许猜</li>
+<li><strong>工作队列</strong>：Agent 自己安排复查，但必须写明理由</li>
+<li><strong>断网沙箱</strong>：既不能联网，也碰不到数据库</li>
+<li><strong>适合谁</strong>：个人和小团队；需要权限分层的大组织不适合</li>
+<li><strong>意义</strong>：AI 原生 CRM 赛道里，目前唯一「Agent 优先 + 完全开源」的样本，README 本身就值得一读</li>
+</ul>
+<h2 id="_8">免责声明</h2>
+<p>本文基于公开资料整理，仅供技术学习与行业参考，不构成产品采购建议。文中项目数据（Star 数、版本号等）截至 2026 年 11 月 30 日，可能随时间变化。「8 万美元报价」为创始人自述、经媒体转述，未经第三方核实；融资数据来自厂商公告与公开报道。实际部署前请以官方文档为准，并自行评估数据合规要求。</p>
+<h2 id="_9">参考来源</h2>
+<ul>
+<li><a href="https://github.com/trycompai/crm">GitHub —— trycompai/crm：Agentic-first CRM</a></li>
+<li><a href="https://gihyo.jp/article/2026/08/comp-ai-crm">gihyo.jp —— Comp AI、自社開発CRMをMITライセンスで公開</a></li>
+<li><a href="https://techcrunch.com/2026/09/17/comp-ai-sets-eyes-on-a-continiously-agentic-future-for-security-and-complaince/">TechCrunch —— Comp AI sets eyes on a continuously agentic future for security and compliance</a></li>
+<li><a href="https://www.trycomp.ai/press/series-a">Comp AI 官方 —— Series A 融资公告</a></li>
+<li><a href="https://www.securityweek.com/comp-ai-raises-34-million-for-ai-native-compliance-and-security/">SecurityWeek —— Comp AI Raises $34 Million for AI-Native Compliance and Security</a></li>
+<li><a href="https://github.com/vercel/eve">GitHub —— vercel/eve：The Open Framework for Building Agents</a></li>
+<li><a href="https://vercel.com/changelog/introducing-eve-an-open-source-agent-framework">Vercel —— Introducing eve, an open-source agent framework</a></li>
+<li><a href="https://news.ycombinator.com/item?id=49141847">Hacker News —— CRM: An open-source, agentic-first CRM 讨论</a></li>
+<li><a href="https://www.cio.com/article/1255983/customer-relationship-management-crm-trends.html">CIO —— 7 CRM trends for 2026: AI brings decisive action to customer workflows</a></li>
+<li><a href="https://sisgain.com/blogs/agentic-ai-powered-crm-building-guide-2026">Sisgain —— How to Build an Agentic AI-Powered CRM in 2026</a></li>
+<li><a href="https://day.ai/guides/best-agentic-crm">Day.ai —— Best Agentic CRM in 2026: The AI-Native CRM Test</a></li>
+<li><a href="https://github.com/twentyhq/twenty">GitHub —— twentyhq/twenty：The open alternative to Salesforce</a></li>
+</ul>
+<h2 id="_10">延伸阅读</h2>
+<ul>
+<li><a href="../posts/enterprise-ai-agent-deployment-guide-2026.html">企业AI Agent部署实战：从0到1600个Agent的落地路径</a></li>
+<li><a href="../posts/agent-governance-observability-hidden-costs.html">AI Agent治理与可观测性：企业落地的隐藏成本</a></li>
+<li><a href="../posts/agent-production-governance-toolchain-2026.html">Agent 上生产，先过治理这道门：2026 治理工具链为何集中爆发</a></li>
+<li><a href="../posts/mcp-vs-a2a-ai-agent-protocols-deep-dive-2026.html">MCP vs A2A：重塑 AI Agent 生态的两大协议深度解析 - AI知识宇宙 - 用AI采集，用AI生成</a></li>
+<li><a href="../posts/ai-customer-service-agent-landscape-2026.html">智能客服Agent全景2026：国内外厂商盘点、大模型应用场景与成效避坑指南</a></li>
+</ul>
+            
+            
+            <div class="affiliate-box jd">
+                <p style="font-size:1.1em;">🛒 京东 海尔净水选购会场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">京东大促进行中，超值好物等你来选</p>
+                <a href="https://u.jd.com/HOpsSTO" class="btn" target="_blank" rel="nofollow">去京东看看 →</a>
+                <p class="note">* 京东联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+
+            
+            <div class="affiliate-box tb" style="margin-top:15px;background:linear-gradient(135deg,#1a1a2e 0%,#1e1621 100%);border:1px solid #ff7600;">
+                <p style="font-size:1.1em;">🟠 淘宝 淘宝开发工具专场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">淘宝精选好物，超值优惠等你来抢</p>
+                <a href="https://s.taobao.com/search?q=%E5%BC%80%E5%8F%91%E8%80%85%E5%B7%A5%E5%85%B7&commend=all&ssid=s5-e&search_type=item&sourceId=union&unionId=28495695" class="btn" style="background:linear-gradient(135deg,#ff7600,#e85d00);" target="_blank" rel="nofollow">去淘宝看看 →</a>
+                <p class="note">* 淘宝联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+            
+        
+
+<div class="affiliate-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 12px; padding: 25px; margin: 30px 0;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+    <span style="font-size: 24px;">🛒</span>
+    <h3 style="margin: 0; color: #e94560; font-size: 18px;">推荐搭配装备</h3>
+  </div>
+  <p style="color: #aaa; margin: 0 0 15px 0; font-size: 14px;">
+    善其事，利其器。以下硬件能最大化你的AI体验👇
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+    <a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fclick.union.jd.com%2Fjds%3FunionId%3D2012428377%26to%3Dhttps%253A%2F%2Fsearch.jd.com%2FSearch%253Fkeyword%253DMacBook%252520Pro%25252014%252520M4%252520Pro%2526enc%253Dutf-8&platform=jd&article=agentic-first-crm-trycompai-deep-dive-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #e84545; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">京东</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">⚡</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">MacBook Pro 14寸 M4 Pro</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">AI开发者首选笔记本，性能续航双优</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥15000-20000</div>
+      </div>
+    </a>
+<a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fs.taobao.com%2Fsearch%3Fq%3D%25E8%2581%2594%25E6%2583%25B3%2520%25E6%258B%25AF%25E6%2595%2591%25E8%2580%2585%2520Y9000P%26commend%3Dall%26ssid%3Ds5-e%26search_type%3Ditem%26sourceId%3Dunion%26unionId%3D28495695&platform=tb&article=agentic-first-crm-trycompai-deep-dive-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #ff7600; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">淘宝</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">⚡</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">联想拯救者Y9000P 2026</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">AI开发游戏本，i9+RTX4070</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥9000-12000</div>
+      </div>
+    </a>
+  </div>
+  <div style="margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <span style="background: rgba(232, 69, 69, 0.15); color: #e84545; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🔵 京东</span>
+    <span style="background: rgba(255, 118, 0, 0.15); color: #ff7600; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🟠 淘宝</span>
+  </div>
+  <p style="color: #666; font-size: 12px; margin-top: 12px; text-align: center; border-top: 1px solid #0f3460; padding-top: 12px;">
+    🔗 通过以上链接购买可支持本站持续运营 🙏
+  </p>
+</div>
+
+
+</article>
+        
+        <footer>
+            <p>© 2026 AI知识宇宙 - 用AI采集，用AI生成</p>
+        </footer>
+    </div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-switcher" id="theme-switcher" title="切换主题" aria-label="切换主题">
+        <span id="theme-icon">☀️</span>
+    </button>
+
+    <script>
+    // 主题切换功能
+    (function() {
+        var switcher = document.getElementById('theme-switcher');
+        var icon = document.getElementById('theme-icon');
+        
+        function updateIcon(theme) {
+            icon.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+        
+        // 初始化图标
+        var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        updateIcon(currentTheme);
+        
+        switcher.addEventListener('click', function() {
+            var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            var newTheme = isLight ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+    })();
+    </script>
+</body>
+</html>
