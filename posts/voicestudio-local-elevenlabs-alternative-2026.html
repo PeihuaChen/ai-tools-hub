@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全本地语音工厂 VoiceStudio：克隆/配音/听写/有声书一站式，附商用许可红线</title>
+    <meta name="description" content="8 个月拿下 12 万 Star 的全本地 ElevenLabs 替代品：20 个 TTS 引擎、10 个识别引擎、646 种语言、手机端离线可用。拆解它的引擎矩阵、硬件门槛、MCP 集成，以及默认模型不能商用这条最容易踩的红线。">
+    <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script>
+        // 立即应用主题，避免闪烁
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f6fa3b9fcd145f1b6f00f52f1a39fc7"}'></script><!-- End Cloudflare Web Analytics --></head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="../">← 返回首页</a>
+                <a href="../archive.html">全部文章</a>
+            </nav>
+        </header>
+        
+        <article>
+            <h1 class="post-title">全本地语音工厂 VoiceStudio：克隆/配音/听写/有声书一站式，附商用许可红线</h1>
+            <div class="post-meta">
+                <span class="cat">AI行业观察</span>
+                <span>2026-12-07 · 26 分钟</span>
+            </div>
+            <p>GitHub 上一个 2026 年 4 月才建仓的语音项目，到 12 月初已经累积 12.1 万 Star、1.35 万 Fork，PR 编号排到 4586，未关闭的 issue 只有 9 个。它叫 VoiceStudio，自我定位是「开源、完全本地运行的 ElevenLabs 替代品」。</p>
+<p>它把六件事装进了同一个应用：声音克隆、声音设计、视频配音、语音听写、转写、有声书制作。桌面端覆盖 macOS、Windows、Linux，有 Docker 镜像，还有 Android 和 iOS 的离线版本。README 顶部的语言切换栏列了 20 种界面语言，包括简体和繁体中文。</p>
+<p>默认引擎是 k2-fsa 团队的 OmniVoice，支持 646 种语言，模型约 2.3GB，官方说法是 8GB 内存就能起步，不需要 GPU，也不需要注册账号。</p>
+<p>这听起来太像一则广告。本文按落地顺序把它拆开：它到底整合了什么、646 种语言的数字怎么读、在你的硬件上会是什么体验、怎么接进工作流，以及最重要的一节——「免费」和「可商用」之间隔着什么。</p>
+<h2 id="8-12-star">一、8 个月 12 万 Star：它站在什么位置</h2>
+<p>先把基本盘列清楚。以下数据来自 GitHub 仓库页与 API，时间为 2026 年 12 月 1 日。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建仓时间</td>
+<td>2026 年 4 月 9 日</td>
+</tr>
+<tr>
+<td>Star / Fork</td>
+<td>121,184 / 13,525</td>
+</tr>
+<tr>
+<td>最新稳定版</td>
+<td>v0.5.8（11 月 12 日）</td>
+</tr>
+<tr>
+<td>当前测试版</td>
+<td>v0.5.9-beta.12</td>
+</tr>
+<tr>
+<td>未关闭 issue</td>
+<td>9 个</td>
+</tr>
+<tr>
+<td>应用许可证</td>
+<td>AGPL-3.0</td>
+</tr>
+</tbody>
+</table>
+<p>官网另给出一组分发数据：596K 次下载、103K 次 Docker 拉取。v0.5.8 的发布说明里提到，项目在 11 月已经庆祝过 10 万 Star。</p>
+<p>技术栈是三层结构。后端是 Python 加 FastAPI，仓库里 Python 代码约 17MB，负责调度各个语音引擎；前端是 TypeScript 加 Electron，约 8MB；手机端分别用 Swift 和 Kotlin 写了原生界面。另有少量 Rust 用于桌面桥接。</p>
+<p>维护方是印度开发者 Palash Debnath，GitHub 账号注册于 2013 年。LICENSE-NOTICE 里写明贡献者将代码授权给 Yupcha Softwares Private Limited，这是一家印度公司。作者在 README 底部还列了自己的其他项目：OpenGTM、Opal 和 Supermetry，其中 Supermetry 是 VoiceStudio 的「战略赞助商」。</p>
+<p>v0.5.8 的更新日志透露了一个细节：产品分析工具从 PostHog 迁到了 Supermetry，而且只在用户首次启动时明确同意后才开启。对主打本地隐私的项目来说，这是一个值得注意的信号。</p>
+<h3 id="_1">它不是从零开始的</h3>
+<p>仓库自己的竞品分析文档写得很坦率：最直接的对手是 voicebox（MIT 许可，Tauri 技术栈，当时约 2.97 万 Star）；配音赛道上是 pyvideotrans（GPL-3.0，国内开发者 jianchang512 的项目）和 KrillinAI / KlicStudio（GPL-3.0，Go 语言）。</p>
+<p>文档里有一条「许可地面规则」：MIT 代码可以直接移植并保留署名；GPL 代码只能当设计文档读，因为一旦复制就永远是 GPL，会破坏 VoiceStudio 自己的商业双许可模式。</p>
+<p>这份文档同时给 VoiceStudio 自己的能力打了 A 到 D 的等级。声音克隆、声音设计、增量重配音、音频水印是它自称领先的地方；无限长度自动分块和多轨时间线编辑，当时被标为「缺口」。</p>
+<h2 id="20-tts-10">二、它整合了什么：20 个 TTS 引擎和 10 个识别引擎</h2>
+<p>VoiceStudio 本身不是一个语音模型，而是一个「引擎调度器」。它的核心价值是把散落在 Hugging Face 上的开源语音模型收进同一个界面、同一套 API 和同一个 Model Manager。</p>
+<p><img alt="VoiceStudio 引擎矩阵" src="../images/voicestudio-engine-matrix.png" /></p>
+<p>这张图的结论是：VoiceStudio 把 20 个语音合成引擎和 10 个识别引擎收进一个应用，默认路径是 OmniVoice 加 WhisperX，中文用户通常会换到 CosyVoice 3 或 IndexTTS 2.5 配 FunASR。</p>
+<h3 id="20">语音合成：20 个引擎</h3>
+<p>默认引擎是 OmniVoice，由 k2-fsa 团队发布，论文作者列表里有 Daniel Povey，也就是 Kaldi 的主要作者。它采用扩散式语言模型架构，官方称 RTF 最低可到 0.025，也就是比实时快 40 倍。代码 Apache-2.0，权重 CC-BY-NC。</p>
+<p>其余 19 个引擎可以分为几类。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>引擎</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中文优先</td>
+<td>CosyVoice 3、IndexTTS 2.5、GPT-SoVITS</td>
+</tr>
+<tr>
+<td>多语言克隆</td>
+<td>VoxCPM2、Qwen3-TTS、MOSS-TTS</td>
+</tr>
+<tr>
+<td>轻量 / 端侧</td>
+<td>KittenTTS、pockettts、supertonic3</td>
+</tr>
+<tr>
+<td>英伟达专属</td>
+<td>Ming-3.0、Confucius4-TTS</td>
+</tr>
+<tr>
+<td>通用运行时</td>
+<td>audio.cpp、sherpa-onnx、MLX-Audio</td>
+</tr>
+</tbody>
+</table>
+<p>其中 CosyVoice 3 是阿里 FunAudioLLM 的模型，IndexTTS 2.5 是哔哩哔哩的模型，Confucius4-TTS 来自网易有道。v0.5.8 的更新说明提到，Ming-3.0 是一个 0.5B 参数的声音克隆引擎，支持中、英、日、韩、法、德、西七种语言，需要英伟达 GPU。</p>
+<p>每个引擎的语言支持不同。选了引擎不支持的语言，应用会报错并提示该引擎支持哪些语言，而不是硬生成一段发音错误的音频。</p>
+<h3 id="10">语音识别：10 个引擎</h3>
+<p>默认是 WhisperX。中文场景下 FunASR（阿里达摩院）和 SenseVoice 是更常见的选择。此外还有 Faster-Whisper、MLX Whisper、Parakeet TDT、Moonshine、sherpa-onnx 等。最后一个选项是「OpenAI 兼容」，也就是接你自己配置的远程转写服务。</p>
+<p>sherpa-onnx 同时承担实时听写。其他引擎用于转写文件和视频音轨。</p>
+<h3 id="_2">六大功能，一条管线</h3>
+<p>六大功能其实共享同一条管线。</p>
+<p>声音克隆是入口：给一段干净的参考录音，加文字，生成语音。参考录音的转写文本如果没填，应用会自动跑一次转写并保存到声音档案里。</p>
+<p>声音设计是另一个入口：不用参考录音，用文字描述性别、年龄、音高、口音，生成一个新声音。</p>
+<p>视频配音是最复杂的一环：提取音轨、人声分离、转写、翻译、按说话人分配声音、逐段合成、混音导出。多说话人配音依赖 pyannote 做说话人分离。</p>
+<p>听写是一个悬浮小组件，系统级热键触发，用本地引擎识别后自动填入光标所在位置。</p>
+<p>有声书是把长文本或 EPUB 按章节切分，批量合成，支持在脚本里用 <code>#</code> 标题分章、用 <code>[emotion:...]</code> 标注每行情绪。情绪标注在 IndexTTS 2.5、CosyVoice 3 和 VoxCPM2 上生效。</p>
+<p>工具箱里还有几样：人声分离（Demucs 四轨）、音效生成（MOSS-SoundEffect）、翻译、声音转换（把一段录音换声但保留原节奏）。</p>
+<h3 id="_3">水印和合规设计</h3>
+<p>应用内置 AudioSeal 不可见水印，默认给生成的音频加上。竞品分析文档把这列为「独有」功能。v0.5.8 修复了一个问题：水印曾在静音段引入一个微弱的直流偏移。</p>
+<p>Model Manager 会逐个模型展示许可证，区分「模型本身可否商用」「输出物可否商用」「可否再分发」「声音授权」。这是后文第五节的基础。</p>
+<h2 id="646-581k">三、646 种语言怎么读：581k 小时训练数据的分布</h2>
+<p>「646 种语言」是 VoiceStudio 最显眼的数字。它来自 OmniVoice 的语言目录，不是所有引擎的能力总和。其他引擎有自己的语言表，比如 CosyVoice 3 主要覆盖中英日韩，Kokoro 是英语为主。</p>
+<p>OmniVoice 的模型卡写的是「600 多种语言」，VoiceStudio 的 <code>docs/languages.md</code> 给出了精确的 646，并附带一个关键信息：总训练数据 581k 小时，每门语言单独标注了时长。</p>
+<p><img alt="OmniVoice 训练数据分布" src="../images/voicestudio-language-data.png" /></p>
+<p>这张图的结论是：581k 小时训练数据里，英语和汉语占了一半以上，几百种小语种每门只有 8 到 12 小时，646 这个数字在覆盖面上成立，在质量上需要分级看待。</p>
+<p>头部几种语言的数据量如下。</p>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>训练时长</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>英语</td>
+<td>206,061 小时</td>
+</tr>
+<tr>
+<td>汉语普通话</td>
+<td>111,343 小时</td>
+</tr>
+<tr>
+<td>日语</td>
+<td>36,914 小时</td>
+</tr>
+<tr>
+<td>德语</td>
+<td>21,927 小时</td>
+</tr>
+<tr>
+<td>法语</td>
+<td>23,675 小时</td>
+</tr>
+<tr>
+<td>粤语</td>
+<td>13,302 小时</td>
+</tr>
+<tr>
+<td>意大利语</td>
+<td>9,402 小时</td>
+</tr>
+</tbody>
+</table>
+<p>再看尾部。列表里绝大多数语言的训练时长落在 8 到 12 小时之间：Abadi 9.73 小时、Abkhazian 57 小时、Afrikaans 4.4 小时、Amharic 12.83 小时、Burmese 12.14 小时。Ayacucho Quechua 只有 0.05 小时，大约 3 分钟。</p>
+<p>有一个很明显的分界：数据量在 10 小时左右的语言，数量有几百个；100 小时以上的，不到 60 个；1000 小时以上的，大约 20 个。这个形状说明 OmniVoice 的训练集很可能是以一个大规模英语汉语语料库为基础，用类似 Emilia 这样的多语言数据集补充了长尾。</p>
+<p>对用户的实际含义是：主要语言（中英日韩法德西）可以期待稳定输出；东南亚、南亚主要语言（印尼语 6,327 小时、孟加拉语 271 小时）可以试用；几百种小语种，官方支持但不保证质量。文档里有一个有用的细节：巴西北葡萄牙语和欧洲葡萄牙语被拆成了两个选项，但它们共享同一个 <code>pt</code> 模型，差别只在数字读法和翻译用词上，口音跟着参考录音走。</p>
+<p>语言数字的另一个边界是翻译链路。配音时的翻译可以用 NLLB-200（Meta 的 200 语言翻译模型）、Argos、Google 或大语言模型。NLLB-200 覆盖 200 种语言，所以「把英语视频配成 646 种语言」在翻译环节就只有 200 种左右可达，除非接大语言模型。</p>
+<h2 id="_4">四、在你的硬件上会是什么体验</h2>
+<p>官方性能指南写得相当诚实，列出了「它变慢了」的五个经典原因。这些原因本身就是对真实使用体验的最好描述。</p>
+<h3 id="8gb">门槛：8GB 内存起步</h3>
+<p>README 说约 8GB 内存可以起步，没有 GPU 也能用，只是慢。默认模型 OmniVoice 约 2.3GB，首次生成时自动下载。</p>
+<p>实际体验里有几件事值得提前知道。</p>
+<p>首次生成总是最慢的。模型延迟加载，大约 8 秒；CUDA 版本要编译内核，Apple Silicon 要预热 Metal 内核。判断速度要看第二次生成。</p>
+<p>参考录音的转写文本为空，会导致每次生成都跑一遍 Whisper 转写。v0.3.15 之前是每次都跑，之后改为跑一次并缓存，但导入或手动编辑的声音档案如果转写栏是空的，仍然每次付费。</p>
+<p>显存不足时系统会把模型换出内存，或者直接杀掉后端，界面上表现为「无法连接本地后端」。</p>
+<h3 id="gpu">GPU 支持：一张复杂的表</h3>
+<p>这是 VoiceStudio 最容易踩坑的地方，而且各平台情况不同。</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>PyTorch 引擎</th>
+<th>GGUF 引擎</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Silicon</td>
+<td>Metal 加速</td>
+<td>可用</td>
+</tr>
+<tr>
+<td>Windows + NVIDIA</td>
+<td>CUDA 加速</td>
+<td>Vulkan 加速</td>
+</tr>
+<tr>
+<td>Windows + AMD</td>
+<td>仅 ROCm 实验版</td>
+<td>Vulkan 加速</td>
+</tr>
+<tr>
+<td>Windows + Intel</td>
+<td>CPU</td>
+<td>Vulkan 加速</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>CUDA / ROCm</td>
+<td>Vulkan 加速</td>
+</tr>
+</tbody>
+</table>
+<p>Windows 上 PyTorch 的 GPU 加速只支持 NVIDIA CUDA。AMD 和 Intel 显卡跑 PyTorch 引擎时会落到 CPU，速度慢 10 到 50 倍。audio.cpp 的 GGUF 引擎可以通过 Vulkan 用 AMD、Intel 和 NVIDIA 显卡，OmniVoice 有一个 GGUF 版本，会根据显卡自动选择模型大小。</p>
+<p>ROCm 在 Windows 上是实验性的，仅支持部分 RDNA 2 的 RX 6000 系列和 RDNA 1 的 RX 5700 系列。Intel Arc 可以跑 OmniVoice。</p>
+<p>一个隐蔽的坑：驱动更新、CUDA 和 torch 版本不匹配，或者硬件本身没有受支持的 GPU 路径，都会静默降级到 CPU。设置里的「性能」页面会显示当前计算设备，模型目录会给每个引擎标「GPU 生效」或「CPU 回退」。</p>
+<h3 id="_5">速度：官方没有给数字</h3>
+<p>这一点要直说：VoiceStudio 的 benchmarks 页面目前是空的，写着「No verified rows yet」。它有一个仓库内的测量脚本，但没有维护者提交过数据。</p>
+<p>可以参考的只有 OmniVoice 模型卡自报的 RTF 0.025，以及性能指南里的一些比例描述。CPU 慢 10 到 50 倍、参考音编码约 0.4 秒、模型加载约 8 秒。这些都是官方说法，未经独立复现。</p>
+<p>启用 FlashInfer 可以在 CUDA 上把默认引擎提速约 2 倍，但需要额外安装包，并多占用大约一半 LLM 权重大小的显存。</p>
+<h3 id="nix">安装：从一行命令到 Nix</h3>
+<p>安装入口很多。macOS 用 Homebrew 或 DMG，Windows 用 PowerShell 一行命令或 EXE 安装包，Linux 有 AUR、Snap、DEB、AppImage 和 Nix，Docker 镜像在 GHCR。</p>
+<pre><code class="language-powershell">irm https://voicestudio.sh/install.ps1 | iex
+</code></pre>
+<pre><code class="language-bash">brew install --cask debpalash/tap/voicestudio
+</code></pre>
+<p>Docker 版默认监听 3900 端口，需要设置一个 API 密钥。</p>
+<pre><code class="language-bash">docker run -d --name omnivoice \
+  -p 127.0.0.1:3900:3900 \
+  -e OMNIVOICE_API_KEY \
+  ghcr.io/debpalash/voicestudio:stable
+</code></pre>
+<p>Windows 安装包没有代码签名，SmartScreen 会弹警告。Linux 包同样未签名。macOS 版签了名并公证。Android APK 已签名，也提供了 F-Droid 仓库。iOS 是未签名的 IPA，需要用自己的 Apple ID 侧载。</p>
+<h2 id="_6">五、「免费」和「可商用」之间隔着什么</h2>
+<p>这是全文最重要的一节。VoiceStudio 的宣传语是「免费、开源、可商用」，这句话在应用层面成立，在默认模型层面不成立。</p>
+<p><img alt="VoiceStudio 两层许可" src="../images/voicestudio-license-layers.png" /></p>
+<p>这张图的结论是：应用代码 AGPL-3.0 可以免费商用，但默认引擎 OmniVoice 的权重是 CC-BY-NC，不可商用；可商用路径是换用 Apache-2.0 或 MIT 许可的引擎，或者购买 VoiceStudio Pro 的商业许可。</p>
+<h3 id="agpl-30">第一层：应用是 AGPL-3.0</h3>
+<p>AGPL-3.0 允许免费使用、修改、分发，包括商业和内部业务使用。它比 GPL 多一条：如果你修改了 VoiceStudio 并通过网络向他人提供这个修改版，必须向这些用户提供完整源代码。</p>
+<p>对个人和小团队，这条几乎不影响日常使用。对想把 VoiceStudio 嵌进闭源产品的公司，这是需要绕开的地方。官方给出的路径是购买商业许可。</p>
+<p>仓库里有一份明确的边界：贡献者通过 CLA 把代码授权给 Yupcha Softwares，公司因此可以对自己的代码卖商业例外。第三方 GPL 和 AGPL 代码不在例外范围内，所以只能读不能抄。</p>
+<h3 id="_7">第二层：模型权重各有各的许可</h3>
+<p>VoiceStudio 的 <code>backend/config/model_licenses.json</code> 记录了 80 多个模型的许可审核状态。所有模型的 <code>commercial_use</code> 字段都是 <code>false</code>，但这个字段包含「未审核」的情况，不等于全部禁止商用。</p>
+<p>明确标记为非商用的模型如下。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>用途</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OmniVoice</td>
+<td>默认 TTS</td>
+<td>CC-BY-NC</td>
+</tr>
+<tr>
+<td>OmniVoice-GGUF</td>
+<td>默认 TTS 量化版</td>
+<td>CC-BY-NC-4.0</td>
+</tr>
+<tr>
+<td>NLLB-200</td>
+<td>配音翻译</td>
+<td>CC-BY-NC-4.0</td>
+</tr>
+<tr>
+<td>Llama-OuteTTS</td>
+<td>TTS</td>
+<td>CC-BY-NC-SA</td>
+</tr>
+<tr>
+<td>Drama-3</td>
+<td>TTS</td>
+<td>Fish Audio 社区许可</td>
+</tr>
+<tr>
+<td>pocket-tts int8</td>
+<td>端侧 TTS</td>
+<td>CC-BY-4.0 加转换限制</td>
+</tr>
+</tbody>
+</table>
+<p>OmniVoice 权重非商用的原因写在模型卡上：训练数据包含 Emilia 等数据集，受其条款约束。代码是 Apache-2.0，权重不是。</p>
+<p>明确可商用的引擎包括：CosyVoice 3（Apache-2.0）、IndexTTS 2.5（待审核）、GPT-SoVITS（MIT）、VoxCPM2（Apache-2.0）、Qwen3-TTS（Apache-2.0）、MOSS-TTS（Apache-2.0）、KittenTTS（Apache-2.0）、Kokoro（Apache-2.0）、Whisper 系列（MIT）、FunASR 相关模型（Apache-2.0 或 MIT）、Parakeet TDT（CC-BY-4.0）。</p>
+<p>Model Manager 里会显示每个模型的许可，但官方在 LICENSE-NOTICE 里写得很谨慎：「未知状态的评估不是许可，也不是认定所有用途被禁止」，「没有任何生产模型目前具备完整证据通过审核流程」。</p>
+<h3 id="pro">第三层：Pro 卖的是什么</h3>
+<p>VoiceStudio Pro 是一个闭源构建，需要账号，年付 99 美元（标价 199），终身 199 美元（标价 499），1 个用户最多 3 台设备。</p>
+<p>Pro 包含的核心功能与免费版相同：克隆、设计、配音、听写、有声书、本地 API、MCP。多出来的是商业许可证书、批量配音、监控文件夹、远程 GPU 调用（把任务发到你的其他显卡上跑）、新功能优先。</p>
+<p>有一句话要特别注意：Pro 的商业许可只覆盖 VoiceStudio 自己的代码，「不覆盖模型权重」。所以买了 Pro，用默认的 OmniVoice 做客户项目，仍然需要面对 CC-BY-NC。官方建议在 Model Manager 里逐个检查模型许可。</p>
+<p>VoiceStudio Cloud 是托管 API，尚未上线，官网开放了早期访问申请。</p>
+<h3 id="_8">一句话总结许可</h3>
+<p>个人非商用：随便用。商业项目：用 CosyVoice 3、GPT-SoVITS、VoxCPM2 等 Apache 或 MIT 引擎，或者买 Pro 并避开非商用模型。嵌入闭源产品：需要 Pro 商业许可。想用 OmniVoice 做商业产品：目前没有官方路径。</p>
+<p>关于 Fish Audio Drama 3 在 VoiceStudio 里作为引擎时涉及的具体许可条款，可以参考 <a href="../posts/fish-audio-drama-3-open-weight-tts-license-2026.html">Drama 3 发音准确率超 ElevenLabs，免费商用却卡在 50 万美元线</a>。</p>
+<h2 id="apimcp-cli">六、接进工作流：本地 API、MCP 和 CLI</h2>
+<p>对开发者来说，VoiceStudio 不只是桌面应用。它同时是一个带 API 的本地服务。</p>
+<h3 id="api-openai">本地 API 和 OpenAI 兼容</h3>
+<p>后端默认监听 <code>localhost:3900</code>。Docker 版需要 API 密钥，桌面版本地访问不需要。API 覆盖语音合成、克隆、转写、配音任务队列，并提供 OpenAI 兼容的语音端点。</p>
+<p>v0.5.8 新增了 <code>voicestudio</code> 终端命令，支持 Tab 补全，会在需要时自动在后台启动应用。</p>
+<pre><code class="language-bash">voicestudio voices
+voicestudio speech --voice my-voice --text &quot;你好&quot;
+voicestudio transcribe meeting.wav
+</code></pre>
+<h3 id="mcp-ai-agent">MCP：让 AI Agent 用你的声音说话</h3>
+<p>VoiceStudio 内置了一个 MCP 服务器，挂载在运行中后端的 <code>/mcp</code> 路径。Claude Code、Cursor 这类工具可以直接调用。</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_speech</code></td>
+<td>文本转语音</td>
+</tr>
+<tr>
+<td><code>clone_voice</code></td>
+<td>参考录音建声音档案</td>
+</tr>
+<tr>
+<td><code>design_voice</code></td>
+<td>文字描述建声音</td>
+</tr>
+<tr>
+<td><code>transcribe</code></td>
+<td>音频转文字</td>
+</tr>
+<tr>
+<td><code>list_voices</code></td>
+<td>列出可用声音</td>
+</tr>
+</tbody>
+</table>
+<p>把 Claude Code 的 MCP 配置指向 <code>http://localhost:3900/mcp/</code> 即可。有一个对 Agent 友好的设计：默认返回 base64 内联音频，但设置 <code>OMNIVOICE_MCP_OUTPUT_MODE=files</code> 后，音频写到磁盘，只返回路径，避免把几 MB 的 WAV 塞进上下文。</p>
+<p>安全边界由 <code>OMNIVOICE_MCP_BASE_PATH</code> 控制，没有设置时所有文件路径参数都会被拒绝。</p>
+<p>仓库还提供了 Agent skills：<code>npx skills add debpalash/VoiceStudio</code>，让编码 Agent 知道怎么安装和操作它。</p>
+<h3 id="_9">和国内项目的互通</h3>
+<p>VoiceStudio 的竞品分析提到，pyvideotrans 已经把 VoiceStudio 列为一个 TTS 后端，但集成方式是坏的——它用一个 VoiceStudio 没有暴露的 Gradio 端点。官方的行动项是提供兼容层或者推动上游改用 REST。</p>
+<p>如果你在用 pyvideotrans 做视频翻译配音，目前直接用 VoiceStudio 自己的配音功能比绕一圈更稳。</p>
+<h2 id="_10">七、谁适合用，谁要再等等</h2>
+<h3 id="_11">适合：个人创作者和有声书制作者</h3>
+<p>一台 16GB 内存的 Apple Silicon Mac，或者一台有 NVIDIA 显卡的 Windows 机器，装上就能用。有声书功能支持按章节切分、每行情绪标注、章节大纲导航，对独立有声书制作者是完整的工作台。</p>
+<p>用 CosyVoice 3 或 GPT-SoVITS 做中文内容，许可证宽松，商用也行。</p>
+<h3 id="_12">适合：需要本地处理的团队</h3>
+<p>律师、医生、记者，任何不能把录音上传云端的职业。听写、转写、人声分离全在本地，应用不需要账号，联网只在检查更新和下载模型时发生。</p>
+<h3 id="agent">适合：给 Agent 加语音能力的开发者</h3>
+<p>MCP 服务器加本地 API，让 Claude Code 或 Cursor 直接调用本地语音。零 API 费用，音频不出机器。</p>
+<h3 id="nvidia-windows">要再等等：没有 NVIDIA 显卡的 Windows 用户</h3>
+<p>AMD 和 Intel 显卡在 Windows 上只能通过 Vulkan 跑 GGUF 引擎，PyTorch 引擎落 CPU。体验会明显打折。ROCm 支持是实验性的，只覆盖部分显卡。</p>
+<h3 id="_13">要再等等：需要性能数据的团队</h3>
+<p>官方 benchmarks 页面是空的。需要 SLA 的生产环境，目前只能自己测。</p>
+<h3 id="_14">不适合：想用默认模型做商业产品</h3>
+<p>OmniVoice 权重 CC-BY-NC。买 Pro 不解决这个问题。要么换引擎，要么等官方给出商业路径。</p>
+<h2 id="_15">小结</h2>
+<p>VoiceStudio 在 8 个月里做到 12 万 Star，靠的不是某一个模型，而是把 20 个语音合成引擎、10 个识别引擎和六大功能收进一个本地应用，并且在手机端也做到了离线可用。</p>
+<p>646 种语言是真的，但 581k 小时训练数据的分布说明几百种小语种只有十小时左右的训练量。主要语言可以期待，长尾语言需要自己听。</p>
+<p>许可要分两层看。应用是 AGPL-3.0，免费可商用；默认模型 OmniVoice 的权重是 CC-BY-NC，不可商用。这个差距是最大的落地陷阱，解决办法是换用 Apache 或 MIT 许可的引擎。</p>
+<p>性能数据目前是空白。官方只给了「8GB 起步」和「CPU 慢 10 到 50 倍」这样的描述，没有实测表格。</p>
+<p>对个人创作者，它是目前最完整的免费本地语音工作台。对商业团队，先确认你用的引擎许可证，再确认你的显卡，最后自己跑一遍性能测试。</p>
+<p>如果想系统比较商用与开源 TTS 的选型，可以继续看 <a href="../posts/tts-commercial-open-source-comparison-guide-2026.html">别再为 TTS 多花钱——2026 年商用 + 开源语音合成选型指南（含方言/小语种评测）</a>。</p>
+<h2 id="_16">免责声明</h2>
+<p>本文基于截至 2026 年 12 月 1 日的 GitHub 仓库、官方文档、Hugging Face 模型卡和官网公开信息撰写，仅供技术参考，不构成选型、采购、投资或法律建议。</p>
+<p>文中的 Star 数、版本号、价格和许可状态均为当日快照，可能随时间变化。性能描述多为官方自述，未经独立复现。许可条款以官方 LICENSE 和各模型卡原文为准，涉及商用请咨询法务。</p>
+<h2 id="_17">参考来源</h2>
+<ul>
+<li><a href="https://github.com/debpalash/VoiceStudio">GitHub —— debpalash/VoiceStudio 仓库</a></li>
+<li><a href="https://voicestudio.sh">VoiceStudio 官网 —— 首页</a></li>
+<li><a href="https://voicestudio.sh/pro">VoiceStudio 官网 —— Pro 定价页</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/LICENSE-NOTICE.md">GitHub —— VoiceStudio LICENSE-NOTICE.md</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/feature-catalog.md">GitHub —— VoiceStudio 功能与引擎目录</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/languages.md">GitHub —— VoiceStudio 支持语言列表</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/performance.md">GitHub —— VoiceStudio 性能指南</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/benchmarks.md">GitHub —— VoiceStudio 基准测试页</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md">GitHub —— VoiceStudio MCP 服务器文档</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/competitive-analysis.md">GitHub —— VoiceStudio 竞品分析</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/backend/config/model_licenses.json">GitHub —— VoiceStudio 模型许可记录</a></li>
+<li><a href="https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8">GitHub —— VoiceStudio v0.5.8 发布说明</a></li>
+<li><a href="https://huggingface.co/k2-fsa/OmniVoice">Hugging Face —— k2-fsa/OmniVoice 模型卡</a></li>
+<li><a href="https://elevenlabs.io/pricing/api">ElevenLabs —— ElevenAPI 定价页</a></li>
+</ul>
+<h2 id="_18">相关阅读</h2>
+<ul>
+<li><a href="../posts/tts-commercial-open-source-comparison-guide-2026.html">别再为 TTS 多花钱——2026 年商用 + 开源语音合成选型指南（含方言/小语种评测）</a></li>
+<li><a href="../posts/fish-audio-drama-3-open-weight-tts-license-2026.html">Drama 3 发音准确率超 ElevenLabs，免费商用却卡在 50 万美元线</a></li>
+<li><a href="../posts/elevenlabs-review-2025.html">ElevenLabs 2026版评测：AI语音合成已听不出真假</a></li>
+<li><a href="../posts/self-hosted-voice-agent-huggingface-speech-to-speech-guide-2026.html">自建语音 Agent 实战指南：HuggingFace speech-to-speech 从部署到中文适配</a></li>
+<li><a href="../posts/ai-content-watermarking-engineering-guide-2026.html">给 AI 生成内容加水印并校验：从 GB 45438 到 C2PA、SynthID、AudioSeal 的工程落地手册</a></li>
+<li><a href="../posts/commercial-asr-comparison-chinese-english-dialect-2026.html">2026 商用 ASR 语音识别全景选型：国内外 13 款产品横评，中文/英文/方言/小语种全覆盖</a></li>
+</ul>
+            
+            
+            <div class="affiliate-box jd">
+                <p style="font-size:1.1em;">🛒 京东 挑好物逛京东(A组)</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">京东大促进行中，超值好物等你来选</p>
+                <a href="https://u.jd.com/HgBm8rE" class="btn" target="_blank" rel="nofollow">去京东看看 →</a>
+                <p class="note">* 京东联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+
+            
+            <div class="affiliate-box tb" style="margin-top:15px;background:linear-gradient(135deg,#1a1a2e 0%,#1e1621 100%);border:1px solid #ff7600;">
+                <p style="font-size:1.1em;">🟠 淘宝 淘宝数码家电会场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">淘宝精选好物，超值优惠等你来抢</p>
+                <a href="https://s.taobao.com/search?q=%E6%95%B0%E7%A0%81%E7%94%B5%E5%99%A8&commend=all&ssid=s5-e&search_type=item&sourceId=union&unionId=28495695" class="btn" style="background:linear-gradient(135deg,#ff7600,#e85d00);" target="_blank" rel="nofollow">去淘宝看看 →</a>
+                <p class="note">* 淘宝联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+            
+        
+
+<div class="cta-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 12px; padding: 25px; margin: 30px 0; text-align: center;">
+  <h3 style="margin: 0 0 10px 0; color: #e94560; font-size: 18px;">🚀 立即体验 ElevenLabs</h3>
+  <p style="color: #aaa; margin: 0 0 15px 0;">点击直达 ElevenLabs 官方网站，获取最新定价与功能</p>
+  <a href="/ai-tools-hub/go.html?url=https%3A%2F%2Felevenlabs.io&platform=saas&article=voicestudio-local-elevenlabs-alternative-2026" target="_blank" rel="nofollow" style="display: inline-block; background: linear-gradient(135deg, #e94560, #0f3460); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">👉 访问官方网站</a>
+  <p style="color: #555; font-size: 12px; margin-top: 12px;">💎 通过此链接注册可获得 $5/月起</p>
+</div>
+
+
+<div class="affiliate-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 12px; padding: 25px; margin: 30px 0;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+    <span style="font-size: 24px;">🛒</span>
+    <h3 style="margin: 0; color: #e94560; font-size: 18px;">推荐搭配装备</h3>
+  </div>
+  <p style="color: #aaa; margin: 0 0 15px 0; font-size: 14px;">
+    善其事，利其器。以下硬件能最大化你的语音体验👇
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+    <a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fclick.union.jd.com%2Fjds%3FunionId%3D2012428377%26to%3Dhttps%253A%2F%2Fsearch.jd.com%2FSearch%253Fkeyword%253DRode%252520NT-USB%252520%2525E9%2525BA%2525A6%2525E5%252585%25258B%2525E9%2525A3%25258E%2526enc%253Dutf-8&platform=jd&article=voicestudio-local-elevenlabs-alternative-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #e84545; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">京东</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">🎙️</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">Rode NT-USB+ 专业麦克风</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">AI语音克隆/播客录制，录音棚级音质</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥1200-1800</div>
+      </div>
+    </a>
+<a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fs.taobao.com%2Fsearch%3Fq%3D%25E8%2588%2592%25E5%25B0%2594%2520MV7%2520%25E9%25BA%25A6%25E5%2585%258B%25E9%25A3%258E%26commend%3Dall%26ssid%3Ds5-e%26search_type%3Ditem%26sourceId%3Dunion%26unionId%3D28495695&platform=tb&article=voicestudio-local-elevenlabs-alternative-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #ff7600; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">淘宝</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">🎙️</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">舒尔 MV7 麦克风</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">播客/配音首选，USB/XLR双接口</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥2000-2800</div>
+      </div>
+    </a>
+  </div>
+  <div style="margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <span style="background: rgba(232, 69, 69, 0.15); color: #e84545; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🔵 京东</span>
+    <span style="background: rgba(255, 118, 0, 0.15); color: #ff7600; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🟠 淘宝</span>
+  </div>
+  <p style="color: #666; font-size: 12px; margin-top: 12px; text-align: center; border-top: 1px solid #0f3460; padding-top: 12px;">
+    🔗 通过以上链接购买可支持本站持续运营 🙏
+  </p>
+</div>
+
+
+</article>
+        
+        <footer>
+            <p>© 2026 AI知识宇宙 - 用AI采集，用AI生成</p>
+        </footer>
+    </div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-switcher" id="theme-switcher" title="切换主题" aria-label="切换主题">
+        <span id="theme-icon">☀️</span>
+    </button>
+
+    <script>
+    // 主题切换功能
+    (function() {
+        var switcher = document.getElementById('theme-switcher');
+        var icon = document.getElementById('theme-icon');
+        
+        function updateIcon(theme) {
+            icon.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+        
+        // 初始化图标
+        var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        updateIcon(currentTheme);
+        
+        switcher.addEventListener('click', function() {
+            var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            var newTheme = isLight ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+    })();
+    </script>
+</body>
+</html>

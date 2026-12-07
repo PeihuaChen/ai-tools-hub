@@ -1,6 +1,28 @@
 {
-  "total": 225,
+  "total": 226,
   "posts": [
+    {
+      "slug": "voicestudio-local-elevenlabs-alternative-2026",
+      "title": "全本地语音工厂 VoiceStudio：克隆/配音/听写/有声书一站式，附商用许可红线",
+      "date": "2026-12-07",
+      "category": "AI行业观察",
+      "description": "8 个月拿下 12 万 Star 的全本地 ElevenLabs 替代品：20 个 TTS 引擎、10 个识别引擎、646 种语言、手机端离线可用。拆解它的引擎矩阵、硬件门槛、MCP 集成，以及默认模型不能商用这条最容易踩的红线。",
+      "keywords": [
+        "VoiceStudio",
+        "OmniVoice",
+        "语音克隆",
+        "TTS",
+        "视频配音",
+        "有声书",
+        "ElevenLabs",
+        "本地部署",
+        "AGPL"
+      ],
+      "read_time": "26 分钟",
+      "word_count": 16264,
+      "view_count": 0,
+      "created_at": "2026-12-07 11:51:14"
+    },
     {
       "slug": "agentic-first-crm-trycompai-deep-dive-2026",
       "title": "Agent 优先的 CRM 长什么样：开源项目 trycompai/crm 深度调研",

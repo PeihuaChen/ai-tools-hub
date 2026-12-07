@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1020" viewBox="0 0 1080 1020">
+  <rect width="1080" height="1020" fill="#f7f8fa"/>
+
+  <!-- title -->
+  <text x="48" y="96" fill="#111827" font-size="60" font-weight="800">Twenty 的三层结构与两类入口</text>
+  <text x="48" y="152" fill="#4b5563" font-size="32">AI 助手和团队成员，走的是同一套权限</text>
+
+  <!-- entry box 1: AI assistants -->
+  <rect x="48" y="190" width="480" height="156" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="76" y="254" fill="#1d4ed8" font-size="40" font-weight="700">AI 助手</text>
+  <text x="76" y="314" fill="#1f2937" font-size="32">Claude、ChatGPT、Cursor</text>
+
+  <!-- entry box 2: team members -->
+  <rect x="552" y="190" width="480" height="156" rx="16" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="580" y="254" fill="#0e7490" font-size="40" font-weight="700">团队成员</text>
+  <text x="580" y="314" fill="#1f2937" font-size="32">用浏览器登录，按角色操作</text>
+
+  <!-- arrows into the platform -->
+  <line x1="288" y1="346" x2="288" y2="426" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M280 426 L288 440 L296 426 Z" fill="#94a3b8"/>
+  <line x1="792" y1="346" x2="792" y2="426" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M784 426 L792 440 L800 426 Z" fill="#94a3b8"/>
+  <text x="312" y="406" fill="#4b5563" font-size="32">MCP 接口 /mcp</text>
+  <text x="816" y="406" fill="#4b5563" font-size="32">网页端操作</text>
+
+  <!-- platform container -->
+  <rect x="48" y="440" width="984" height="324" rx="16" fill="#f1f5f9" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="76" y="504" fill="#111827" font-size="40" font-weight="700">Twenty</text>
+
+  <!-- layer 3: app platform (top) -->
+  <rect x="710" y="532" width="293" height="204" rx="16" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+  <text x="738" y="595" fill="#b45309" font-size="40" font-weight="700">应用平台</text>
+  <text x="738" y="655" fill="#4b5563" font-size="32">CLI + SDK</text>
+  <text x="738" y="703" fill="#4b5563" font-size="32">代码定义对象</text>
+
+  <!-- layer 2: workflows and agents (middle) -->
+  <rect x="393" y="532" width="293" height="204" rx="16" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="421" y="595" fill="#6d28d9" font-size="40" font-weight="700">AI 工作流</text>
+  <text x="421" y="655" fill="#4b5563" font-size="32">触发后自动执行</text>
+  <text x="421" y="703" fill="#4b5563" font-size="32">Agent 分角色</text>
+
+  <!-- layer 1: CRM core (bottom) -->
+  <rect x="76" y="532" width="293" height="204" rx="16" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="104" y="595" fill="#111827" font-size="40" font-weight="700">CRM 本体</text>
+  <text x="104" y="655" fill="#4b5563" font-size="32">对象与视图</text>
+  <text x="104" y="703" fill="#4b5563" font-size="32">邮件日历同步</text>
+
+  <!-- arrows to deployment options -->
+  <line x1="288" y1="764" x2="288" y2="802" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M280 802 L288 816 L296 802 Z" fill="#94a3b8"/>
+  <line x1="792" y1="764" x2="792" y2="802" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M784 802 L792 816 L800 802 Z" fill="#94a3b8"/>
+
+  <!-- deployment box 1: cloud -->
+  <rect x="48" y="816" width="480" height="156" rx="16" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>
+  <text x="76" y="880" fill="#15803d" font-size="40" font-weight="700">云端</text>
+  <text x="76" y="940" fill="#1f2937" font-size="32">法兰克福，按席位付费</text>
+
+  <!-- deployment box 2: self-hosted -->
+  <rect x="552" y="816" width="480" height="156" rx="16" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="580" y="880" fill="#6d28d9" font-size="40" font-weight="700">自托管</text>
+  <text x="580" y="940" fill="#1f2937" font-size="32">Docker 部署，数据自管</text>
+</svg>
