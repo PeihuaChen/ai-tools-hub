@@ -30,12 +30,15 @@
             <h1 class="post-title">全本地语音工厂 VoiceStudio：克隆/配音/听写/有声书一站式，附商用许可红线</h1>
             <div class="post-meta">
                 <span class="cat">AI行业观察</span>
-                <span>2026-12-07 · 26 分钟</span>
+                <span>2026-12-07 · 27 分钟</span>
             </div>
             <p>GitHub 上一个 2026 年 4 月才建仓的语音项目，到 12 月初已经累积 12.1 万 Star、1.35 万 Fork，PR 编号排到 4586，未关闭的 issue 只有 9 个。它叫 VoiceStudio，自我定位是「开源、完全本地运行的 ElevenLabs 替代品」。</p>
 <p>它把六件事装进了同一个应用：声音克隆、声音设计、视频配音、语音听写、转写、有声书制作。桌面端覆盖 macOS、Windows、Linux，有 Docker 镜像，还有 Android 和 iOS 的离线版本。README 顶部的语言切换栏列了 20 种界面语言，包括简体和繁体中文。</p>
 <p>默认引擎是 k2-fsa 团队的 OmniVoice，支持 646 种语言，模型约 2.3GB，官方说法是 8GB 内存就能起步，不需要 GPU，也不需要注册账号。</p>
 <p>这听起来太像一则广告。本文按落地顺序把它拆开：它到底整合了什么、646 种语言的数字怎么读、在你的硬件上会是什么体验、怎么接进工作流，以及最重要的一节——「免费」和「可商用」之间隔着什么。</p>
+<blockquote>
+<p><strong>更新（2026 年 12 月 7 日）</strong>：作者发布公告称，原仓库 <code>github.com/debpalash/VoiceStudio</code> 连同账号下 110 多个公开仓库一并失联。官方临时镜像为 <a href="https://github.com/VoiceStudio-Labs/VoiceStudio">github.com/VoiceStudio-Labs/VoiceStudio</a>，本文中的仓库链接、文档链接和 Docker 镜像名均已改指向镜像。已克隆的用户可执行 <code>git remote set-url origin https://github.com/VoiceStudio-Labs/VoiceStudio.git</code> 切换远端。</p>
+</blockquote>
 <h2 id="8-12-star">一、8 个月 12 万 Star：它站在什么位置</h2>
 <p>先把基本盘列清楚。以下数据来自 GitHub 仓库页与 API，时间为 2026 年 12 月 1 日。</p>
 <table>
@@ -235,16 +238,17 @@
 <p>可以参考的只有 OmniVoice 模型卡自报的 RTF 0.025，以及性能指南里的一些比例描述。CPU 慢 10 到 50 倍、参考音编码约 0.4 秒、模型加载约 8 秒。这些都是官方说法，未经独立复现。</p>
 <p>启用 FlashInfer 可以在 CUDA 上把默认引擎提速约 2 倍，但需要额外安装包，并多占用大约一半 LLM 权重大小的显存。</p>
 <h3 id="nix">安装：从一行命令到 Nix</h3>
-<p>安装入口很多。macOS 用 Homebrew 或 DMG，Windows 用 PowerShell 一行命令或 EXE 安装包，Linux 有 AUR、Snap、DEB、AppImage 和 Nix，Docker 镜像在 GHCR。</p>
+<p>安装入口很多。macOS 用安装脚本或 DMG，Windows 用 PowerShell 一行命令或 EXE 安装包，Linux 有 AUR、Snap、DEB、AppImage 和 Nix，Docker 镜像在 GHCR。</p>
 <pre><code class="language-powershell">irm https://voicestudio.sh/install.ps1 | iex
 </code></pre>
-<pre><code class="language-bash">brew install --cask debpalash/tap/voicestudio
+<pre><code class="language-bash">curl -fsSL https://voicestudio.sh/install | sh
 </code></pre>
+<p>注意：原来的 Homebrew 命令 <code>brew install --cask debpalash/tap/voicestudio</code> 目前不可用——<code>debpalash/tap</code> 随原账号一起失效，镜像组织下也没有对应的公开 tap。macOS 暂时用上面的安装脚本或镜像仓库的 Releases 页面；Windows 的一键脚本 <code>https://voicestudio.sh/install.ps1</code> 和官网首页仍可访问。</p>
 <p>Docker 版默认监听 3900 端口，需要设置一个 API 密钥。</p>
 <pre><code class="language-bash">docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/voicestudio-labs/voicestudio:stable
 </code></pre>
 <p>Windows 安装包没有代码签名，SmartScreen 会弹警告。Linux 包同样未签名。macOS 版签了名并公证。Android APK 已签名，也提供了 F-Droid 仓库。iOS 是未签名的 IPA，需要用自己的 Apple ID 侧载。</p>
 <h2 id="_6">五、「免费」和「可商用」之间隔着什么</h2>
@@ -353,7 +357,7 @@ voicestudio transcribe meeting.wav
 </table>
 <p>把 Claude Code 的 MCP 配置指向 <code>http://localhost:3900/mcp/</code> 即可。有一个对 Agent 友好的设计：默认返回 base64 内联音频，但设置 <code>OMNIVOICE_MCP_OUTPUT_MODE=files</code> 后，音频写到磁盘，只返回路径，避免把几 MB 的 WAV 塞进上下文。</p>
 <p>安全边界由 <code>OMNIVOICE_MCP_BASE_PATH</code> 控制，没有设置时所有文件路径参数都会被拒绝。</p>
-<p>仓库还提供了 Agent skills：<code>npx skills add debpalash/VoiceStudio</code>，让编码 Agent 知道怎么安装和操作它。</p>
+<p>仓库还提供了 Agent skills：<code>npx skills add VoiceStudio-Labs/VoiceStudio</code>，让编码 Agent 知道怎么安装和操作它。</p>
 <h3 id="_9">和国内项目的互通</h3>
 <p>VoiceStudio 的竞品分析提到，pyvideotrans 已经把 VoiceStudio 列为一个 TTS 后端，但集成方式是坏的——它用一个 VoiceStudio 没有暴露的 Gradio 端点。官方的行动项是提供兼容层或者推动上游改用 REST。</p>
 <p>如果你在用 pyvideotrans 做视频翻译配音，目前直接用 VoiceStudio 自己的配音功能比绕一圈更稳。</p>
@@ -383,18 +387,19 @@ voicestudio transcribe meeting.wav
 <p>文中的 Star 数、版本号、价格和许可状态均为当日快照，可能随时间变化。性能描述多为官方自述，未经独立复现。许可条款以官方 LICENSE 和各模型卡原文为准，涉及商用请咨询法务。</p>
 <h2 id="_17">参考来源</h2>
 <ul>
-<li><a href="https://github.com/debpalash/VoiceStudio">GitHub —— debpalash/VoiceStudio 仓库</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio">GitHub —— VoiceStudio-Labs/VoiceStudio 官方镜像仓库</a></li>
+<li><a href="https://voicestudio.sh/id/blog/repo-mirror">VoiceStudio 官网 —— 原仓库失联与官方镜像公告（2026-12-07）</a></li>
 <li><a href="https://voicestudio.sh">VoiceStudio 官网 —— 首页</a></li>
 <li><a href="https://voicestudio.sh/pro">VoiceStudio 官网 —— Pro 定价页</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/LICENSE-NOTICE.md">GitHub —— VoiceStudio LICENSE-NOTICE.md</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/feature-catalog.md">GitHub —— VoiceStudio 功能与引擎目录</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/languages.md">GitHub —— VoiceStudio 支持语言列表</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/performance.md">GitHub —— VoiceStudio 性能指南</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/benchmarks.md">GitHub —— VoiceStudio 基准测试页</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md">GitHub —— VoiceStudio MCP 服务器文档</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/competitive-analysis.md">GitHub —— VoiceStudio 竞品分析</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/blob/main/backend/config/model_licenses.json">GitHub —— VoiceStudio 模型许可记录</a></li>
-<li><a href="https://github.com/debpalash/VoiceStudio/releases/tag/v0.5.8">GitHub —— VoiceStudio v0.5.8 发布说明</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/LICENSE-NOTICE.md">GitHub —— VoiceStudio LICENSE-NOTICE.md</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/docs/feature-catalog.md">GitHub —— VoiceStudio 功能与引擎目录</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/docs/languages.md">GitHub —— VoiceStudio 支持语言列表</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/docs/performance.md">GitHub —— VoiceStudio 性能指南</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/docs/benchmarks.md">GitHub —— VoiceStudio 基准测试页</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/docs/mcp.md">GitHub —— VoiceStudio MCP 服务器文档</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/docs/competitive-analysis.md">GitHub —— VoiceStudio 竞品分析</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/blob/main/backend/config/model_licenses.json">GitHub —— VoiceStudio 模型许可记录</a></li>
+<li><a href="https://github.com/VoiceStudio-Labs/VoiceStudio/releases/tag/v0.5.8">GitHub —— VoiceStudio v0.5.8 发布说明</a></li>
 <li><a href="https://huggingface.co/k2-fsa/OmniVoice">Hugging Face —— k2-fsa/OmniVoice 模型卡</a></li>
 <li><a href="https://elevenlabs.io/pricing/api">ElevenLabs —— ElevenAPI 定价页</a></li>
 </ul>
