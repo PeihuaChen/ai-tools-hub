@@ -1,6 +1,24 @@
 {
-  "total": 226,
+  "total": 227,
   "posts": [
+    {
+      "slug": "deepseek-superagent-prototype-design-2026",
+      "title": "DeepSeek 进军主动式 Agent？官方原型曝光，设计思路全解析",
+      "date": "2026-12-08",
+      "category": "AI行业观察",
+      "description": "DeepSeek 官方开源主动式编程 Agent 研究原型 dsh-superagent：以人的注意力为第一成本，权限由代码层而非提示词强制执行，主动行为先观察后放权。拆解其领域模型、授权架构与执行设计。",
+      "keywords": [
+        "DeepSeek",
+        "主动式Agent",
+        "AI Agent",
+        "Agent设计",
+        "代码智能体"
+      ],
+      "read_time": "10 分钟",
+      "word_count": 6058,
+      "view_count": 0,
+      "created_at": "2026-12-08 12:45:51"
+    },
     {
       "slug": "voicestudio-local-elevenlabs-alternative-2026",
       "title": "全本地语音工厂 VoiceStudio：克隆/配音/听写/有声书一站式，附商用许可红线",

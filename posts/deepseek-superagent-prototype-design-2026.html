@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek 进军主动式 Agent？官方原型曝光，设计思路全解析</title>
+    <meta name="description" content="DeepSeek 官方开源主动式编程 Agent 研究原型 dsh-superagent：以人的注意力为第一成本，权限由代码层而非提示词强制执行，主动行为先观察后放权。拆解其领域模型、授权架构与执行设计。">
+    <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script>
+        // 立即应用主题，避免闪烁
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f6fa3b9fcd145f1b6f00f52f1a39fc7"}'></script><!-- End Cloudflare Web Analytics --></head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="../">← 返回首页</a>
+                <a href="../archive.html">全部文章</a>
+            </nav>
+        </header>
+        
+        <article>
+            <h1 class="post-title">DeepSeek 进军主动式 Agent？官方原型曝光，设计思路全解析</h1>
+            <div class="post-meta">
+                <span class="cat">AI行业观察</span>
+                <span>2026-12-08 · 10 分钟</span>
+            </div>
+            <p>DeepSeek 官方 GitHub 账号最近多了一个仓库：dsh-superagent-prototype。没有发布会，没有新模型，只有一组编号从 000 到 008 的设计文档，加一份研究原型的代码。</p>
+<p>有意思的是，这个"超级 Agent"项目的第一篇文档不谈模型、不谈架构，只谈一件事：注意力。</p>
+<p>"尽可能少占用人类注意力，尽可能多提供价值。"这条原则回答的是 Agent 圈一个越来越拧巴的问题：Agent 越能干，团队越嫌它烦。自动提的 PR 评审不过来，自动发的消息没人想看。能替整个团队干活的 Agent，也能浪费整个团队的注意力。</p>
+<h2 id="harness-agent">这是什么：跑在 Harness 上的主动式编程 Agent</h2>
+<p>dsh-superagent 是一个针对单个 GitHub 仓库的主动式（proactive）编程 Agent，以插件形式运行在 DeepSeek Harness 上。Harness 是 DeepSeek 开源的 Agent 运行时，背景可参考 <a href="../posts/deepseek-harness-agent-runtime-open-source-2026.html">DeepSeek 入局 Agent 基础设施：代码智能体竞争进入 Harness 时代</a>。</p>
+<p>它的工作方式是：监听 GitHub（可选飞书），白名单里的人@它提出请求，它就开一个工作项，在独立的 Agent 会话和目录里干活，完成后把结果回复到原会话，通常是一个 PR。另有一个 Web 面板，只展示需要人介入的事项。</p>
+<p>先把丑话说在前面：官方明确表示这是研究原型，不是正式产品。代码源自团队日常开发，大量工程由 coding agent 完成，"可能还有 bug，工程实践可能不一致"。配套设计文章中的部分方向属于未来规划，原型里并未实现。</p>
+<p>所以标题里那个"？"就是答案：与其说它是产品信号，不如说它是 DeepSeek 第一次系统性公开，一个主动式 Agent 应该怎么设计。</p>
+<h2 id="agent">第一原则：注意力是 Agent 的第一成本</h2>
+<p>这个项目给所有设计决策定了一个统一的度量衡：注意力成本。</p>
+<p>一条消息、一次提问、一个设置项、面板上的一个元素，每一样都在消耗某个人的注意力。收益必须大于成本，否则就删掉。</p>
+<p>从这条原则推导出 Agent 的五条行为准则：</p>
+<ul>
+<li><strong>只在被请求或规则允许时行动。</strong> 白名单里的人直接@它才算请求；没人请求的主动工作，必须匹配团队写下的规则。</li>
+<li><strong>只在必要时发言。</strong> 接到请求时确认一次，然后安静干活；只有结果就绪、需要决策、无法完成这三种情况才再开口。</li>
+<li><strong>一次只问一个具体问题。</strong> 用结构化形式问，不让问题埋在长报告里。</li>
+<li><strong>按影响决定何时停，不按工作量。</strong> 小改动直接做到可评审的结果；涉及设计决策就停下来问清楚。</li>
+<li><strong>诚实汇报。</strong> 草稿标记未完成，失败就报失败，绝不为逃避提问而绕过限制。</li>
+</ul>
+<p>对运营者也有对应要求：从窄起步，先短白名单、主动行为只记录不执行；Agent 太吵就收紧提示词或暂停它，而不是加更多消息解释噪音；不拿它量产 PR 和群发消息；替它说的每句话负责。</p>
+<h2 id="_1">七个概念一条直线：工作流怎么跑</h2>
+<p>整个系统只有七个核心概念，工作流是一条直线。</p>
+<p><img alt="主动式 Agent 的工作流：监听、评估、授权、执行、回写五个阶段" src="../images/deepseek-agent-workflow.png" /></p>
+<p>如图所示，GitHub 或飞书上发生一件事（Trigger），汇入一条会话线（Thread，比如某个 issue），系统评估要不要开工（Eval），开工就生成工单（Ticket）并签发授权（Mandate），派给独立的执行会话（Executor）在独立目录里干活，最后把结果写回原会话（Channel）。</p>
+<p>刻意"少概念"是这个设计的坚持：新的业务需求不加新概念，只变成已有概念的属性，或者一段提示词。概念少，面板、文档和工具才能共用同一套语言，团队的理解成本才压得住。</p>
+<h2 id="_2">权限不经过大模型：授权架构拆解</h2>
+<p>这是整个原型里从原理上看最值得借鉴的设计。</p>
+<p>系统里有一道叫 gate 的关卡，决定谁可以发起什么工作。它检查白名单、规则、授权凭证（Mandate），全部由代码强制执行。消息、评论、引用文档对模型来说只是决策的输入，永远改变不了权限。</p>
+<p><img alt="权限不经过大模型：消息只是决策材料，白名单与规则由代码关卡强制执行" src="../images/deepseek-agent-auth.png" /></p>
+<p>换句话说，就算有人用提示注入骗过了模型，也越不过代码层的关卡。请求还按来源分了强度等级：</p>
+<table>
+<thead>
+<tr>
+<th>强度</th>
+<th>触发方式</th>
+<th>典型来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>explicit</td>
+<td>白名单用户直接@</td>
+<td>明确请求</td>
+</tr>
+<tr>
+<td>follow-up</td>
+<td>工单会话里的追问</td>
+<td>已有工作</td>
+</tr>
+<tr>
+<td>inferred</td>
+<td>系统推断的候选</td>
+<td>主动发现</td>
+</tr>
+</tbody>
+</table>
+<p>机器人账号永远只能产生 inferred 级别的候选，永远不能伪装成"有人明确请求了"。inferred 候选只在 auto 模式且规则启用时才可能被接受，否则只记录一条"本会接受"，供人查看。</p>
+<p>追问的归属也规定得很细：人的消息到达某个工单自己的会话线，归该工单的执行会话裁决，别的工单不能抢。执行会话发现请求超出授权范围，可以把消息退回（handback），让它重新进入评估分配。</p>
+<p>这套设计的要点一句话概括：大模型负责判断，代码负责授权，两者各管各的。</p>
+<h2 id="_3">先观察后放权：主动行为的信任路径</h2>
+<p>主动式 Agent 最大的落地难题是信任：凭什么相信它自己想做的事是对的？</p>
+<p>这个项目给出的机制叫 observe 模式。开启主动行为后，系统默认只记录、不执行：如果允许动手，本来会这么做。团队看着这些记录，确认它的判断靠谱之后，再把模式切换到自动执行。</p>
+<p>先证明判断力，再获得行动力。渐进式信任不再是一句口号，而是一个可操作的开关。文档建议的落地路径同样是从窄开始：白名单先只放自己，确认它本来会做的事都对，再逐步放宽。</p>
+<h2 id="_4">执行侧：每个工单一间独立工位</h2>
+<p>授权通过的工单，会分配一个独立的执行会话和一个独立的工作目录，会话以运营者的操作系统用户身份免审批执行命令。</p>
+<p>几个细节值得注意：</p>
+<ul>
+<li><strong>长命令自动转后台。</strong> 前台 shell 命令 5 秒后自动转为后台任务，执行会话不用傻等命令跑完，下一步就能接收新消息。</li>
+<li><strong>后台任务有 30 分钟上限。</strong> 超时强制结束，并如实汇报哪些任务被杀掉。</li>
+<li><strong>工位数量有上限。</strong> 人的消息优先唤醒已有会话，其次才启动新工单；移交给人的工单立即释放工位。</li>
+</ul>
+<p>主会话和执行会话是两种角色：主会话用精简的工具集负责路由和评估，执行会话用完整的工具集负责干活。一个工单从排队到等待评审的每个阶段，系统只问一个问题：现在在等什么？</p>
+<h2 id="ai">一个彩蛋：安装说明书是写给 AI 看的</h2>
+<p>项目里的 SETUP.md，开头声明就很特别：这份文件写给负责安装的 Agent，人类读者请把自己的 coding agent 叫来读它。</p>
+<p>也就是说，安装方式是 Agent 安装 Agent。说明书对安装方的约束同样是注意力哲学的贯彻：一次只问一个问题；每个问题附推荐答案，回一个字就算确认；绝不在聊天里索要密钥；需要人亲手操作的步骤，比如建账号、登录命令行，打包成一条消息一次给全。</p>
+<p>理念不止写在文档里，而是贯彻到了安装过程本身。</p>
+<h2 id="_5">冷静看待：三个现实约束</h2>
+<p><strong>第一，大多数人跑不起来。</strong> 项目强绑定 DeepSeek Harness 内部框架，依赖包还是 alpha 版本，离开这个生态代码没法直接用。</p>
+<p><strong>第二，官方自己承认有坑。</strong> 可能还有 bug，代码风格和工程实践可能不一致，这是 README 的原话。使用之前需要自行审查和改造。</p>
+<p><strong>第三，部分设计还没实现。</strong> 配套设计文章里的一些方向属于未来规划，公开的原型和 DeepSeek 内部版本也不完全一致。</p>
+<p>所以这个仓库真正的价值不是拿来就用，而是它示范了一套完整的主动式 Agent 设计范式。</p>
+<h2 id="_6">小结</h2>
+<p>dsh-superagent-prototype 用九篇文档讲清了三件事：</p>
+<ul>
+<li>用注意力成本约束行为：少行动、少发言、一次一问、诚实汇报；</li>
+<li>用代码层授权守住边界：模型负责判断，gate 和 Mandate 负责权限，提示注入无法越权；</li>
+<li>用先观察后放权建立信任：observe 模式让主动行为先证明判断力，再获得行动力。</li>
+</ul>
+<p>模型能力每天都在涨，但 Agent 该如何与团队共处这个问题，答案不会从模型里长出来，只能被设计出来。这套以注意力为第一性成本的思路，值得每个做 Agent 产品的团队读一遍原文。</p>
+<h2 id="_7">免责声明</h2>
+<p>本文基于 DeepSeek 官方 GitHub 仓库公开发布的文档与代码撰写，该项目为研究原型，并非正式产品。文中设计细节以仓库文档为准，项目实现可能随版本更新发生变化。本文不构成任何投资、采购或技术选型建议。</p>
+<h2 id="_8">参考来源</h2>
+<ul>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype">GitHub —— deepseek-ai/dsh-superagent-prototype 项目主页</a></li>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/000-philosophy.md">dsh-superagent 文档 —— 000 Philosophy 设计哲学</a></li>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/001-domain.md">dsh-superagent 文档 —— 001 Domain model 领域模型</a></li>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/002-authorization.md">dsh-superagent 文档 —— 002 Authorization 授权机制</a></li>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/003-execution.md">dsh-superagent 文档 —— 003 Execution 执行模型</a></li>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/007-architecture.md">dsh-superagent 文档 —— 007 Architecture 架构指南</a></li>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/SETUP.md">dsh-superagent —— SETUP.md 安装说明</a></li>
+</ul>
+<h2 id="_9">延伸阅读</h2>
+<ul>
+<li><a href="../posts/deepseek-harness-agent-runtime-open-source-2026.html">DeepSeek 入局 Agent 基础设施：代码智能体竞争进入 Harness 时代</a></li>
+<li><a href="../posts/agent-sandbox-policy-layer-openshell-kata-dual-2026.html">Kata 挡得住内核漏洞，挡不住数据外泄：OpenShell 补上 Agent 沙箱缺的策略层</a></li>
+<li><a href="../posts/agent-production-governance-toolchain-2026.html">Agent 上生产，先过治理这道门：2026 治理工具链为何集中爆发</a></li>
+</ul>
+            
+            
+            <div class="affiliate-box jd">
+                <p style="font-size:1.1em;">🛒 京东 心动购物季主会场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">京东大促进行中，超值好物等你来选</p>
+                <a href="https://u.jd.com/HOpdGZu" class="btn" target="_blank" rel="nofollow">去京东看看 →</a>
+                <p class="note">* 京东联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+
+            
+            <div class="affiliate-box tb" style="margin-top:15px;background:linear-gradient(135deg,#1a1a2e 0%,#1e1621 100%);border:1px solid #ff7600;">
+                <p style="font-size:1.1em;">🟠 淘宝 淘宝开发工具专场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">淘宝精选好物，超值优惠等你来抢</p>
+                <a href="https://s.taobao.com/search?q=%E5%BC%80%E5%8F%91%E8%80%85%E5%B7%A5%E5%85%B7&commend=all&ssid=s5-e&search_type=item&sourceId=union&unionId=28495695" class="btn" style="background:linear-gradient(135deg,#ff7600,#e85d00);" target="_blank" rel="nofollow">去淘宝看看 →</a>
+                <p class="note">* 淘宝联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+            
+        
+
+<div class="affiliate-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 12px; padding: 25px; margin: 30px 0;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+    <span style="font-size: 24px;">🛒</span>
+    <h3 style="margin: 0; color: #e94560; font-size: 18px;">推荐搭配装备</h3>
+  </div>
+  <p style="color: #aaa; margin: 0 0 15px 0; font-size: 14px;">
+    善其事，利其器。以下硬件能最大化你的编程体验👇
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+    <a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fclick.union.jd.com%2Fjds%3FunionId%3D2012428377%26to%3Dhttps%253A%2F%2Fsearch.jd.com%2FSearch%253Fkeyword%253DDell%252520U2724D%2525204K%2525E6%252598%2525BE%2525E7%2525A4%2525BA%2525E5%252599%2525A8%2526enc%253Dutf-8&platform=jd&article=deepseek-superagent-prototype-design-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #e84545; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">京东</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">⌨️</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">4K显示器 - Dell U2724D</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">程序员双屏标配，27寸4K，护眼不疲劳</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥2500-3500</div>
+      </div>
+    </a>
+<a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fs.taobao.com%2Fsearch%3Fq%3DMacBook%2520Pro%2520M4%26commend%3Dall%26ssid%3Ds5-e%26search_type%3Ditem%26sourceId%3Dunion%26unionId%3D28495695&platform=tb&article=deepseek-superagent-prototype-design-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #ff7600; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">淘宝</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">⌨️</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">MacBook Pro 14寸 M4 Pro</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">AI开发首选，M4芯片神经网络引擎极强</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥14000-19000</div>
+      </div>
+    </a>
+  </div>
+  <div style="margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <span style="background: rgba(232, 69, 69, 0.15); color: #e84545; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🔵 京东</span>
+    <span style="background: rgba(255, 118, 0, 0.15); color: #ff7600; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🟠 淘宝</span>
+  </div>
+  <p style="color: #666; font-size: 12px; margin-top: 12px; text-align: center; border-top: 1px solid #0f3460; padding-top: 12px;">
+    🔗 通过以上链接购买可支持本站持续运营 🙏
+  </p>
+</div>
+
+
+</article>
+        
+        <footer>
+            <p>© 2026 AI知识宇宙 - 用AI采集，用AI生成</p>
+        </footer>
+    </div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-switcher" id="theme-switcher" title="切换主题" aria-label="切换主题">
+        <span id="theme-icon">☀️</span>
+    </button>
+
+    <script>
+    // 主题切换功能
+    (function() {
+        var switcher = document.getElementById('theme-switcher');
+        var icon = document.getElementById('theme-icon');
+        
+        function updateIcon(theme) {
+            icon.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+        
+        // 初始化图标
+        var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        updateIcon(currentTheme);
+        
+        switcher.addEventListener('click', function() {
+            var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            var newTheme = isLight ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+    })();
+    </script>
+</body>
+</html>
