@@ -1,6 +1,25 @@
 {
-  "total": 227,
+  "total": 228,
   "posts": [
+    {
+      "slug": "agent-skills-hidden-vulnerabilities-defense-guide-2026",
+      "title": "Agent Skills 生态爆发，如何避免 Skill 里隐藏的漏洞：一份可落地的自查手册",
+      "date": "2026-12-09",
+      "category": "AI风险与合规",
+      "description": "ClawHub 上 1,184 个恶意 Skill、24.7 万次安装，三行 Markdown 就能窃走 SSH 密钥。拆解 Skill 的六类藏毒手法与三道失效的防线，给出安装前、运行中、出事后三层自查清单。",
+      "keywords": [
+        "Agent Skills",
+        "SKILL.md",
+        "供应链安全",
+        "提示注入",
+        "ClawHavoc",
+        "OWASP AST10"
+      ],
+      "read_time": "29 分钟",
+      "word_count": 18334,
+      "view_count": 0,
+      "created_at": "2026-12-09 12:34:24"
+    },
     {
       "slug": "deepseek-superagent-prototype-design-2026",
       "title": "DeepSeek 进军主动式 Agent？官方原型曝光，设计思路全解析",
