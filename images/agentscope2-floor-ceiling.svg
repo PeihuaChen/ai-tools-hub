@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620">
+  <rect x="0" y="0" width="1080" height="620" fill="#f7f8fa"/>
+
+  <text x="60" y="88" font-size="60" font-weight="bold" fill="#111827">框架托底，模型封顶</text>
+  <text x="60" y="138" font-size="36" fill="#4b5563">第三方单次实测：同一份代码，两种模型</text>
+
+  <rect x="60" y="180" width="460" height="330" rx="16" fill="#fef7ea" stroke="#b45309" stroke-width="2"/>
+  <text x="90" y="240" font-size="44" font-weight="bold" fill="#b45309">本地 7B</text>
+  <text x="90" y="330" font-size="64" font-weight="bold" fill="#b45309">23.3 秒</text>
+  <text x="90" y="390" font-size="36" fill="#4b5563">结构化输出失败</text>
+  <text x="90" y="440" font-size="36" fill="#6b7280">受限于 tool_choice</text>
+  <text x="90" y="484" font-size="36" fill="#6b7280">报最大推理轮次超限</text>
+
+  <rect x="560" y="180" width="460" height="330" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="590" y="240" font-size="44" font-weight="bold" fill="#1d4ed8">云端模型</text>
+  <text x="590" y="330" font-size="64" font-weight="bold" fill="#1d4ed8">3.2 秒</text>
+  <text x="590" y="390" font-size="36" fill="#4b5563">结构化输出正确</text>
+  <text x="590" y="440" font-size="36" fill="#6b7280">相对日期推算准确</text>
+  <text x="590" y="484" font-size="36" fill="#6b7280">JSON 结果完整</text>
+
+  <rect x="60" y="540" width="960" height="2" fill="#d9e2ec"/>
+  <text x="60" y="592" font-size="36" fill="#111827">基建可由框架一次给齐，推理质量仍由模型决定</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+  <rect x="0" y="0" width="1080" height="780" fill="#f7f8fa"/>
+
+  <text x="60" y="90" font-size="60" font-weight="bold" fill="#111827">AgentScope 2.0 的四层地基</text>
+  <text x="60" y="140" font-size="36" fill="#4b5563">能力逐层叠加，每一层都可以单独替换</text>
+
+  <!-- Layer 1: models -->
+  <rect x="60" y="180" width="960" height="96" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="90" y="242" font-size="40" font-weight="bold" fill="#1d4ed8">模型接入</text>
+  <text x="560" y="242" font-size="36" fill="#1d4ed8">11+ Provider · LLM / TTS</text>
+
+  <!-- Layer 2: SDK -->
+  <rect x="60" y="296" width="960" height="180" rx="16" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="90" y="344" font-size="40" font-weight="bold" fill="#111827">SDK 九个构建块</text>
+
+  <rect x="90" y="366" width="210" height="90" rx="12" fill="#fdfdfd" stroke="#94a3b8" stroke-width="2"/>
+  <text x="105" y="402" font-size="36" font-weight="bold" fill="#1d4ed8">ReAct</text>
+  <text x="105" y="438" font-size="36" fill="#4b5563">推理与行动</text>
+
+  <rect x="320" y="366" width="210" height="90" rx="12" fill="#fdfdfd" stroke="#94a3b8" stroke-width="2"/>
+  <text x="335" y="402" font-size="36" font-weight="bold" fill="#0e7490">工具与技能</text>
+  <text x="335" y="438" font-size="36" fill="#4b5563">MCP·Skill</text>
+
+  <rect x="550" y="366" width="210" height="90" rx="12" fill="#fdfdfd" stroke="#94a3b8" stroke-width="2"/>
+  <text x="565" y="402" font-size="36" font-weight="bold" fill="#6d28d9">权限与状态</text>
+  <text x="565" y="438" font-size="36" fill="#4b5563">HITL · 记忆</text>
+
+  <rect x="780" y="366" width="210" height="90" rx="12" fill="#fdfdfd" stroke="#94a3b8" stroke-width="2"/>
+  <text x="795" y="402" font-size="36" font-weight="bold" fill="#b45309">运行时</text>
+  <text x="795" y="438" font-size="36" fill="#4b5563">事件 · 沙箱</text>
+
+  <!-- Layer 3: service -->
+  <rect x="60" y="496" width="960" height="96" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="90" y="558" font-size="40" font-weight="bold" fill="#15803d">Agent Service</text>
+  <text x="470" y="558" font-size="36" fill="#15803d">多租户 · 会话 · 渠道 · 调度</text>
+
+  <!-- Layer 4: sandbox -->
+  <rect x="60" y="612" width="960" height="96" rx="16" fill="#fef7ea" stroke="#b45309" stroke-width="2"/>
+  <text x="90" y="674" font-size="40" font-weight="bold" fill="#b45309">沙箱后端</text>
+  <text x="470" y="674" font-size="36" fill="#b45309">Docker / K8s / E2B 等 8 种</text>
+
+  <text x="60" y="748" font-size="36" fill="#6b7280">弱编排：流程判断交给模型，框架负责把地基铺好</text>
+</svg>

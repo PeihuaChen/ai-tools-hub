@@ -1,6 +1,28 @@
 {
-  "total": 228,
+  "total": 229,
   "posts": [
+    {
+      "slug": "voicebox-open-source-voice-studio-elevenlabs-wisprflow-2026",
+      "title": "6万Star的Voicebox：一个开源项目同时干掉ElevenLabs和WisprFlow",
+      "date": "2026-12-11",
+      "category": "AI行业观察",
+      "description": "GitHub 6.2 万 Star、10 个月迭代到 0.7.2：Voicebox 把语音克隆、23 语言 TTS、全局热键听写和 Agent 语音输出装进本地应用。拆解引擎矩阵、MCP 闭环、许可变化，以及「3 秒克隆、无同意锁」争议。",
+      "keywords": [
+        "Voicebox",
+        "语音克隆",
+        "TTS",
+        "语音听写",
+        "MCP",
+        "ElevenLabs",
+        "WisprFlow",
+        "本地部署",
+        "Qwen3-TTS"
+      ],
+      "read_time": "31 分钟",
+      "word_count": 18831,
+      "view_count": 0,
+      "created_at": "2026-12-11 06:18:49"
+    },
     {
       "slug": "agent-skills-hidden-vulnerabilities-defense-guide-2026",
       "title": "Agent Skills 生态爆发，如何避免 Skill 里隐藏的漏洞：一份可落地的自查手册",

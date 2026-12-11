@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6万Star的Voicebox：一个开源项目同时干掉ElevenLabs和WisprFlow</title>
+    <meta name="description" content="GitHub 6.2 万 Star、10 个月迭代到 0.7.2：Voicebox 把语音克隆、23 语言 TTS、全局热键听写和 Agent 语音输出装进本地应用。拆解引擎矩阵、MCP 闭环、许可变化，以及「3 秒克隆、无同意锁」争议。">
+    <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script>
+        // 立即应用主题，避免闪烁
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f6fa3b9fcd145f1b6f00f52f1a39fc7"}'></script><!-- End Cloudflare Web Analytics --></head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="../">← 返回首页</a>
+                <a href="../archive.html">全部文章</a>
+            </nav>
+        </header>
+        
+        <article>
+            <h1 class="post-title">6万Star的Voicebox：一个开源项目同时干掉ElevenLabs和WisprFlow</h1>
+            <div class="post-meta">
+                <span class="cat">AI行业观察</span>
+                <span>2026-12-11 · 31 分钟</span>
+            </div>
+            <p>2026 年 11 月 30 日，Voicebox 发布 0.7.0 版本，发布说明叫 "The reach release"——触及得更远。十天后的 12 月 4 日，它又连发 0.7.1 和 0.7.2 两个补丁。此时距离它在 GitHub 上第一次公开，刚好 10 个月。</p>
+<p>这 10 个月里它累积了 62,459 Star、7,946 Fork。Star 曲线很陡：2 月中 14.7k，7 月 29k，12 月 6.2 万，下半年翻了一倍多。截至 12 月 10 日仍有 520 个 issue 开着，更新节奏很快。</p>
+<p>它的自我介绍只有一句话：Clone, dictate, create。克隆、听写、创作。</p>
+<p>更具体的定位写在 README 里：<strong>一个本地优先的 AI 语音工作室，ElevenLabs 和 WisprFlow 的免费开源替代品，二合一</strong>。</p>
+<p>这句话值得停下来看。市面上自称「开源 ElevenLabs 替代品」的项目已经不少，但几乎都只做输出那一半——文字进，语音出。Voicebox 把输入那一半也做了：按住一个全局热键，说话，松手，文字落进当前光标所在的输入框。WisprFlow 收月费做的这件事，它也塞进了同一个应用。</p>
+<p>两个云端产品，一个本地应用，零订阅费。本文按落地顺序把它拆开：它到底整合了什么、语音 I/O 闭环怎么跑通、0.7 新增的 OpenAI 兼容接口意味着什么、模型许可怎么分，以及最绕不开的那个问题——3 秒克隆任何声音，却没有同意锁。</p>
+<h2 id="10-62-star">一、10 个月 6.2 万 Star：它站在什么位置</h2>
+<p>先把基本盘列清楚。以下数据来自 GitHub 仓库页、CHANGELOG 和 Releases，时间为 2026 年 12 月 10 日。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Star / Fork</td>
+<td>62,459 / 7,946</td>
+</tr>
+<tr>
+<td>开放 issue</td>
+<td>520</td>
+</tr>
+<tr>
+<td>最新版本</td>
+<td>v0.7.2（12 月 4 日）</td>
+</tr>
+<tr>
+<td>源码许可证</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>代码主语言</td>
+<td>Python</td>
+</tr>
+</tbody>
+</table>
+<p>作者是 Jamie Pine，加拿大开发者，也是开源文件管理器 Spacedrive（39.7k Star）的作者。他名下有一家 Spacedrive Technology Inc.，Voicebox 是这家公司的第二个主力开源项目。</p>
+<p>这个背景解释了 Voicebox 的一个工程选择：它用 Tauri（Rust）做桌面壳，而不是 Electron。Tauri 正是 Spacedrive 的技术栈。Rust 层负责全局热键监听、合成粘贴、焦点探测；Python FastAPI 后端负责模型推理；React 前端负责界面。三层分工清晰。</p>
+<h3 id="_1">一条版本线，三个台阶</h3>
+<p>Voicebox 的版本号跳得不快，但每一次大版本都是一次定位升级。</p>
+<p><strong>1 月 25 日首次发布。</strong> 这时它就是一个本地版 ElevenLabs：上传几秒音频，克隆声音，输入文字，生成语音。</p>
+<p><strong>4 月 25 日，v0.5.0 "The Capture release"。</strong> 这是最关键的一跳。听写功能上线，Voicebox 从「语音输出工具」变成「语音 I/O 平台」。同一个版本里，MCP 服务器也来了——Claude Code、Cursor 这类 Agent 可以调用 <code>voicebox_speak</code> 让你的电脑用克隆的声音说话。语音个性（Personality）和 Stories 多轨时间线编辑器也是这一版。</p>
+<p><strong>11 月 21 日，v0.6.0 "The stability release"。</strong> 60 多个贡献者的 PR，大部分在修日常使用里会出的问题：Apple Silicon 上 MLX 的线程崩溃、生成后内存不释放、离线加载模型时反复重试 HuggingFace。这一版还加了 Windows 原生 AMD ROCm 支持。</p>
+<p><strong>11 月 30 日，v0.7.0 "The reach release"。</strong> 文字描述生成声音、OmniVoice 第九引擎、OpenAI 兼容 API、自带 LLM、Linux 桌面版、GPU 自检、有声书导出。后文会逐个拆解。</p>
+<p><strong>12 月 2 日和 4 日，v0.7.1、v0.7.2 两个补丁。</strong> 0.7.1 修掉 Apple Silicon 上长音频转写循环和乱码的问题，最差的文件快约 12 倍，还加了首次启动四步向导。0.7.2 修掉升级后 MCP 工具报错和 Linux CUDA 下 Kokoro 用不了 GPU 的问题，4GB 显卡默认改用 Qwen 0.6B，安装包也补上了 GPL-3.0 的许可文本。</p>
+<h3 id="ai-agent">一个细节：它是 AI Agent 团队在维护</h3>
+<p>README 中间有一段不太常见的话：<strong>"Voicebox is built and maintained with Capy."</strong></p>
+<p>Capy 是一个多 Agent 开发系统。按 README 的描述，一个 Captain 线程负责项目日常方向，多个 crew 线程负责测试、rebase 和审查每个贡献者的 PR，在 Linux 和 Mac Studio 上各跑一遍，然后才由 Jamie 合并。</p>
+<p>这是一个 6 万 Star 项目公开宣称自己的日常维护由 AI Agent 团队承担。从 CHANGELOG 看，0.6 和 0.7 的每一个条目都附有 PR 编号和贡献者名，人类贡献者依然是主力，但流程组织是 Agent 驱动的。</p>
+<p>这种开发模式的好处是响应速度：0.7.0 修的几十个 issue，从用户报告到合并，平均周期很短。代价是代码审查的实际深度取决于 Agent 审查的质量，这一点外部无法验证。</p>
+<h2 id="9-tts-io">二、它整合了什么：9 个 TTS 引擎和一套 I/O 闭环</h2>
+<p>Voicebox 不是一个语音模型。它和 VoiceStudio 一样，是一个<strong>引擎调度器</strong>——把散落在 Hugging Face 上的开源语音模型收进同一个界面、同一套 API、同一个模型管理器。</p>
+<p>先看一眼它长什么样。这是 Voicebox 的主界面（来自项目 GitHub 官方截图）：</p>
+<p><img alt="Voicebox 主界面：左侧声音库、中间生成区、右侧历史记录" src="../images/voicebox-ui-screenshot.jpg" /></p>
+<p>界面三块区域正对应它的工作流：左边是克隆好的声音库，每张卡片是一个声音档案；中间输入文字、选好语言和 TTS 引擎就能生成，截图里选的是 Qwen3-TTS 1.7B；右边是生成历史，每条带时长和时间。底部波形条可以直接播放和回看。</p>
+<p>再看它把整条链路接成了什么样。</p>
+<p><img alt="Voicebox 语音 I/O 闭环与引擎矩阵" src="../images/voicebox-io-loop.png" /></p>
+<p>这张图的结论是：Voicebox 把语音输入（麦克风 → Whisper → Qwen3 润色 → 粘贴）和语音输出（文字 → 9 个 TTS 引擎之一 → 克隆声音）接成一个闭环，中间靠一个本地 Qwen3 LLM 做文本润色和个性重写，两头共享同一个屏幕悬浮胶囊。</p>
+<h3 id="9">语音输出：9 个引擎，各有各的强项</h3>
+<p>0.7 之后引擎数量来到 9 个。按来源可以分成几组。</p>
+<table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>来源</th>
+<th>语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-TTS 0.6B/1.7B</td>
+<td>阿里</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Qwen CustomVoice</td>
+<td>阿里</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Qwen VoiceDesign</td>
+<td>阿里</td>
+<td>10</td>
+</tr>
+<tr>
+<td>LuxTTS</td>
+<td>ZipVoice</td>
+<td>英语</td>
+</tr>
+<tr>
+<td>Chatterbox Multilingual</td>
+<td>Resemble AI</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Chatterbox Turbo</td>
+<td>Resemble AI</td>
+<td>英语</td>
+</tr>
+<tr>
+<td>HumeAI TADA 1B/3B</td>
+<td>Hume AI</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Kokoro 82M</td>
+<td>hexgrad</td>
+<td>8</td>
+</tr>
+<tr>
+<td>OmniVoice</td>
+<td>k2-fsa</td>
+<td>23</td>
+</tr>
+</tbody>
+</table>
+<p>每个引擎每次生成时可切换，不用重启。各自的长处不一样：</p>
+<ul>
+<li><strong>Qwen3-TTS</strong>：高质量克隆，支持自然语言指令控制语气</li>
+<li><strong>Qwen CustomVoice</strong>：9 个预设音色，不需要参考音频</li>
+<li><strong>Qwen VoiceDesign</strong>：文字描述生成声音，0.7 新增</li>
+<li><strong>LuxTTS</strong>：约 1GB 显存，CPU 上 150 倍实时</li>
+<li><strong>Chatterbox Multilingual</strong>：语言覆盖最广，23 种</li>
+<li><strong>Chatterbox Turbo</strong>：350M 快速模型，支持情感标签</li>
+<li><strong>HumeAI TADA</strong>：语音语言模型，700 秒以上长音频</li>
+<li><strong>Kokoro</strong>：54 个预设音色，CPU 实时</li>
+<li><strong>OmniVoice</strong>：零样本克隆，权重非商用</li>
+</ul>
+<p>对中文用户来说，Qwen3-TTS 系列是最顺手的选择——阿里的模型，中文质量稳定，Apache-2.0 可商用。</p>
+<p><strong>两个引擎状态在最近几个月变了。</strong> Chatterbox 的上游 Resemble AI 已在 2026 年 8 月把这个模型家族退役，转为不再维护的 MIT 存档——Voicebox 仍内置它，权重还能用，但不会有新版本和修复。同时仓库里多了一个实验引擎 ZONOS3-Mini，需要设置 <code>VOICEBOX_EXPERIMENTAL_ENGINES=zonos3</code> 才能启用，被当作 Chatterbox Multilingual 的候选继任者，暂时没算进正式的 9 个引擎。</p>
+<p><strong>只有 Chatterbox Turbo 能解释副语言标签。</strong> README 特意提醒：<code>[laugh]</code>、<code>[sigh]</code>、<code>[gasp]</code> 这类标签，其他引擎会当成普通文字念出来。想用情感标签就得选 Turbo，而 Turbo 只支持英语。</p>
+<p>Qwen3-TTS 的玩法不同：它接受自然语言指令，比如 "speak slowly" 或 "whisper"，用文字描述你想怎么念。Qwen VoiceDesign 更进一步，用文字描述你想要什么样的声音——"a warm, gravelly older man with a slow Scottish lilt"，然后直接得到一个声音档案，不需要任何参考音频。</p>
+<h3 id="_2">语音输入：按住热键，说话，松手</h3>
+<p>这是 v0.5.0 的核心，也是 Voicebox 和其他开源 TTS 最大的区别。</p>
+<p>完整链路是这样的：按住全局热键（macOS 默认右 Cmd + 右 Option，Windows 默认右 Ctrl + 右 Shift）→ 录音 → Whisper 转写 → 可选的 Qwen3 润色 → 粘贴到录音开始时聚焦的输入框。</p>
+<p>几个工程细节值得说。</p>
+<p><strong>焦点在按键时锁定。</strong> 转写和润色需要几秒钟，期间焦点可能漂移。Voicebox 在按下热键的那一刻记住目标输入框，粘贴时回到那里，而不是当前焦点。</p>
+<p><strong>剪贴板不被覆盖。</strong> 粘贴前保存剪贴板，粘贴后恢复。</p>
+<p><strong>Whisper 循环幻觉在 LLM 之前处理。</strong> Whisper 转录长音频时经常卡在 "thanks for watching thanks for watching..." 这种循环里。Voicebox 在送入 LLM 之前做确定性去重：连续 6 个相同 token 就折叠，覆盖英文单词、CJK 字符和日文强调模式。"no, no, no, no" 这种合理重复不会触发。</p>
+<p><strong>权限分层。</strong> macOS 上没给辅助功能权限，听写照样跑，文字照样进 Captures 标签页，只是自动粘贴被禁用。提示放在开关旁边，不是全局横幅。</p>
+<h3 id="llm">中间那个 LLM：一个模型，三个用途</h3>
+<p>Voicebox 内置 Qwen3 0.6B / 1.7B / 4B，和 TTS 共享推理运行时。它同时负责三件事：</p>
+<ul>
+<li><strong>听写润色</strong>：去掉「嗯」「那个」，修正标点，处理口误</li>
+<li><strong>语音个性 Compose</strong>：给声音档案附一段性格描述，一键生成符合人设的台词</li>
+<li><strong>语音个性 Rewrite</strong>：把你的输入按人设重写，再送去 TTS</li>
+</ul>
+<p>一个 LLM，一个模型缓存，一份显存占用。0.7 开始这个 LLM 可以换成任意 OpenAI 兼容端点——llama.cpp、vLLM、Ollama、甚至 OpenRouter。留空则什么都不变。</p>
+<h2 id="mcp-claude-code">三、MCP 闭环：让 Claude Code 用你的声音说话</h2>
+<p>如果只能选一个功能代表 Voicebox 的独特性，是 MCP。</p>
+<h3 id="agent">一个工具调用，Agent 就有了声音</h3>
+<p>Voicebox 内置 FastMCP 服务器，挂在 <code>/mcp</code> 路径，Streamable HTTP 传输。Claude Code 一行命令接入：</p>
+<pre><code class="language-bash">claude mcp add --transport http voicebox \
+  http://127.0.0.1:17493/mcp \
+  --header &quot;X-Voicebox-Client-Id: claude-code&quot;
+</code></pre>
+<p>之后任何 MCP 感知的 Agent 都可以调用：</p>
+<pre><code class="language-js">await voicebox_speak({
+  text: &quot;Deploy complete.&quot;,
+  profile: &quot;Morgan&quot;,
+});
+</code></pre>
+<p>0.7 把 MCP 工具从 4 个扩到 11 个。新增的 7 个让 Agent 不仅能说，还能找声音、设计声音、克隆声音。</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voicebox_speak</code></td>
+<td>用指定声音档案说话</td>
+</tr>
+<tr>
+<td><code>voicebox_transcribe</code></td>
+<td>Whisper 转写音频</td>
+</tr>
+<tr>
+<td><code>voicebox_list_voices</code></td>
+<td>列出所有可用声音</td>
+</tr>
+<tr>
+<td><code>voicebox_design_voice</code></td>
+<td>文字描述建声音</td>
+</tr>
+<tr>
+<td><code>voicebox_clone_voice</code></td>
+<td>参考音频克隆声音</td>
+</tr>
+<tr>
+<td><code>voicebox_health</code></td>
+<td>就绪状态与提示</td>
+</tr>
+</tbody>
+</table>
+<p>完整列表见仓库 docs 目录的 MCP 指南。</p>
+<h3 id="_3">三个设计决定</h3>
+<p><strong>每个 Agent 绑定一个声音。</strong> Settings → MCP 里可以把 Claude Code 绑到 Morgan、Cursor 绑到 Scarlett。<code>X-Voicebox-Client-Id</code> 请求头决定用哪个绑定。不看屏幕就知道哪个 Agent 在说话。</p>
+<p><strong>永远显示悬浮胶囊。</strong> Agent 发起的每一次语音都会弹出和听写一样的胶囊，显示声音档案名和计时。README 的说法是：静默的后台 TTS 是信任风险。</p>
+<p><strong>Agent 说话前先去掉 Markdown。</strong> 0.7 新增。Agent 发给 <code>/speak</code> 的文字通常会带 <code>**加粗**</code>、<code># 标题</code>、列表符号、代码块。这些会被转成可朗读的文本再合成——强调符号和反引号删掉，链接读文字部分，裸 URL 读域名，代码块直接跳过。</p>
+<h3 id="_4">用例：开发循环的语音化</h3>
+<p>一个具体场景。你在写代码，让 Claude Code 跑测试。跑完它调用 <code>voicebox_speak</code>，用你自己的声音说「测试通过，42 个文件，可以合并了」。你不用切窗口。</p>
+<p>反过来，你按住热键说「把那个函数改成异步的」，Whisper 转写、Qwen3 润色成干净文本、粘贴进 Claude Code 的输入框。</p>
+<p>语音进，语音出，中间不离开本机。</p>
+<h2 id="07-openai-url">四、0.7 的 OpenAI 兼容接口：改一行 URL</h2>
+<p>0.7.0 最有生态意义的变化，是加了 OpenAI 兼容的 TTS 接口。</p>
+<p><code>POST /v1/audio/speech</code> 和 <code>GET /v1/models</code> 接受 OpenAI 的请求格式。官方 <code>openai</code> SDK、Open WebUI、Home Assistant——任何会用 OpenAI TTS 的客户端，只要把 base URL 改成 <code>http://127.0.0.1:17493/v1</code>，就变成了本地离线 TTS。</p>
+<pre><code class="language-bash">curl -X POST http://127.0.0.1:17493/v1/audio/speech \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model&quot;:&quot;tts-1&quot;,&quot;voice&quot;:&quot;Morgan&quot;,&quot;input&quot;:&quot;Hello&quot;}' \
+  --output hello.wav
+</code></pre>
+<p>几个映射规则：</p>
+<ul>
+<li><code>voice</code> 字段填 Voicebox 的声音档案名或 ID，也接受 <code>kokoro:af_heart</code> 这种预设格式</li>
+<li><code>model</code> 字段的 <code>tts-1</code>、<code>tts-1-hd</code>、<code>gpt-4o-mini-tts</code> 都会映射到档案的默认引擎</li>
+<li><code>response_format</code> 支持 wav、mp3、flac、opus、pcm</li>
+<li>错误返回 OpenAI 格式的 <code>{"error": {...}}</code></li>
+</ul>
+<p>同一个版本还加了 <code>POST /v1/audio/transcriptions</code>，官方 SDK 转写音频也不用改代码。</p>
+<p><img alt="Voicebox 接入方式对比" src="../images/voicebox-integration.png" /></p>
+<p>这张图的结论是：Voicebox 对外暴露三种接入方式——MCP 给 Agent、OpenAI 兼容 API 给现成客户端、原生 REST 给脚本，三种都落在同一个本地服务上，声音档案在三种方式间通用。</p>
+<h3 id="_5">这意味着什么</h3>
+<p>在这之前，想给自己的应用加本地 TTS，要么直接调某个模型的 Python 接口，要么用 Voicebox 自己的 <code>/generate</code>。前者换模型要改代码，后者只有 Voicebox 认。</p>
+<p>OpenAI 兼容层把这件事标准化了。Open WebUI 的 TTS 设置里填一个 URL，Home Assistant 的 assist 配置里填一个 URL，完事。模型换不换、Voicebox 升不升级，客户端不用动。</p>
+<p>这和 LM Studio、Ollama 对聊天接口做的事是一样的——用一个事实标准把本地推理接进现有生态。</p>
+<h2 id="_6">五、在你的硬件上会是什么体验</h2>
+<h3 id="_7">安装：三个平台，一种门槛</h3>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td>DMG，Apple Silicon 和 Intel</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>MSI，含 CUDA / ROCm 版本</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>0.7 起有 AppImage 和 deb</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td><code>docker compose up</code></td>
+</tr>
+</tbody>
+</table>
+<p>Linux 桌面版是 0.7 新加的。此前的 Linux 版本因为打包问题拖了几个月——rpm 目标在每次写入时都要哈希整个 750MB 边车文件（sidecar），打包超过一小时。0.7 改为只构建 AppImage 和 deb，给每一步加超时。</p>
+<h3 id="gpu">GPU：六个后端，一个自检</h3>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>后端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Silicon</td>
+<td>MLX（Metal），4-5 倍加速</td>
+</tr>
+<tr>
+<td>Windows NVIDIA</td>
+<td>PyTorch CUDA</td>
+</tr>
+<tr>
+<td>Windows AMD</td>
+<td>PyTorch ROCm，0.6 新增</td>
+</tr>
+<tr>
+<td>Linux NVIDIA / AMD</td>
+<td>CUDA / ROCm，0.7 起原生</td>
+</tr>
+<tr>
+<td>Windows 任意 GPU</td>
+<td>DirectML</td>
+</tr>
+<tr>
+<td>Intel Arc</td>
+<td>IPEX / XPU</td>
+</tr>
+<tr>
+<td>无 GPU</td>
+<td>CPU 回退</td>
+</tr>
+</tbody>
+</table>
+<p>0.7 新增了 GPU 自检：启动时对每个可见的 GPU 做一次小矩阵乘法，30 秒超时。驱动缺失、架构不支持、显存不够、结果错误——任何一项不过就跳过这个 GPU，引擎加载到 CPU，而不是在生成时崩溃。</p>
+<p>自检结果在 <code>/health</code> 的 <code>accelerator</code> 字段里，附带一句原因和建议。这解决了一个常见问题：用户装好了 CUDA 版本，但显卡计算能力不在编译列表里，以前要到第一次生成才发现。</p>
+<h3 id="_8">性能：官方数字有限</h3>
+<p>官方给出的具体数字不多。LuxTTS 标注「CPU 上 150 倍实时」，Whisper Turbo 标注「比 Large 快约 8 倍」，MLX 标注「4-5 倍加速」。这些都是官方自述，没有独立的基准测试。</p>
+<p>0.7 新增了一个有用的指标：历史列表里每条生成会显示耗时，从离开队列到音频保存。这是在自己的硬件上做基准最直接的数据来源。</p>
+<p>0.7.1 修了一个影响不小的转写 bug：Apple Silicon 上超过约 30 秒的音频，此前会陷入「我知道、我知道」的循环或吐出乱码，原因是 MLX 把上一段文字喂给了下一段。改完每段独立解码后，实测最差的文件快了约 12 倍。代价是部分转写可能变成小写、没有句号。</p>
+<h3 id="_9">显存管理</h3>
+<p>模型管理器支持单独卸载某个模型释放显存，不删除下载。<code>VOICEBOX_MODELS_DIR</code> 环境变量可以指定模型目录，换盘不用重下。</p>
+<p>0.7.2 加了一条显存保护：4GB 上下的小显卡默认用 Qwen 0.6B，选 1.7B 时会先提示「这块卡不够」。显存耗尽时也不再只甩一句 CUDA 报错，而是直接建议换小模型或切 CPU。</p>
+<p>0.6 修了两个 Apple Silicon 上的内存问题：MLX 卸载模型时 Metal 分配器不释放权重，切换模型只增不减；连续生成时张量和缓存累积。两个都修了。</p>
+<h2 id="mit">六、模型许可：源码 MIT，但二进制变了</h2>
+<p>这是落地前必须看的一节，而且 0.7.2 刚改过。</p>
+<p>Voicebox 源码是 MIT，可以商用。但它调用的每个模型权重有自己的许可，<strong>权重许可决定你生成的音频能不能商用</strong>。</p>
+<p>此外从 0.7.2 起，官方安装包和服务端归档里打包了 pedalboard、espeak-ng 等 GPL-3.0 组件，<strong>这些二进制按 GPL-3.0 分发，源码仍是 MIT</strong>。每个安装包都附带许可全文、第三方声明和源码获取说明，Settings → About 里也能看到。自己从源码构建仍是 MIT，只有分发官方二进制才需要看这一层。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>许可</th>
+<th>可商用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-TTS 全系列</td>
+<td>Apache-2.0</td>
+<td>是</td>
+</tr>
+<tr>
+<td>LuxTTS</td>
+<td>Apache-2.0</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Chatterbox Multilingual / Turbo</td>
+<td>MIT</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Kokoro 82M</td>
+<td>Apache-2.0</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Whisper 全系列</td>
+<td>MIT / Apache-2.0</td>
+<td>是</td>
+</tr>
+<tr>
+<td>Qwen3 LLM</td>
+<td>Apache-2.0</td>
+<td>是</td>
+</tr>
+<tr>
+<td>TADA 1B / 3B</td>
+<td>Llama-3.2</td>
+<td>是，附条件</td>
+</tr>
+<tr>
+<td>OmniVoice</td>
+<td>CC-BY-NC</td>
+<td><strong>否</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Voicebox 模型许可分层" src="../images/voicebox-license.png" /></p>
+<p>这张图的结论是：Voicebox 9 个 TTS 引擎里 8 个的权重可商用，只有 OmniVoice 是 CC-BY-NC；源码 MIT，商用路径是默认的 Qwen3-TTS 或 Chatterbox。要注意的是这张图讲的是权重，0.7.2 起官方二进制另有一层 GPL-3.0，见上一段。</p>
+<p>几个要点。</p>
+<p><strong>OmniVoice 是 opt-in，不是默认。</strong> 0.7 把它作为第九引擎加入，权重 CC-BY-NC，原因是训练数据包含受限制的数据集。它在引擎选择器和模型管理器里都有琥珀色的「非商用」徽章，永远不会被自动选中。</p>
+<p><strong>TADA 的 Llama 许可有条件。</strong> 允许商用，但要遵守 Meta 的可接受使用政策，以及月活 7 亿的门槛。对绝大多数团队这不是问题。</p>
+<p><strong>0.7 起每个模型都显示许可徽章。</strong> 模型页面、模型详情、引擎选择器三个地方都有。许可信息来自后端模型注册表，README 的许可表有一条测试保持同步。</p>
+<p><strong>中文用户最省心的选择是 Qwen3-TTS。</strong> Apache-2.0，中文质量稳定，0.6B 和 1.7B 两档。</p>
+<p>这和 VoiceStudio 的处境有明显差别。VoiceStudio 的默认引擎 OmniVoice 是非商用的，用户要主动切换才能商用；Voicebox 的默认路径从一开始就是可商用的，非商用引擎是额外的可选项。同一个 OmniVoice 模型，在两个项目里的位置完全不同。</p>
+<h2 id="3">七、3 秒克隆，无同意锁</h2>
+<p>这是 Voicebox 绕不开的问题。</p>
+<h3 id="_10">它能做什么</h3>
+<p>Voicebox 从 3 秒音频就能克隆一个可用的声音档案。官网写的是「从一段 YouTube 视频、播客、任何正在播放音频的应用里克隆」。录音上限 30 秒，上传文件也支持。</p>
+<h3 id="_11">它不做什么</h3>
+<p>它不验证被克隆的人是否同意。</p>
+<p>仓库根目录有一份 <code>RESPONSIBLE_USE.md</code>，开头就写明了立场：<strong>Voicebox 无法独立核实一段声音样本属于谁，确保你有权使用每一个克隆的声音，是你的责任。</strong></p>
+<p>文档列了允许用途（克隆自己的声音、获得明确许可、无障碍工具、游戏、播客）和禁止用途（冒充、诈骗、钓鱼、绕过声纹认证、骚扰、误导性政治传播）。但这些是文字约定，没有技术强制。</p>
+<h3 id="_12">外部怎么看</h3>
+<p>2026 年 5 月，TechTimes 的报道标题把问题说得很直白：<strong>3 秒音频克隆任何声音、本地免费运行、没有同意锁</strong>。三件事被摆在了同一个标题里。</p>
+<p>同一时期的 Consumer Reports 评估了六大商业语音克隆平台。其中四个——ElevenLabs、Speechify、PlayHT、Lovo——只需要勾一个复选框就能克隆任何人的声音。Descript 和 Resemble AI 要求语音样本验证。Voicebox 连复选框都没有。</p>
+<p>这个对比有两面。</p>
+<p>商业平台的「复选框自证」是一个弱威慑。它留下了账户和审计日志，但 Consumer Reports 认为这不足以阻止恶意使用。</p>
+<p>Voicebox 的「零验证」是完全没有威慑。但它也意味着没有账户、没有日志、没有云端——这在另一个方向上是隐私优势。</p>
+<h3 id="_13">项目在安全层面做了什么</h3>
+<p>同意验证之外，Voicebox 在攻击面上投入不少。</p>
+<ul>
+<li><code>voicebox_transcribe</code> 的路径模式只允许回环地址调用，防止 Voicebox 变成任意本地文件读取接口</li>
+<li>0.7 对本地 API 加了 Host 和 Origin 校验，防 DNS rebinding 和跨站请求</li>
+<li>0.7 所有日志里的 API 密钥、token、凭证都被替换成 <code>REDACTED</code></li>
+<li>0.6.1 收紧了 Tauri 的 shell 和文件系统权限</li>
+</ul>
+<p>这些是针对「别人攻击你的 Voicebox」的防护，不是针对「你用 Voicebox 冒充别人」的防护。</p>
+<h3 id="07-host">0.7 的 Host 校验要注意</h3>
+<p>如果你通过反向代理、局域网主机名或 Docker 端口映射访问 Voicebox，0.7 升级后会收到 403。需要设置 <code>VOICEBOX_ALLOWED_HOSTS</code> 环境变量，列出所有你用来访问的名字和地址。这是 0.7 唯一会影响现有设置的变化。</p>
+<h2 id="_14">八、谁适合用，谁要再等等</h2>
+<h3 id="agent_1">适合：想让 Agent 开口说话的开发者</h3>
+<p>MCP 一行配置，Claude Code 就能用你克隆的声音汇报任务完成。按 Agent 绑定不同声音，多 Agent 协作时不用看屏幕就知道谁在说话。这是目前最完整的本地 Agent 语音输出方案。</p>
+<h3 id="_15">适合：想摆脱订阅费的语音听写用户</h3>
+<p>WisprFlow 月费 $12 到 $15。Voicebox 的听写功能覆盖 macOS 和 Windows，0.7 补上了 Linux 桌面版。Whisper 转写加 Qwen3 润色，质量接近，全部本地。</p>
+<h3 id="_16">适合：需要本地处理的团队</h3>
+<p>律师、医生、记者——任何不能把录音上传云端的职业。录音、转写、生成全在本机，联网只在下载模型和检查更新时发生。</p>
+<h3 id="_17">适合：中文内容创作者</h3>
+<p>Qwen3-TTS 中文质量稳定，Apache-2.0 可商用。Stories 编辑器可以做多角色播客，0.7 加了 M4B 有声书导出，支持章节标记。</p>
+<h3 id="windows-linux">要再等等：Windows 和 Linux 上的听写粘贴</h3>
+<p>macOS 的自动粘贴经过辅助功能验证，最稳。Windows 和 Linux 的自动粘贴在 Roadmap 里，还没完全到位。这两个平台上听写能用，但粘贴可能要手动。</p>
+<h3 id="intel-mac">要再等等：Intel Mac 用户</h3>
+<p>0.7 是最后一个 Intel macOS 版本。之后只发 Apple Silicon。Intel Mac 因 PyTorch 卡在 2.2.2，还有 CVE-2026-24747 的风险——只加载可信来源的模型。</p>
+<h3 id="_18">不适合：需要企业级审计和合规</h3>
+<p>没有账户系统，没有使用日志，没有同意验证。企业部署需要自己在外层加管控。</p>
+<h2 id="_19">小结</h2>
+<p>Voicebox 在 10 个月里做到 6.2 万 Star，靠的不是某一个模型，而是把语音 I/O 的两头接成一个闭环：输入端是 Whisper 加 Qwen3 的听写，输出端是 9 个 TTS 引擎的克隆合成，中间用 MCP 让任何 Agent 插进来。</p>
+<p>它的独特性在三处。一是听写和 Agent 说话共享同一个悬浮胶囊，一个心智模型覆盖两个方向。二是 OpenAI 兼容接口让现有客户端改一行 URL 就变成本地 TTS。三是默认引擎全部可商用，非商用的 OmniVoice 是显式 opt-in。</p>
+<p>它的争议在一处。3 秒克隆，没有同意锁。项目文档把责任明确交给用户，技术层面没有强制。商业平台的复选框自证也很弱，但这不是 Voicebox 的辩解理由。</p>
+<p>对开发者，它是目前最完整的本地 Agent 语音方案。对创作者，它是零订阅费的语音工作台。对企业，先确认你用的引擎许可，再确认你的平台听写是否完整，最后自己评估合规风险。</p>
+<p>如果想系统比较商用与开源 TTS 的选型，可以继续看 <a href="../posts/tts-commercial-open-source-comparison-guide-2026.html">别再为 TTS 多花钱——2026 年商用 + 开源语音合成选型指南（含方言/小语种评测）</a>。</p>
+<h2 id="_20">免责声明</h2>
+<p>本文基于截至 2026 年 12 月 10 日的 GitHub 仓库、官方 CHANGELOG、官网和公开报道撰写，仅供技术参考，不构成选型、采购、投资或法律建议。</p>
+<p>文中的 Star 数、版本号、性能数据和许可状态均为当日快照，可能随时间变化。性能描述多为官方自述，未经独立复现。许可条款以官方 LICENSE、THIRD_PARTY_NOTICES 和各模型卡原文为准，涉及商用或二进制分发请咨询法务。</p>
+<p>语音克隆技术受各地法律法规约束，使用前请确认你有权使用被克隆的声音，并按规定披露 AI 生成内容。</p>
+<h2 id="_21">参考来源</h2>
+<ul>
+<li><a href="https://github.com/jamiepine/voicebox">GitHub —— jamiepine/voicebox 仓库与 README</a></li>
+<li><a href="https://github.com/jamiepine/voicebox/blob/main/CHANGELOG.md">GitHub —— Voicebox CHANGELOG（含 0.7.0、0.7.1 完整发布说明）</a></li>
+<li><a href="https://github.com/jamiepine/voicebox/releases/tag/v0.7.2">GitHub —— Voicebox v0.7.2 Release 说明（含 GPL-3.0 许可变化）</a></li>
+<li><a href="https://github.com/jamiepine/voicebox/releases">GitHub —— Voicebox Releases 页面</a></li>
+<li><a href="https://github.com/jamiepine/voicebox/blob/main/RESPONSIBLE_USE.md">GitHub —— Voicebox RESPONSIBLE_USE.md</a></li>
+<li><a href="https://voicebox.sh">Voicebox 官网 —— voicebox.sh</a></li>
+<li><a href="https://github.com/jamiepine">GitHub —— Jamie Pine 个人主页</a></li>
+<li><a href="https://www.cnblogs.com/itech/p/21795751">博客园 iTech —— Voicebox：本地运行的 AI 语音工作室，克隆、听写、创作三合一</a></li>
+</ul>
+<h2 id="_22">相关阅读</h2>
+<ul>
+<li><a href="../posts/tts-commercial-open-source-comparison-guide-2026.html">别再为 TTS 多花钱——2026 年商用 + 开源语音合成选型指南（含方言/小语种评测）</a></li>
+<li><a href="../posts/mcp-vs-a2a-ai-agent-protocols-deep-dive-2026.html">MCP vs A2A：重塑 AI Agent 生态的两大协议深度解析 - AI知识宇宙 - 用AI采集，用AI生成</a></li>
+<li><a href="../posts/fish-audio-drama-3-open-weight-tts-license-2026.html">Drama 3 发音准确率超 ElevenLabs，免费商用却卡在 50 万美元线</a></li>
+<li><a href="../posts/full-duplex-voice-model-open-vs-closed-2026.html">像打电话一样聊AI：全双工语音模型开源/闭源终极横评，谁更值得押注？</a></li>
+<li><a href="../posts/self-hosted-voice-agent-huggingface-speech-to-speech-guide-2026.html">自建语音 Agent 实战指南：HuggingFace speech-to-speech 从部署到中文适配</a></li>
+<li><a href="../posts/deepfake-attack-defense-enterprise-guide-2026.html">AI技术的攻与防：深度伪造五大攻击场景与企业防御技术全解析2026</a></li>
+</ul>
+            
+            
+            <div class="affiliate-box jd">
+                <p style="font-size:1.1em;">🛒 京东 心动购物季主会场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">京东大促进行中，超值好物等你来选</p>
+                <a href="https://u.jd.com/HOpdGZu" class="btn" target="_blank" rel="nofollow">去京东看看 →</a>
+                <p class="note">* 京东联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+
+            
+            <div class="affiliate-box tb" style="margin-top:15px;background:linear-gradient(135deg,#1a1a2e 0%,#1e1621 100%);border:1px solid #ff7600;">
+                <p style="font-size:1.1em;">🟠 淘宝 淘宝教育学习会场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">淘宝精选好物，超值优惠等你来抢</p>
+                <a href="https://s.taobao.com/search?q=AI%E5%AD%A6%E4%B9%A0&commend=all&ssid=s5-e&search_type=item&sourceId=union&unionId=28495695" class="btn" style="background:linear-gradient(135deg,#ff7600,#e85d00);" target="_blank" rel="nofollow">去淘宝看看 →</a>
+                <p class="note">* 淘宝联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+            
+        
+
+<div class="cta-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 12px; padding: 25px; margin: 30px 0; text-align: center;">
+  <h3 style="margin: 0 0 10px 0; color: #e94560; font-size: 18px;">🚀 立即体验 ElevenLabs</h3>
+  <p style="color: #aaa; margin: 0 0 15px 0;">点击直达 ElevenLabs 官方网站，获取最新定价与功能</p>
+  <a href="/ai-tools-hub/go.html?url=https%3A%2F%2Felevenlabs.io&platform=saas&article=voicebox-open-source-voice-studio-elevenlabs-wisprflow-2026" target="_blank" rel="nofollow" style="display: inline-block; background: linear-gradient(135deg, #e94560, #0f3460); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">👉 访问官方网站</a>
+  <p style="color: #555; font-size: 12px; margin-top: 12px;">💎 通过此链接注册可获得 $5/月起</p>
+</div>
+
+
+<div class="affiliate-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 12px; padding: 25px; margin: 30px 0;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+    <span style="font-size: 24px;">🛒</span>
+    <h3 style="margin: 0; color: #e94560; font-size: 18px;">推荐搭配装备</h3>
+  </div>
+  <p style="color: #aaa; margin: 0 0 15px 0; font-size: 14px;">
+    善其事，利其器。以下硬件能最大化你的语音体验👇
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+    <a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fclick.union.jd.com%2Fjds%3FunionId%3D2012428377%26to%3Dhttps%253A%2F%2Fsearch.jd.com%2FSearch%253Fkeyword%253DRode%252520NT-USB%252520%2525E9%2525BA%2525A6%2525E5%252585%25258B%2525E9%2525A3%25258E%2526enc%253Dutf-8&platform=jd&article=voicebox-open-source-voice-studio-elevenlabs-wisprflow-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #e84545; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">京东</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">🎙️</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">Rode NT-USB+ 专业麦克风</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">AI语音克隆/播客录制，录音棚级音质</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥1200-1800</div>
+      </div>
+    </a>
+<a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fs.taobao.com%2Fsearch%3Fq%3D%25E8%2588%2592%25E5%25B0%2594%2520MV7%2520%25E9%25BA%25A6%25E5%2585%258B%25E9%25A3%258E%26commend%3Dall%26ssid%3Ds5-e%26search_type%3Ditem%26sourceId%3Dunion%26unionId%3D28495695&platform=tb&article=voicebox-open-source-voice-studio-elevenlabs-wisprflow-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #ff7600; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">淘宝</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">🎙️</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">舒尔 MV7 麦克风</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">播客/配音首选，USB/XLR双接口</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥2000-2800</div>
+      </div>
+    </a>
+  </div>
+  <div style="margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <span style="background: rgba(232, 69, 69, 0.15); color: #e84545; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🔵 京东</span>
+    <span style="background: rgba(255, 118, 0, 0.15); color: #ff7600; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🟠 淘宝</span>
+  </div>
+  <p style="color: #666; font-size: 12px; margin-top: 12px; text-align: center; border-top: 1px solid #0f3460; padding-top: 12px;">
+    🔗 通过以上链接购买可支持本站持续运营 🙏
+  </p>
+</div>
+
+
+</article>
+        
+        <footer>
+            <p>© 2026 AI知识宇宙 - 用AI采集，用AI生成</p>
+        </footer>
+    </div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-switcher" id="theme-switcher" title="切换主题" aria-label="切换主题">
+        <span id="theme-icon">☀️</span>
+    </button>
+
+    <script>
+    // 主题切换功能
+    (function() {
+        var switcher = document.getElementById('theme-switcher');
+        var icon = document.getElementById('theme-icon');
+        
+        function updateIcon(theme) {
+            icon.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+        
+        // 初始化图标
+        var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        updateIcon(currentTheme);
+        
+        switcher.addEventListener('click', function() {
+            var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            var newTheme = isLight ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+    })();
+    </script>
+</body>
+</html>

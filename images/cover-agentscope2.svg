@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="383" viewBox="0 0 900 383">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a1e"/>
+      <stop offset="50%" stop-color="#161638"/>
+      <stop offset="100%" stop-color="#0d0d25"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="383" fill="url(#bg)"/>
+
+  <g opacity="0.04" stroke="#fff" stroke-width="0.5">
+    <line x1="0" y1="96" x2="900" y2="96"/><line x1="0" y1="192" x2="900" y2="192"/>
+    <line x1="0" y1="288" x2="900" y2="288"/>
+    <line x1="180" y1="0" x2="180" y2="383"/><line x1="360" y1="0" x2="360" y2="383"/>
+    <line x1="540" y1="0" x2="540" y2="383"/><line x1="720" y1="0" x2="720" y2="383"/>
+  </g>
+
+  <rect x="0" y="0" width="225" height="4" fill="url(#cyan)"/>
+  <rect x="225" y="0" width="225" height="4" fill="url(#violet)"/>
+  <rect x="450" y="0" width="225" height="4" fill="url(#amber)"/>
+  <rect x="675" y="0" width="225" height="4" fill="url(#green)"/>
+  <rect x="0" y="379" width="225" height="4" fill="url(#cyan)"/>
+  <rect x="225" y="379" width="225" height="4" fill="url(#violet)"/>
+  <rect x="450" y="379" width="225" height="4" fill="url(#amber)"/>
+  <rect x="675" y="379" width="225" height="4" fill="url(#green)"/>
+
+  <!-- Right: floor / ceiling concept -->
+  <g transform="translate(610, 62)">
+    <rect x="0" y="0" width="248" height="230" rx="12" fill="#1e1e3a" stroke="url(#cyan)" stroke-width="2.5"/>
+    <text x="124" y="34" font-family="'Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#a5f3fc" text-anchor="middle">同一套代码 · 两种模型</text>
+
+    <rect x="24" y="56" width="200" height="52" rx="8" fill="#0f172a" stroke="url(#green)" stroke-width="2"/>
+    <text x="39" y="78" font-family="'Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#6ee7b7">云端模型</text>
+    <text x="39" y="97" font-family="'Courier New',Arial,sans-serif" font-size="13" fill="#34d399">3.2 秒 · 输出正确</text>
+
+    <path d="M124 116 L124 140" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5"/>
+    <path d="M119 134 L124 142 L129 134 Z" fill="#94a3b8"/>
+
+    <rect x="24" y="150" width="200" height="52" rx="8" fill="#0f172a" stroke="url(#amber)" stroke-width="2"/>
+    <text x="39" y="172" font-family="'Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#fde047">本地 7B</text>
+    <text x="39" y="191" font-family="'Courier New',Arial,sans-serif" font-size="13" fill="#f59e0b">23.3 秒 · 输出失败</text>
+
+    <text x="124" y="220" font-family="'Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">框架托底 · 模型封顶</text>
+  </g>
+
+  <g transform="translate(50, 28)">
+    <rect x="0" y="0" width="272" height="30" rx="4" fill="#1a1020" stroke="url(#cyan)" stroke-width="1"/>
+    <text x="136" y="20" font-family="'Courier New','Microsoft YaHei',monospace" font-weight="bold" font-size="14" fill="#22d3ee" text-anchor="middle">AI 行业观察 · AgentScope 2.0</text>
+  </g>
+
+  <text x="50" y="108" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="bold" fill="#ffffff">框架决定下限</text>
+  <text x="50" y="146" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="31" font-weight="bold" fill="#ffffff">模型决定上限</text>
+  <text x="50" y="178" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="19" font-weight="bold" fill="url(#cyan)">AgentScope 2.0 的强与坑</text>
+
+  <g transform="translate(50, 206)">
+    <text x="0" y="0" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#22d3ee">37,361 Star · 2.0 破坏性升级</text>
+    <text x="0" y="22" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#ec4899">9 个构建块 · 8 种沙箱后端</text>
+    <text x="0" y="44" font-family="'Microsoft YaHei','Courier New',monospace" font-size="13" fill="#f59e0b">50% → 90%：阿里商旅落地数据</text>
+  </g>
+
+  <g transform="translate(50, 268)">
+    <rect x="0" y="0" width="76" height="24" rx="12" fill="#1e1e3a" stroke="#10b981" stroke-width="0.8"/>
+    <text x="38" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle">Apache-2.0</text>
+
+    <rect x="84" y="0" width="96" height="24" rx="12" fill="#1e1e3a" stroke="#22d3ee" stroke-width="0.8"/>
+    <text x="132" y="16" font-family="Arial,sans-serif" font-size="10" fill="#a5f3fc" text-anchor="middle">Python 3.11+</text>
+
+    <rect x="188" y="0" width="118" height="24" rx="12" fill="#1e1e3a" stroke="#8b5cf6" stroke-width="0.8"/>
+    <text x="247" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#c4b5fd" text-anchor="middle">Agent Service</text>
+
+    <rect x="314" y="0" width="56" height="24" rx="12" fill="#1e1e3a" stroke="#ec4899" stroke-width="0.8"/>
+    <text x="342" y="16" font-family="Arial,sans-serif" font-size="10" fill="#f9a8d4" text-anchor="middle">A2A</text>
+
+    <rect x="378" y="0" width="78" height="24" rx="12" fill="#1e1e3a" stroke="#f59e0b" stroke-width="0.8"/>
+    <text x="417" y="16" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="10" fill="#fde047" text-anchor="middle">弱编排</text>
+  </g>
+
+  <rect x="50" y="306" width="500" height="1" fill="#fff" opacity="0.06"/>
+  <text x="50" y="328" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="11" fill="#4a4f70">九个构建块 · Agent Service · 权限与沙箱 · 阿里商旅案例 · 模型天花板</text>
+  <text x="50" y="352" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="10" fill="#33385a">公众号 - 最新AI知识宇宙 | 2026.12</text>
+
+  <g transform="translate(835, 30)">
+    <rect x="0" y="0" width="40" height="28" rx="4" fill="none" stroke="url(#cyan)" stroke-width="1.5"/>
+    <text x="20" y="19" font-family="Arial,sans-serif" font-weight="bold" font-size="14" fill="#22d3ee" text-anchor="middle">26</text>
+  </g>
+</svg>
