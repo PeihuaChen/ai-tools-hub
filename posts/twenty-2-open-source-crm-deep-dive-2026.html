@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twenty 2.0 调研：把 CRM 当代码写、让 AI Agent 干活的开源 Salesforce 替代品</title>
+    <meta name="description" content="Twenty 2.0 把开源 CRM 变成能像代码一样构建和做版本管理的平台，并让 AI Agent 通过 MCP 读写数据、在工作流里干活。6.2 万 Star 背后的结构、价格、许可证与短板，一次拆清。">
+    <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script>
+        // 立即应用主题，避免闪烁
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f6fa3b9fcd145f1b6f00f52f1a39fc7"}'></script><!-- End Cloudflare Web Analytics --></head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="../">← 返回首页</a>
+                <a href="../archive.html">全部文章</a>
+            </nav>
+        </header>
+        
+        <article>
+            <h1 class="post-title">Twenty 2.0 调研：把 CRM 当代码写、让 AI Agent 干活的开源 Salesforce 替代品</h1>
+            <div class="post-meta">
+                <span class="cat">AI行业观察</span>
+                <span>2026-12-14 · 26 分钟</span>
+            </div>
+            <p>2026 年 4 月 21 日，巴黎的开源 CRM 项目 Twenty 发布了 2.0 版本。官方列了五项内容：构建应用、版本控制、用熟悉的工具开发、自定义布局，以及 AI Agent、对话和 MCP。</p>
+<p>翻译成一句大白话，就是两件事：<strong>把 CRM 当代码写，让 AI Agent 干活。</strong></p>
+<p>先交代两个背景词。CRM（客户关系管理软件）是销售团队用来管理客户、跟进订单的工具；AI Agent（智能体）指的是能自己调用工具、连续完成任务的 AI 程序。</p>
+<p>到 2026 年 12 月 6 日，Twenty 在 GitHub 上的仓库 twentyhq/twenty 有 61,933 个 Star（可以理解为点赞或收藏）。在常见的开源 CRM 项目里，这个数字目前是最高的。</p>
+<p>它给自己的定义是「Salesforce 的开源替代品，为 AI 而设计」。而站在它背后的，是一家公开融资只有 500 万美元的小公司。</p>
+<p>一个 500 万美元的团队，凭什么去替代 Salesforce？下面分八节，把它拆开来看。</p>
+<h2 id="crm">一、来历：三个巴黎人，想重做一遍 CRM</h2>
+<p>Twenty 的三位创始人是 Félix Malfait、Charles Bochet 和 Thomas des Francs。创办 Twenty 之前，他们一起做过一家叫 Luckey 的公司，后来被 Airbnb 收购。</p>
+<p>2023 年夏天，三人带着这个项目进入 Y Combinator（美国知名创业孵化器）的 S23 批次。同年 7 月，他们在 Hacker News 上发布了它，得到 415 个赞和 311 条讨论。</p>
+<p>为什么选 CRM？Malfait 的理由是：在他看来，CRM 是整个软件行业里最大的市场，因为它同时覆盖营销、客服和运营。</p>
+<p>关于开源，他还有一个判断：<strong>每一个品类，最终都会出现一个开源的领导者。</strong></p>
+<p>2024 年 11 月，Twenty 宣布完成种子轮：两轮合计 500 万美元，投资人约 50 位。名单里有 Runa Capital、Y Combinator 和 Automattic，也有 HubSpot、Front、Pipedrive 的高管。</p>
+<p>做 CRM 的人去投一个开源 CRM，本身就说明他们看好这个方向。</p>
+<p>那时候，Twenty 只有 2 万个 Star，过去一年里有 300 多位贡献者，工作流和自动化功能还要再做。两年之后，Star 数涨到了三倍多。</p>
+<p>这里要澄清一个容易混淆的地方。2026 年 6 月，一家同名的公司 Twenty Technologies 完成 1 亿美元 B 轮融资，估值 10 亿美元，新闻传得很广。</p>
+<p>那是一家位于美国弗吉尼亚州的 AI 网络战公司，与做 CRM 的 Twenty 没有关系。</p>
+<h2 id="ai">二、四年时间线：从表格工具到 AI 平台</h2>
+<p>Twenty 的仓库创建于 2022 年 12 月 1 日。头两年，它是一款用起来像 Notion 的 CRM：联系人、公司、商机都是可以自定义的对象，支持表格、看板、日历视图。</p>
+<p>真正的转折，从 2025 年开始。</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>版本</th>
+<th>关键变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 年 2 月</td>
+<td>0.41</td>
+<td>实验室功能上线</td>
+</tr>
+<tr>
+<td>2025 年 6 月</td>
+<td>1.0</td>
+<td>工作流正式发布</td>
+</tr>
+<tr>
+<td>2025 年 11 月</td>
+<td>1.10</td>
+<td>仪表盘进入测试</td>
+</tr>
+<tr>
+<td>2026 年 2 月</td>
+<td>1.17</td>
+<td>加入 AI 对话</td>
+</tr>
+<tr>
+<td>2026 年 4 月</td>
+<td>2.0</td>
+<td>应用平台与 MCP</td>
+</tr>
+<tr>
+<td>2026 年 12 月</td>
+<td>2.68.1</td>
+<td>当前最新版本</td>
+</tr>
+</tbody>
+</table>
+<p>逐一来看。</p>
+<p>2025 年 2 月的 0.41 版引入了「实验室」（Labs）机制，第一个试验品就是工作流引擎。工作流指的是「当某件事发生时，自动执行一串动作」，比如新客户进来，自动发一封欢迎邮件。</p>
+<p>四个多月后，1.0 版把工作流扶正，同一版还重做了权限和导入功能。2026 年 2 月的 1.17 版加入了 AI 对话。</p>
+<p>2026 年 4 月 21 日的 2.0 版，则是文章开头说的那次升级。发版节奏也值得单独一说：从 2026 年 10 月 19 日的 v2.49.0，到 12 月 5 日的 v2.68.1，47 天里发了 21 个版本，平均 2.35 天一个。</p>
+<p><img alt="Twenty 从 2022 年 12 月到 2026 年 12 月的六个关键节点" src="../images/twenty-crm-timeline.png" /></p>
+<p>上图是六个关键节点，从 2022 年 12 月建仓库，到 2026 年 12 月的 v2.68.1。其中 2024 年 11 月完成种子轮，2025 年 6 月发布 1.0，2026 年 4 月发布 2.0。</p>
+<p>两年多一点，Star 数从 2 万涨到 6.2 万。</p>
+<h2 id="crm-20">三、把 CRM 当代码写：2.0 的应用平台</h2>
+<p>先看全貌。Twenty 今天是三层东西叠在一起：底层的 CRM 本体、中间的工作流与 AI Agent、上层的应用平台。AI 助手和团队成员从两个入口进来，走的是同一套权限。</p>
+<p><img alt="Twenty 的三层结构与两类访问入口" src="../images/twenty-crm-architecture.png" /></p>
+<p>上图是它的结构：AI 助手通过 MCP 接口读写数据，团队成员通过浏览器操作，两者都受角色权限约束。整套系统可以跑在云端，也可以自己部署。</p>
+<p>这一节先讲最上面的一层。</p>
+<p>过去想定制一款 CRM，成本很高。Twenty 官网的说法是：请 Salesforce 的顾问，学它的专有语言 Apex，然后等上几个月。结果是大多数人干脆放弃定制，让自己的流程去迁就软件。</p>
+<p>AI 编程工具改变了这件事。如今一个开发者一个下午，就能写出自定义对象、打分工作流、视图和集成。用官网的原话说：<strong>瓶颈不再是「能不能做出来」，而是「平台让不让你做」。</strong></p>
+<p>2.0 版给出的答案，是让 CRM 像其他代码一样被构建、发布和做版本管理。具体分四块。</p>
+<p><strong>第一块，用命令行生成应用。</strong> 开发者装好官方的命令行工具后，一条命令就能生成一个应用项目：</p>
+<pre><code class="language-bash">npm install -g twenty
+twenty app init my-app
+</code></pre>
+<p>对象、字段和视图都用代码定义。对象用的是 SDK 里的 <code>defineObject</code> 函数，写法大致是这样（已省略导入语句）：</p>
+<pre><code class="language-ts">export default defineObject({
+  nameSingular: 'deal',
+  namePlural: 'deals',
+  fields: [
+    {
+      name: 'amount',
+      type: FieldType.CURRENCY,
+    },
+  ],
+});
+</code></pre>
+<p>写完后，一条命令就能发布到自己的工作区：</p>
+<pre><code class="language-bash">twenty app publish --private
+</code></pre>
+<p><strong>第二块，代码在沙箱里运行。</strong> 服务端的逻辑函数运行在独立的 Node.js 进程里，只能通过类型化的接口访问数据；界面组件运行在 Web Worker 里。</p>
+<p>权限在接口层强制执行，应用拿不到角色之外的数据。</p>
+<p><strong>第三块，版本控制。</strong> 工作区背后是一个 Git 仓库，可以开分支、在合并请求里评审、随时回滚，流程和平时发布代码一样。应用也可以不公开，直接部署到自己的服务器上。</p>
+<p><strong>第四块，让编程 Agent 来写。</strong> 官方提供了配套的技能包（Skills），可以用在 Claude Code、Codex、Cursor 等工具里：</p>
+<pre><code class="language-bash">npx skills add \
+  https://github.com/twentyhq/twenty/tree/agent-skills
+</code></pre>
+<p>仓库根目录下还有一份 <code>AGENTS.md</code>，是专门写给编程 Agent 看的开发守则。其中有一句很直白：在这个仓库里，AI 写代码最常见的毛病，是重新实现一个已经有的工具函数。</p>
+<p>守则还规定，提交信息里不能带 AI 署名，否则持续集成会拒绝。这些守则说明，在 Twenty 自己的开发流程里，编程 Agent 已经是日常。</p>
+<p>需要提醒的是，官方文档把应用里的技能和 Agent 标注为 alpha 状态：功能可用，但仍在演进。</p>
+<h2 id="ai-agent-mcp">四、让 AI Agent 干活：MCP 服务端与工作流</h2>
+<p>再看中间一层。在这里，AI 有三种角色：CRM 的使用者、工作流里的员工、应用的开发者。第三种上一节已经讲过，这一节讲前两种。</p>
+<h3 id="ai-crm">AI 助手直接操作 CRM</h3>
+<p>MCP（Model Context Protocol，模型上下文协议）是近两年出现的一个标准，作用是让 AI 助手能够调用外部工具。</p>
+<p>Twenty 的每个工作区都自带一个 MCP 服务端，地址就是工作区网址后面加上 <code>/mcp</code>。Claude、ChatGPT、Cursor 这类助手接上以后，可以直接读写 CRM 里的数据。</p>
+<p>官方文档举的例子是三类自然语言指令：显示最近创建的 5 家公司、新建一个联系人、找出金额超过 1 万美元的商机。</p>
+<p>这个服务端大约提供一百个工具。除了查找、新建、更新、删除记录，还能读取和修改数据模型，操作工作流、仪表盘和角色。</p>
+<p>权限方面，MCP 连接继承登录用户的角色；如果用的是 API Key，就继承这把 Key 被分配的角色。</p>
+<h3 id="agent">Agent 在工作流里干活</h3>
+<p>AI 对话是一个懂上下文的助手，能访问你有权限查看的所有数据。比如在某个公司页面上问「这家公司最近有什么进展」，它知道「这家公司」指的是谁。</p>
+<p>1.0 版的工作流支持表单触发、条件判断、HTTP 请求、网络钩子（Webhook）和无服务器函数。无服务器函数可以理解为写在 Twenty 里的一小段代码，由平台替你运行，不用自己管服务器。</p>
+<p>工作流里的 Agent 负责多步骤任务：给线索分类、补全公司资料、根据会议记录起草跟进邮件、给商机打分。Agent 同样要分配角色，读写权限按对象逐项设置。</p>
+<p>官网对这种变化有一句概括：<strong>CRM 原本只是一本流水账，AI 把它变成了操作系统。</strong> 过去是人往里填数据，现在是 Agent 在里面干活，把结果写回记录。</p>
+<h2 id="_1">五、钱花在哪里：三种用法与价格</h2>
+<p>Twenty 有三种用法：云端订阅、自托管免费版、自托管付费版。</p>
+<table>
+<thead>
+<tr>
+<th>用法</th>
+<th>价格</th>
+<th>适合谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>云端 Pro</td>
+<td>每人每月 9 美元</td>
+<td>小团队起步</td>
+</tr>
+<tr>
+<td>云端 Organization</td>
+<td>每人每月 39 美元</td>
+<td>要单点登录</td>
+</tr>
+<tr>
+<td>云端 Enterprise</td>
+<td>每年 5 万美元起</td>
+<td>大型客户</td>
+</tr>
+<tr>
+<td>自托管免费版</td>
+<td>0 美元</td>
+<td>有技术人员的团队</td>
+</tr>
+<tr>
+<td>自托管 Organization</td>
+<td>购买授权</td>
+<td>要行级权限</td>
+</tr>
+</tbody>
+</table>
+<p>以上云端价格按年付计算，按月付会更贵一些。有三个要点值得注意。</p>
+<p><strong>第一，自托管免费版给得很实在。</strong> 官方文档写明：它包含云端 Pro 版的全部 CRM 功能，再加上自定义角色。AI 功能可以使用你自己的模型密钥，OpenAI、Anthropic、Google、Mistral、xAI 都支持。</p>
+<p>也可以接本地模型或自定义接口，25 个席位以内免费。</p>
+<p><strong>第二，付费墙挡在这几项功能前面。</strong> 行级权限、单点登录、审计日志、用量上限，只在付费的 Organization 版本里提供。自托管也要单独购买授权，云端订阅不能挪到自托管上用。</p>
+<p>社区里有人发帖，请求把行级权限下放到免费版。官方文档目前仍把它列在付费功能里。</p>
+<p><strong>第三，AI 用量是单独计量的。</strong> 云端每个成员每周有一定额度的 AI 任务，Pro 版约 100 个，Organization 版约 500 个。超出部分，以及工作流里的 Agent，都消耗工作区额度。</p>
+<p>额度的换算很直白：1 个额度等于 1 美元的用量。一次标准的工作流步骤花费 0.0001 美元，1 个额度能跑大约 1 万步。AI 调用按模型厂商公布的价目计费，官方称不加价。</p>
+<p>额度不够可以加购，每个 1 美元，每月 20 美元起。这套计量只针对云端，自托管用的是你自己的模型密钥。另外，Twenty 不提供免费席位。</p>
+<p>和 Salesforce 的差价，Twenty 官网自己算过一笔账：一个 20 人的销售团队，用 Salesforce 的销售云企业版加高级支持，每年约 54,600 美元；改用 Twenty 的 Organization 版，每年 9,360 美元，大约是五分之一。</p>
+<p>这个数字需要打折看。它出自厂商自己的比价页面，Salesforce 的价格是 2026 年 7 月 30 日核对的标价，没有算沙箱环境、AI 附加产品和实施费用。Twenty 在同一页也承认，Salesforce 仍是最有深度的企业平台。</p>
+<p>客户案例方面，官网上比较具体的是一家澳大利亚的留学咨询机构 AC&amp;T。它原来的 CRM 厂商停止服务，只留下一份表格导出文件。</p>
+<p>比较了 Salesforce、Zoho、Pipedrive 和 SuiteCRM 之后，它选择了自托管的 Twenty。官网称，CRM 成本因此下降了 90% 以上。这个比例来自厂商页面，绝对金额没有公开。</p>
+<h2 id="_2">六、许可证：免费用，但要分清三条线</h2>
+<p>开源不等于没有限制。Twenty 的许可证文件是一份混合结构，可以分成三条线来看。</p>
+<p><strong>第一条线：主体是 AGPLv3。</strong> 用大白话说，可以免费用、随便改；但如果改了代码，还让别人通过网络使用，就必须向这些用户提供修改后的源码。</p>
+<p><strong>第二条线：应用可以不开源。</strong> 许可证里附了一项「Twenty 应用例外」：通过接口、SDK、逻辑函数、界面组件与 Twenty 交互，并且没有改动 Twenty 源码的应用，可以用任何许可发布，闭源也行。</p>
+<p>但一旦改了 Twenty 本身，AGPLv3 就完整适用。这条例外是应用平台的法律基础：企业可以在上面做自己的业务应用，不必把核心代码开放出去。</p>
+<p><strong>第三条线：企业版文件和 MIT 工具包。</strong> 代码里标有 <code>@license Enterprise</code> 的文件走商业许可，生产环境使用需要有效的企业版订阅，开发和测试则不需要。</p>
+<p>命令行工具、SDK、界面组件库和应用示例，用的是宽松的 MIT 许可。</p>
+<p>付费的自托管 Organization 授权还有一层含义：购买之后，就不再要求在分发前把自定义代码开源。对于改了核心代码又不想开放的企业，这是官方给出的合规路径。</p>
+<h2 id="_3">七、自托管实战：能跑起来，但别裸奔</h2>
+<p>自托管的门槛不高。官方的要求只有两条：装好 Docker 和 Docker Compose，内存至少 2GB。文档特别提醒，内存不足会导致进程崩溃。</p>
+<p>手动部署分四步：下载配置文件模板，用 <code>openssl rand -base64 32</code> 生成加密密钥，设置数据库密码，然后运行 <code>docker compose up -d</code>。启动后访问 3000 端口就能看到界面。</p>
+<p>v2.34 之后，数据库要求 PostgreSQL 15 或更高版本，官方镜像用的是 PostgreSQL 16。</p>
+<p>国内有开发者写过实测教程，建议的配置是 2 核 4GB 的云服务器。作者遇到的一个坑是：官方编排文件里的健康检查过于严格，容器经常启动失败，需要把检查的宽限期调长。</p>
+<p>升级也不复杂：先用 <code>pg_dumpall</code> 备份数据库，停服务，改掉版本号，再启动。迁移脚本会在启动时自动执行。从 v1.23 起支持跨版本升级，更老的版本需要逐级升。</p>
+<p>有两个运维上的提醒，来自官方文档。</p>
+<p>一是加密密钥务必要保管好。文档的原话是：丢失 <code>ENCRYPTION_KEY</code>，意味着失去对数据库里所有加密秘密的访问。</p>
+<p>二是发版快，等于补丁也快。安全页面有一句话说得直接：当一个安全修复发布时，修复本身就在告诉攻击者该去哪里找，而每一个还没升级的实例都是目标。</p>
+<p>这句话背后有具体数字。2026 年 3 月到 10 月，Twenty 的代码仓库一共发布了 15 条安全公告，其中 3 条为严重级别：</p>
+<ul>
+<li>CVE-2026-46624：v1.7.7 到 v1.16.7 存在 SQL 注入，可导致在数据库服务器上执行系统命令</li>
+<li>CVE-2026-73069：2.15.0 之前的版本，有数据模型权限的用户可以注入 SQL</li>
+<li>CVE-2026-105763：1.20.10 到 2.7.0 之前的版本，任意成员可读到他人的邮箱明文密码</li>
+</ul>
+<p>其中第一条最严重：在数据库账号权限较高时，攻击者可以通过一个未经过滤的接口参数，在数据库服务器上执行系统命令。</p>
+<p><img alt="Twenty 在 2026 年 3 月到 10 月的安全公告数量" src="../images/twenty-crm-security.png" /></p>
+<p>上图按月份统计了这 15 条公告：10 月单月就有 6 条，8 月没有新公告。三个严重漏洞都已经有修复版本，关键是及时升级。</p>
+<p>官方给的建议是「别把实例暴露在公网上」：用 Tailscale 组私有网络，或者用 Cloudflare Tunnel 加身份验证，或者用反向代理加 IP 白名单。只对外开放网络钩子等少数几个路径。</p>
+<p>对数据必须留在境内的中国团队来说，还有一层现实意义：Twenty 云端目前只部署在德国法兰克福，官方称 2027 年起才提供区域选择。要用它，自托管是眼下的唯一路径。</p>
+<h2 id="_4">八、短板与位置：它适合谁</h2>
+<h3 id="_5">四个短板</h3>
+<p>没有一款 CRM 适合所有人。结合官方文档和两篇第三方评测，Twenty 至少有四个明显的短板。</p>
+<ul>
+<li><strong>报表和预测偏弱</strong>：有仪表盘和图表，但没有 Salesforce、HubSpot 那样现成的报表库和销售预测。常见的补救办法是通过接口接一个商业智能工具</li>
+<li><strong>营销自动化缺位</strong>：邮件群发功能还在测试阶段，需要向官方申请开通，每天最多发 1,000 封，谈不上营销套件</li>
+<li><strong>没有原生手机 App</strong>：手机上只能用浏览器访问，经常在外跑单的销售会觉得不便</li>
+<li><strong>应用生态年轻</strong>：官网应用市场目前只列出 11 个应用，比如通话录音、Slack、GitHub、People Data Labs</li>
+</ul>
+<p>还有一个隐性的成本：迭代太快。功能隔几天就变，自托管团队要跟着频繁升级，有些升级还带前提条件。</p>
+<p>两篇第三方评测各有立场，一篇出自 Twenty 的实施合作方，一篇出自竞争对手。但它们对短板的判断基本一致，也与官方文档能对得上。</p>
+<p>所以结论大致是：有开发人员、以销售流程为主、希望数据自主的团队，Twenty 很合适；靠营销驱动获客、依赖手机端、或者没人维护服务器的团队，要三思。</p>
+<h3 id="_6">放到行业里看</h3>
+<p>把 GitHub 上几个常见的开源 CRM 放在一起，能更清楚地看到 Twenty 的位置。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>Star 数</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Twenty</td>
+<td>约 6.2 万</td>
+<td>开源 CRM 平台</td>
+</tr>
+<tr>
+<td>Odoo</td>
+<td>约 5.6 万</td>
+<td>整套 ERP 含 CRM</td>
+</tr>
+<tr>
+<td>Monica</td>
+<td>约 2.6 万</td>
+<td>个人关系管理</td>
+</tr>
+<tr>
+<td>Krayin</td>
+<td>约 2.4 万</td>
+<td>Laravel 写的 CRM</td>
+</tr>
+<tr>
+<td>trycompai/crm</td>
+<td>约 1.2 万</td>
+<td>Agent 优先 CRM</td>
+</tr>
+<tr>
+<td>SuiteCRM</td>
+<td>约 0.6 万</td>
+<td>老牌开源 CRM</td>
+</tr>
+<tr>
+<td>EspoCRM</td>
+<td>约 0.4 万</td>
+<td>老牌 PHP CRM</td>
+</tr>
+</tbody>
+</table>
+<p>Odoo 的星数接近 Twenty，但它的仓库是一整套企业资源计划系统，CRM 只是其中一个模块。只看专门做 CRM 的项目，Twenty 排在第一。</p>
+<p>和 trycompai/crm 放在一起看更有意思。后者四个月拿到 1.2 万 Star，用 MIT 许可，强调 Agent 自己干活、人只做裁判。</p>
+<p>Twenty 做了四年，走的是平台化路线，官网首页列出的客户里，有法国政府、拜耳、诺基亚的名字。前者更像一个轻量的新物种，后者更像在建一套基础设施。</p>
+<p>对中国团队来说，还有两个实际的信息：界面支持 30 多种语言，包括简体和繁体中文；部署只需要 Docker Compose，数据可以完全留在自己的服务器上。</p>
+<h2 id="_7">小结</h2>
+<p>最后把全文的要点收在一起：</p>
+<ul>
+<li><strong>来历</strong>：巴黎三个人创办，公开融资 500 万美元，四年做到 6.2 万 Star</li>
+<li><strong>2.0</strong>：2026 年 4 月发布，核心是应用平台、版本控制、AI Agent 与 MCP</li>
+<li><strong>当代码写</strong>：用命令行和 SDK 定义对象与逻辑，工作区背后是 Git 仓库，可开分支、评审、回滚</li>
+<li><strong>Agent 干活</strong>：AI 助手经 MCP 读写数据，Agent 在工作流里按角色执行任务</li>
+<li><strong>定价</strong>：云端每人每月 9 美元或 39 美元；自托管免费版包含全部 Pro 功能，行级权限和单点登录要付费</li>
+<li><strong>许可证</strong>：主体 AGPLv3，自带「应用例外」，改了核心代码才需要开源</li>
+<li><strong>风险</strong>：2026 年 15 条安全公告，3 条严重；自托管务必及时升级，并且别暴露在公网</li>
+<li><strong>短板</strong>：报表弱、营销缺、没原生 App、生态年轻</li>
+<li><strong>撞名</strong>：拿 1 亿美元 B 轮的是另一家同名公司</li>
+</ul>
+<h2 id="_8">免责声明</h2>
+<p>本文基于公开资料整理，仅供技术学习与行业参考，不构成产品采购建议，也不构成法律意见。文中项目数据（Star 数、版本号、价格、安全公告等）截至 2026 年 12 月 6 日，可能随时间变化。</p>
+<p>「成本下降 90% 以上」与对 Salesforce 的比价数字来自厂商官网；许可证部分是通俗解读。实际部署或商用前，请以官方文档和许可证原文为准，并自行评估数据合规要求。</p>
+<h2 id="_9">参考来源</h2>
+<ul>
+<li><a href="https://github.com/twentyhq/twenty">GitHub —— twentyhq/twenty：The open alternative to Salesforce, designed for AI</a></li>
+<li><a href="https://github.com/twentyhq/twenty/releases">GitHub —— twentyhq/twenty Releases</a></li>
+<li><a href="https://github.com/twentyhq/twenty/security/advisories">GitHub —— twentyhq/twenty Security Advisories</a></li>
+<li><a href="https://github.com/twentyhq/twenty/blob/main/LICENSE">GitHub —— twentyhq/twenty LICENSE（含 Application Exception 与商业许可条款）</a></li>
+<li><a href="https://github.com/twentyhq/twenty/blob/main/AGENTS.md">GitHub —— twentyhq/twenty AGENTS.md</a></li>
+<li><a href="https://github.com/twentyhq/twenty/discussions/30966">GitHub Discussion —— Make row-level permissions available in the free self-hosted edition</a></li>
+<li><a href="https://news.ycombinator.com/item?id=36791434">Hacker News —— Launch HN: Twenty.com (YC S23) – Open-source CRM</a></li>
+<li><a href="https://www.ycombinator.com/companies/twenty">Y Combinator —— Twenty 公司页</a></li>
+<li><a href="https://techcrunch.com/2024/11/18/twenty-is-building-an-open-source-alternative-to-salesforce/">TechCrunch —— Twenty is building an open source alternative to Salesforce</a></li>
+<li><a href="https://tech.eu/2024/11/19/twenty-secures-5m-to-challenge-crm-giants-with-open-source">tech.eu —— Twenty secures $5M to challenge CRM giants with open source</a></li>
+<li><a href="https://www.reuters.com/technology/cyber-warfare-firm-twenty-valued-1-billion-latest-funding-round-2026-06-17">Reuters —— Cyber warfare firm Twenty valued $1 billion in latest funding round</a></li>
+<li><a href="https://www.twenty.com">Twenty 官网 —— Build your Enterprise CRM at AI Speed</a></li>
+<li><a href="https://www.twenty.com/why-twenty">Twenty 官网 —— Why Twenty</a></li>
+<li><a href="https://www.twenty.com/releases">Twenty 官网 —— Releases</a></li>
+<li><a href="https://twenty.com/pricing">Twenty 官网 —— Pricing</a></li>
+<li><a href="https://www.twenty.com/apps">Twenty 官网 —— Apps 应用市场</a></li>
+<li><a href="https://www.twenty.com/compare-pricing/salesforce">Twenty 官网 —— Twenty vs Salesforce pricing</a></li>
+<li><a href="https://twenty.com/customers/act-education">Twenty 官网 —— 客户案例 AC&amp;T Education Migration</a></li>
+<li><a href="https://docs.twenty.com/user-guide/billing/capabilities/pricing-plans">Twenty Docs —— Pricing Plans</a></li>
+<li><a href="https://docs.twenty.com/user-guide/billing/capabilities/credits">Twenty Docs —— Credits</a></li>
+<li><a href="https://docs.twenty.com/user-guide/billing/how-tos/billing-faq">Twenty Docs —— Billing FAQ</a></li>
+<li><a href="https://docs.twenty.com/user-guide/ai/how-tos/ai-faq">Twenty Docs —— AI FAQ</a></li>
+<li><a href="https://docs.twenty.com/user-guide/ai/capabilities/mcp">Twenty Docs —— MCP Server</a></li>
+<li><a href="https://docs.twenty.com/user-guide/legal/how-tos/legal-faq">Twenty Docs —— Legal FAQ</a></li>
+<li><a href="https://docs.twenty.com/developers/self-host/capabilities/docker-compose">Twenty Docs —— Docker Compose（自托管）</a></li>
+<li><a href="https://docs.twenty.com/developers/self-host/capabilities/security">Twenty Docs —— Securing your instance</a></li>
+<li><a href="https://docs.twenty.com/developers/self-host/capabilities/upgrade-guide">Twenty Docs —— Upgrade guide</a></li>
+<li><a href="https://docs.twenty.com/developers/extend/apps/getting-started/concepts">Twenty Docs —— Concepts（应用如何工作）</a></li>
+<li><a href="https://docs.twenty.com/developers/extend/apps/logic/skills-and-agents">Twenty Docs —— Skills &amp; Agents</a></li>
+<li><a href="https://www.taskrhino.ca/twenty-crm-implementation/twenty-crm-review">TaskRhino —— Twenty CRM Review 2026: Pricing, Self-Hosting and Limits</a></li>
+<li><a href="https://dench.com/blog/twenty-crm-review">Dench —— Twenty CRM Review</a></li>
+<li><a href="https://richarvin.com/docker-yi-jian-bu-shu-twenty-crm">知行笔记 —— Docker 一键部署 Twenty CRM</a></li>
+<li><a href="https://github.com/odoo/odoo">GitHub —— odoo/odoo（Star 数对比）</a></li>
+<li><a href="https://github.com/monicahq/monica">GitHub —— monicahq/monica（Star 数对比）</a></li>
+<li><a href="https://github.com/krayin/laravel-crm">GitHub —— krayin/laravel-crm（Star 数对比）</a></li>
+<li><a href="https://github.com/espocrm/espocrm">GitHub —— espocrm/espocrm（Star 数对比）</a></li>
+<li><a href="https://github.com/SuiteCRM/SuiteCRM">GitHub —— SuiteCRM/SuiteCRM（Star 数对比）</a></li>
+</ul>
+<h2 id="_10">延伸阅读</h2>
+<ul>
+<li><a href="../posts/agentic-first-crm-trycompai-deep-dive-2026.html">Agent 优先的 CRM 长什么样：开源项目 trycompai/crm 深度调研</a></li>
+<li><a href="../posts/mcp-vs-a2a-ai-agent-protocols-deep-dive-2026.html">MCP vs A2A：重塑 AI Agent 生态的两大协议深度解析 - AI知识宇宙 - 用AI采集，用AI生成</a></li>
+<li><a href="../posts/coolify-vs-dokploy-self-hosted-paas-comparison-2026.html">Coolify 还是 Dokploy？两大自托管 PaaS 的内存、功能与安全对比</a></li>
+<li><a href="../posts/anti-vendor-lockin-ai-workflow-2026.html">不被卡脖子的AI工作流：从模型路由到Prompt可移植的完整防断供指南</a></li>
+<li><a href="../posts/enterprise-ai-agent-deployment-guide-2026.html">企业AI Agent部署实战：从0到1600个Agent的落地路径</a></li>
+</ul>
+            
+            
+            <div class="affiliate-box jd">
+                <p style="font-size:1.1em;">🛒 京东 尊尼获加&元气森林</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">京东大促进行中，超值好物等你来选</p>
+                <a href="https://u.jd.com/Hrps3pr" class="btn" target="_blank" rel="nofollow">去京东看看 →</a>
+                <p class="note">* 京东联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+
+            
+            <div class="affiliate-box tb" style="margin-top:15px;background:linear-gradient(135deg,#1a1a2e 0%,#1e1621 100%);border:1px solid #ff7600;">
+                <p style="font-size:1.1em;">🟠 淘宝 淘宝数码家电会场</p>
+                <p style="color:var(--text-secondary);font-size:0.9em;">淘宝精选好物，超值优惠等你来抢</p>
+                <a href="https://s.taobao.com/search?q=%E6%95%B0%E7%A0%81%E7%94%B5%E5%99%A8&commend=all&ssid=s5-e&search_type=item&sourceId=union&unionId=28495695" class="btn" style="background:linear-gradient(135deg,#ff7600,#e85d00);" target="_blank" rel="nofollow">去淘宝看看 →</a>
+                <p class="note">* 淘宝联盟推广链接，你不需要多花钱，我们获得小额佣金</p>
+            </div>
+            
+            
+        
+
+<div class="affiliate-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border: 1px solid #0f3460; border-radius: 12px; padding: 25px; margin: 30px 0;">
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+    <span style="font-size: 24px;">🛒</span>
+    <h3 style="margin: 0; color: #e94560; font-size: 18px;">推荐搭配装备</h3>
+  </div>
+  <p style="color: #aaa; margin: 0 0 15px 0; font-size: 14px;">
+    善其事，利其器。以下硬件能最大化你的AI体验👇
+  </p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+    <a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fclick.union.jd.com%2Fjds%3FunionId%3D2012428377%26to%3Dhttps%253A%2F%2Fsearch.jd.com%2FSearch%253Fkeyword%253DMacBook%252520Pro%25252014%252520M4%252520Pro%2526enc%253Dutf-8&platform=jd&article=twenty-2-open-source-crm-deep-dive-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #e84545; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">京东</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">⚡</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">MacBook Pro 14寸 M4 Pro</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">AI开发者首选笔记本，性能续航双优</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥15000-20000</div>
+      </div>
+    </a>
+<a href="/ai-tools-hub/go.html?url=https%3A%2F%2Fs.taobao.com%2Fsearch%3Fq%3D%25E8%2581%2594%25E6%2583%25B3%2520%25E6%258B%25AF%25E6%2595%2591%25E8%2580%2585%2520Y9000P%26commend%3Dall%26ssid%3Ds5-e%26search_type%3Ditem%26sourceId%3Dunion%26unionId%3D28495695&platform=tb&article=twenty-2-open-source-crm-deep-dive-2026" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <div style="background: rgba(15, 52, 96, 0.4); border: 1px solid #0f3460; border-radius: 8px; padding: 12px; transition: all 0.3s; position: relative;">
+        <div style="position: absolute; top: 6px; right: 6px; background: #ff7600; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px;">淘宝</div>
+        <div style="font-size: 14px; color: #4fc3f7; margin-bottom: 4px;">⚡</div>
+        <div style="font-size: 14px; color: #e0e0e0; font-weight: 500; margin-bottom: 4px; padding-right: 30px;">联想拯救者Y9000P 2026</div>
+        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">AI开发游戏本，i9+RTX4070</div>
+        <div style="font-size: 13px; color: #e94560; font-weight: 600;">¥9000-12000</div>
+      </div>
+    </a>
+  </div>
+  <div style="margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <span style="background: rgba(232, 69, 69, 0.15); color: #e84545; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🔵 京东</span>
+    <span style="background: rgba(255, 118, 0, 0.15); color: #ff7600; padding: 4px 10px; border-radius: 4px; font-size: 11px;">🟠 淘宝</span>
+  </div>
+  <p style="color: #666; font-size: 12px; margin-top: 12px; text-align: center; border-top: 1px solid #0f3460; padding-top: 12px;">
+    🔗 通过以上链接购买可支持本站持续运营 🙏
+  </p>
+</div>
+
+
+</article>
+        
+        <footer>
+            <p>© 2026 AI知识宇宙 - 用AI采集，用AI生成</p>
+        </footer>
+    </div>
+
+    <!-- 主题切换按钮 -->
+    <button class="theme-switcher" id="theme-switcher" title="切换主题" aria-label="切换主题">
+        <span id="theme-icon">☀️</span>
+    </button>
+
+    <script>
+    // 主题切换功能
+    (function() {
+        var switcher = document.getElementById('theme-switcher');
+        var icon = document.getElementById('theme-icon');
+        
+        function updateIcon(theme) {
+            icon.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+        
+        // 初始化图标
+        var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        updateIcon(currentTheme);
+        
+        switcher.addEventListener('click', function() {
+            var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            var newTheme = isLight ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+    })();
+    </script>
+</body>
+</html>

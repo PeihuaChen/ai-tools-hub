@@ -1,6 +1,23 @@
 {
-  "total": 229,
+  "total": 230,
   "posts": [
+    {
+      "slug": "twenty-2-open-source-crm-deep-dive-2026",
+      "title": "Twenty 2.0 调研：把 CRM 当代码写、让 AI Agent 干活的开源 Salesforce 替代品",
+      "date": "2026-12-14",
+      "category": "AI行业观察",
+      "description": "Twenty 2.0 把开源 CRM 变成能像代码一样构建和做版本管理的平台，并让 AI Agent 通过 MCP 读写数据、在工作流里干活。6.2 万 Star 背后的结构、价格、许可证与短板，一次拆清。",
+      "keywords": [
+        "Twenty",
+        "开源CRM",
+        "AI Agent",
+        "自托管"
+      ],
+      "read_time": "26 分钟",
+      "word_count": 16459,
+      "view_count": 0,
+      "created_at": "2026-12-13 12:53:30"
+    },
     {
       "slug": "voicebox-open-source-voice-studio-elevenlabs-wisprflow-2026",
       "title": "6万Star的Voicebox：一个开源项目同时干掉ElevenLabs和WisprFlow",
