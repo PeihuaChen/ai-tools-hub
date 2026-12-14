@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="860" viewBox="0 0 1080 860" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f8fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="860" fill="url(#bgg)"/>
+
+  <text x="60" y="88" fill="#111827" font-size="60" font-weight="800">模型切分的四级台阶</text>
+  <text x="60" y="146" fill="#4b5563" font-size="34">每往下切一层，可调度的单位更小，工程复杂度更高</text>
+
+  <!-- level 1 -->
+  <g>
+    <rect x="60" y="190" width="960" height="130" rx="16" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+    <rect x="84" y="231" width="148" height="48" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="158" y="264" fill="#1d4ed8" font-size="34" font-weight="700" text-anchor="middle">第 1 级</text>
+    <text x="256" y="248" fill="#111827" font-size="44" font-weight="700">层（Layer）</text>
+    <text x="996" y="242" fill="#6b7280" font-size="34" text-anchor="end">2019–2023</text>
+    <text x="256" y="296" fill="#4b5563" font-size="34">按层数均分到每个 PP stage</text>
+  </g>
+
+  <!-- level 2 -->
+  <g>
+    <rect x="60" y="340" width="960" height="130" rx="16" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+    <rect x="84" y="381" width="148" height="48" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="158" y="414" fill="#6d28d9" font-size="34" font-weight="700" text-anchor="middle">第 2 级</text>
+    <text x="256" y="398" fill="#111827" font-size="44" font-weight="700">层族（Layer family）</text>
+    <text x="996" y="392" fill="#6b7280" font-size="34" text-anchor="end">0.17 – 0.19</text>
+    <text x="256" y="446" fill="#4b5563" font-size="34">一个 GPT block 展开为 *- 或 *E</text>
+  </g>
+
+  <!-- level 3 -->
+  <g>
+    <rect x="60" y="490" width="960" height="130" rx="16" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+    <rect x="84" y="531" width="148" height="48" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+    <text x="158" y="564" fill="#b91c1c" font-size="34" font-weight="700" text-anchor="middle">第 3 级</text>
+    <text x="256" y="548" fill="#111827" font-size="44" font-weight="700">模块（Module）</text>
+    <text x="996" y="542" fill="#6b7280" font-size="34" text-anchor="end">0.19</text>
+    <text x="256" y="596" fill="#4b5563" font-size="34">编码器与 LLM 各用一套并行网格</text>
+  </g>
+
+  <!-- level 4 -->
+  <g>
+    <rect x="60" y="640" width="960" height="130" rx="16" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+    <rect x="84" y="681" width="148" height="48" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+    <text x="158" y="714" fill="#b45309" font-size="34" font-weight="700" text-anchor="middle">第 4 级</text>
+    <text x="256" y="698" fill="#111827" font-size="44" font-weight="700">权重（Weight）</text>
+    <text x="996" y="692" fill="#6b7280" font-size="34" text-anchor="end">experimental</text>
+    <text x="256" y="746" fill="#4b5563" font-size="34">单个权重按 TP 再切，用完即释放</text>
+  </g>
+
+  <text x="60" y="822" fill="#6b7280" font-size="34">HybridModel 用 pattern 描述层族：M / G / * / D / - / E</text>
+</svg>

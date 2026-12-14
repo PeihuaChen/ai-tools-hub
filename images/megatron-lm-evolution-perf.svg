@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="700" viewBox="0 0 1080 700" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bgp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f8fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="700" fill="url(#bgp)"/>
+
+  <text x="60" y="90" fill="#111827" font-size="60" font-weight="800">同一套 GB300，再涨 50%</text>
+  <text x="60" y="146" fill="#4b5563" font-size="34">DeepSeek-V3 671B · 256 卡 · 单位：TFLOPs/GPU</text>
+
+  <!-- delta badge -->
+  <text x="1020" y="112" fill="#15803d" font-size="64" font-weight="800" text-anchor="end">1.5×</text>
+  <text x="1020" y="152" fill="#6b7280" font-size="34" text-anchor="end">纯软件优化</text>
+
+  <!-- row 1 -->
+  <text x="60" y="232" fill="#4b5563" font-size="34">六个月前</text>
+  <text x="60" y="296" fill="#1d4ed8" font-size="56" font-weight="800">1,088</text>
+  <rect x="60" y="318" width="515" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+
+  <!-- row 2 -->
+  <text x="60" y="442" fill="#4b5563" font-size="34">现在</text>
+  <text x="60" y="506" fill="#15803d" font-size="56" font-weight="800">1,648</text>
+  <rect x="60" y="528" width="780" height="60" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+
+  <text x="60" y="650" fill="#6b7280" font-size="34">厂商自报数据：同一套 GB300 NVL72 系统，仅软件版本不同</text>
+</svg>

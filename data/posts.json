@@ -1,6 +1,27 @@
 {
-  "total": 230,
+  "total": 231,
   "posts": [
+    {
+      "slug": "agentscope-2-framework-floor-model-ceiling-2026",
+      "title": "框架决定下限，模型决定上限：实测 AgentScope 2.0 的强与坑",
+      "date": "2026-12-15",
+      "category": "AI行业观察",
+      "description": "AgentScope 2.0 把权限、沙箱、会话与多租户做成内置能力，一组本地 7B 与云端模型的对照实验却显示：框架托住下限，模型才决定上限。拆解九个构建块、50% 到 90% 的落地数据与迁移代价。",
+      "keywords": [
+        "AgentScope",
+        "通义实验室",
+        "多智能体",
+        "Agent框架",
+        "弱编排",
+        "Agent Service",
+        "A2A",
+        "沙箱"
+      ],
+      "read_time": "17 分钟",
+      "word_count": 10100,
+      "view_count": 0,
+      "created_at": "2026-12-14 13:13:25"
+    },
     {
       "slug": "twenty-2-open-source-crm-deep-dive-2026",
       "title": "Twenty 2.0 调研：把 CRM 当代码写、让 AI Agent 干活的开源 Salesforce 替代品",
