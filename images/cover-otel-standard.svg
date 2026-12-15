@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="383" viewBox="0 0 900 383">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a1e"/>
+      <stop offset="1" stop-color="#161638"/>
+    </linearGradient>
+    <linearGradient id="topbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="0.5" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="subtitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#2a2a52" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="383" fill="url(#bg)"/>
+  <rect x="0" y="0" width="900" height="383" fill="url(#grid)"/>
+  <rect x="0" y="0" width="900" height="4" fill="url(#topbar)"/>
+  <rect x="0" y="379" width="900" height="4" fill="url(#topbar)"/>
+
+  <rect x="40" y="26" width="286" height="28" rx="6" fill="#1b1b3a" stroke="#4c4c86" stroke-width="1"/>
+  <text x="54" y="45" fill="#93c5fd" font-size="13">AI 行业观察 · OpenTelemetry</text>
+
+  <rect x="806" y="24" width="54" height="54" rx="10" fill="#1b1b3a" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="833" y="59" fill="#67e8f9" font-size="24" font-weight="bold" text-anchor="middle">26</text>
+
+  <text x="40" y="112" fill="#ffffff" font-size="31" font-weight="bold">可观测性的事实标准</text>
+  <text x="40" y="146" fill="url(#subtitle)" font-size="19">OpenTelemetry 深度调研</text>
+
+  <text x="40" y="192" fill="#67e8f9" font-size="13">CNCF 2026 年 5 月毕业项目</text>
+  <text x="40" y="216" fill="#a5b4fc" font-size="13">开发活跃度仅次于 Kubernetes</text>
+  <text x="40" y="240" fill="#c4b5fd" font-size="13">四信号 · Collector · GenAI 语义约定</text>
+
+  <g transform="translate(565 176)">
+    <rect x="0" y="30" width="86" height="40" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="43" y="55" fill="#93c5fd" font-size="13" text-anchor="middle">接收</text>
+    <line x1="88" y1="50" x2="112" y2="50" stroke="#64748b" stroke-width="2"/>
+    <polygon points="112,50 106,46 106,54" fill="#64748b"/>
+    <rect x="114" y="30" width="86" height="40" rx="6" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="157" y="55" fill="#67e8f9" font-size="13" text-anchor="middle">处理</text>
+    <line x1="202" y1="50" x2="226" y2="50" stroke="#64748b" stroke-width="2"/>
+    <polygon points="226,50 220,46 220,54" fill="#64748b"/>
+    <rect x="228" y="30" width="86" height="40" rx="6" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="271" y="55" fill="#c4b5fd" font-size="13" text-anchor="middle">导出</text>
+    <text x="157" y="14" fill="#64748b" font-size="12" text-anchor="middle">OTLP 统一管线</text>
+  </g>
+
+  <g font-size="12">
+    <rect x="40" y="282" width="96" height="26" rx="13" fill="none" stroke="#3b82f6" stroke-width="1"/>
+    <text x="88" y="299" fill="#93c5fd" text-anchor="middle">OpenTelemetry</text>
+    <rect x="144" y="282" width="80" height="26" rx="13" fill="none" stroke="#06b6d4" stroke-width="1"/>
+    <text x="184" y="299" fill="#67e8f9" text-anchor="middle">可观测性</text>
+    <rect x="232" y="282" width="66" height="26" rx="13" fill="none" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="265" y="299" fill="#c4b5fd" text-anchor="middle">OTLP</text>
+    <rect x="306" y="282" width="58" height="26" rx="13" fill="none" stroke="#f59e0b" stroke-width="1"/>
+    <text x="335" y="299" fill="#fcd34d" text-anchor="middle">CNCF</text>
+    <rect x="372" y="282" width="62" height="26" rx="13" fill="none" stroke="#22c55e" stroke-width="1"/>
+    <text x="403" y="299" fill="#86efac" text-anchor="middle">GenAI</text>
+  </g>
+
+  <line x1="40" y1="336" x2="860" y2="336" stroke="#2a2a52" stroke-width="1"/>
+  <text x="40" y="360" fill="#64748b" font-size="12">标准战争收官 · 成本与断链仍在 · AI 可观测新战场</text>
+  <text x="860" y="360" fill="#475569" font-size="12" text-anchor="end">最新AI知识宇宙</text>
+</svg>

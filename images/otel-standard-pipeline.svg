@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1000" viewBox="0 0 1080 1000">
+  <rect x="0" y="0" width="1080" height="1000" fill="#f7f8fa"/>
+  <text x="540" y="86" fill="#111827" font-size="58" font-weight="bold" text-anchor="middle">Collector：接收 → 处理 → 导出</text>
+  <text x="540" y="136" fill="#4b5563" font-size="34" text-anchor="middle">可观测性世界的 nginx</text>
+
+  <rect x="50" y="180" width="300" height="240" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="50" y="180" width="300" height="60" rx="16" fill="#eff6ff"/>
+  <text x="200" y="220" fill="#1d4ed8" font-size="40" font-weight="bold" text-anchor="middle">Receiver 接收</text>
+  <text x="200" y="278" fill="#374151" font-size="32" text-anchor="middle">OTLP 为主</text>
+  <text x="200" y="322" fill="#374151" font-size="32" text-anchor="middle">兼容 Prometheus</text>
+  <text x="200" y="366" fill="#374151" font-size="32" text-anchor="middle">Jaeger / Kafka</text>
+
+  <line x1="356" y1="300" x2="386" y2="300" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="388,300 378,294 378,306" fill="#94a3b8"/>
+
+  <rect x="392" y="180" width="300" height="240" rx="16" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
+  <rect x="392" y="180" width="300" height="60" rx="16" fill="#ecfeff"/>
+  <text x="542" y="220" fill="#0e7490" font-size="40" font-weight="bold" text-anchor="middle">Processor 处理</text>
+  <text x="542" y="278" fill="#374151" font-size="32" text-anchor="middle">批处理 / 过滤</text>
+  <text x="542" y="322" fill="#374151" font-size="32" text-anchor="middle">脱敏 / 补元数据</text>
+  <text x="542" y="366" fill="#374151" font-size="32" text-anchor="middle">采样决策</text>
+
+  <line x1="698" y1="300" x2="728" y2="300" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="730,300 720,294 720,306" fill="#94a3b8"/>
+
+  <rect x="734" y="180" width="296" height="240" rx="16" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+  <rect x="734" y="180" width="296" height="60" rx="16" fill="#f5f3ff"/>
+  <text x="882" y="220" fill="#6d28d9" font-size="40" font-weight="bold" text-anchor="middle">Exporter 导出</text>
+  <text x="882" y="278" fill="#374151" font-size="32" text-anchor="middle">Jaeger / Tempo</text>
+  <text x="882" y="322" fill="#374151" font-size="32" text-anchor="middle">Prometheus</text>
+  <text x="882" y="366" fill="#374151" font-size="32" text-anchor="middle">任意商业后端</text>
+
+  <line x1="540" y1="450" x2="540" y2="498" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8"/>
+  <text x="540" y="480" fill="#6b7280" font-size="32" text-anchor="middle">生产两级部署</text>
+
+  <rect x="90" y="530" width="260" height="220" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="220" y="588" fill="#1d4ed8" font-size="40" font-weight="bold" text-anchor="middle">Agent</text>
+  <text x="220" y="640" fill="#374151" font-size="32" text-anchor="middle">DaemonSet</text>
+  <text x="220" y="684" fill="#374151" font-size="32" text-anchor="middle">或 Pod 边车</text>
+  <text x="220" y="724" fill="#6b7280" font-size="30" text-anchor="middle">就近收集</text>
+
+  <line x1="356" y1="640" x2="404" y2="640" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="406,640 396,634 396,646" fill="#94a3b8"/>
+
+  <rect x="410" y="530" width="260" height="220" rx="16" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="540" y="588" fill="#0e7490" font-size="40" font-weight="bold" text-anchor="middle">Gateway</text>
+  <text x="540" y="640" fill="#374151" font-size="32" text-anchor="middle">独立集群</text>
+  <text x="540" y="684" fill="#374151" font-size="32" text-anchor="middle">集中汇聚</text>
+  <text x="540" y="724" fill="#6b7280" font-size="30" text-anchor="middle">统一管控</text>
+
+  <line x1="676" y1="640" x2="724" y2="640" stroke="#94a3b8" stroke-width="3"/>
+  <polygon points="726,640 716,634 716,646" fill="#94a3b8"/>
+
+  <rect x="730" y="530" width="260" height="220" rx="16" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="860" y="588" fill="#6d28d9" font-size="40" font-weight="bold" text-anchor="middle">后端</text>
+  <text x="860" y="640" fill="#374151" font-size="32" text-anchor="middle">链路 / 指标</text>
+  <text x="860" y="684" fill="#374151" font-size="32" text-anchor="middle">日志存储</text>
+  <text x="860" y="724" fill="#6b7280" font-size="30" text-anchor="middle">分析与告警</text>
+
+  <rect x="90" y="800" width="900" height="130" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="540" y="850" fill="#b45309" font-size="34" font-weight="bold" text-anchor="middle">Collector 不只是转发管道，更是采样与过滤的控制平面</text>
+  <text x="540" y="902" fill="#92400e" font-size="32" text-anchor="middle">尾部采样需把同一 TraceID 的 Span 路由到同一实例</text>
+</svg>
