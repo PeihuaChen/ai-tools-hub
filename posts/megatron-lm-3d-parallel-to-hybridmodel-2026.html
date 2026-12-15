@@ -30,7 +30,7 @@
             <h1 class="post-title">从 3D 并行到 HybridModel：Megatron-LM 七年演进与它的真正壁垒</h1>
             <div class="post-meta">
                 <span class="cat">AI基础设施</span>
-                <span>2026-12-16 · 6 分钟</span>
+                <span>2026-12-16 · 20 分钟</span>
             </div>
             <p>2026 年 7 月，NVIDIA 公布了一组数字：在 256 张 GB300 上预训练 DeepSeek-V3 671B，Megatron Core 做到每张 GPU 1,648 TFLOPs、每秒约 6,300 个 token。</p>
 <p>更值得看的是另外两条。同一套 GB300 NVL72 系统，六个月里没换硬件，只靠软件优化，单卡吞吐从 1,088 涨到 1,648 TFLOPs；从 256 卡扩到 1,024 卡，单卡性能保留 98.5%。</p>
@@ -77,6 +77,136 @@
 <h2 id="1648-tflops">1,648 TFLOPs 是怎么来的</h2>
 <p>回到开头那组数字。1,648 TFLOPs/GPU 不是靠某一个开关实现的，它是一串优化叠出来的结果。</p>
 <p><img alt="同一套 GB300 NVL72 上的单卡吞吐变化：1,088 到 1,648 TFLOPs/GPU" src="../images/megatron-lm-evolution-perf.png" /></p>
+<p>图中两条柱子是同一套系统上的两次测量：硬件没换，只升级了软件栈，单卡吞吐从 1,088 涨到 1,648 TFLOPs，增幅约 50%。</p>
+<p>MLPerf Training v6.0 的官方复盘提到几个关键项：</p>
+<ul>
+<li>全迭代 CUDA Graph 消除了 CPU 与 GPU 的同步开销，让不丢 token 的 MoE 也能跑图</li>
+<li>CuTe DSL 的算子融合在 DeepSeek-V3 上带来超过 8% 的端到端提升</li>
+<li>MXFP8 的注意力与 logit 投影降低了低精度的额外开销</li>
+<li>流水线布局均衡把结构性空闲压到 1% 以下</li>
+</ul>
+<p>这些优化分布在 cuDNN、Transformer Engine、Megatron Core、CuTe DSL 四层。任何一层缺失，数字都到不了这个位置。NVIDIA 自己的说法是“交付的 FLOPs，而不是峰值 FLOPs”。</p>
+<p>更能说明问题的是扩展性。从 256 卡到 1,024 卡，Megatron Core 保留 98.5% 的单卡性能，torchtitan 和 JAX 各保留约 97%。在 MoE 训练里，这意味着 all-to-all 通信被压到了几乎不拖后腿的程度。</p>
+<p>需要说明的是，这些都是厂商在既定基准条件下自报的结果：MoE benchmark 使用 force-balanced 路由、不丢 token，吞吐会随模型、精度、硬件和配置变化。它们证明的是“这套栈在同条件下能做到什么”，不是“任何任务都能复现”。</p>
+<h2 id="2026-bridge">2026 年最大的一件事：把 Bridge 收进主仓</h2>
+<p>如果说 HybridModel 是技术线的延续，那么 Megatron Bridge 的并入，是生态线的一次收口。</p>
+<p>过去几年，Megatron 最大的门槛不是并行配置，而是模型本身。它的层是高度定制过的，Hugging Face 上的模型不能直接拿来跑，必须先做权重转换和结构映射。</p>
+<p>Bridge 就是干这个的：它提供 HF 与 Megatron 之间的双向 checkpoint 转换、预训练与 SFT/LoRA 配方，以及转换后的数值校验。</p>
+<p>2026 年 11 月，NVIDIA 宣布把 Bridge 合并进 Megatron-LM：训练循环统一到 <code>megatron/training</code>，可复用模块进 <code>megatron/core</code>。</p>
+<p>HF 转换和模型相关集成进 <code>megatron/bridge</code>。</p>
+<p>12 月 1 日 Bridge 进入维护模式，12 月 21 日原仓库将转为公开归档；Core 0.21 与 NeMo 26.12 是过渡节点。</p>
+<p>对使用者来说，变化没有想象中大：<code>import megatron.bridge</code> 的写法不变，pip 包也继续存在。但对 NVIDIA 来说，这是把“模型入口”从两个仓库收成一个。</p>
+<p>这背后的判断很直接：训练框架的竞争，最终不是比谁的并行算法多，而是比谁能用最低的迁移成本接住主流模型。Bridge 并入之后，从 Hugging Face 下载一个模型、转到 Megatron、跑预训练或微调，这条路径第一次被放进同一个仓库里维护。</p>
+<h2 id="30">真正的壁垒：不是代码，是“最后 30%”</h2>
+<p>Megatron-LM 是 Apache 2.0 开源的。代码可以 fork，论文可以复现，并行策略也不是秘密。那它的壁垒到底在哪？</p>
+<p>先看竞争者。FSDP2 几乎零侵入，<code>nn.Module</code> 原样就能用；torchtitan 用 DTensor 把并行策略写成声明，代码量最小。</p>
+<p>DeepSpeed 用 ZeRO 和 offload 把显存问题变成配置。它们都比 Megatron 好学。</p>
+<p>但到了千卡级预训练，选型逻辑会变。技术社区给出的 70B dense 模型经验区间如下：</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>MFU 经验区间</th>
+<th>主要代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Megatron-LM</td>
+<td>45%–55%</td>
+<td>模型需改写</td>
+</tr>
+<tr>
+<td>torchtitan</td>
+<td>40%–50%</td>
+<td>生态较新</td>
+</tr>
+<tr>
+<td>FSDP2</td>
+<td>35%–45%</td>
+<td>超大模型吃力</td>
+</tr>
+<tr>
+<td>DeepSpeed</td>
+<td>30%–40%</td>
+<td>配置复杂</td>
+</tr>
+</tbody>
+</table>
+<p>这不是统一 benchmark，只是 2025–2026 年常见硬件上的经验值。它指向一个事实：<strong>规模越大，最后那 10 到 20 个点的 MFU（模型算力利用率） 越值钱。</strong></p>
+<p>这 10 到 20 个点从哪来？从通信与计算的重叠、从 kernel 融合、从 FP8/FP4 的数值配方、从流水线调度的气泡消除、从 checkpoint 的流式加载。这些东西单看都是工程细节，叠在一起才是“交付吞吐”。</p>
+<p>而它们大多依赖一个前提：模型是按 Megatron 的层写的。这就是它的壁垒，也是它的代价。</p>
+<p>更隐蔽的一层壁垒是生态惯性。硬件厂商要让自己的芯片能跑主流模型，最省事的路径是兼容 Megatron 的接口；RL 框架要接大模型训练，最省事的路径是接 Megatron 的 checkpoint。</p>
+<p>研究团队要报一个“千卡训练效率”，最自然的对照基线也是 Megatron。</p>
+<p>久而久之，它从“一个框架”变成了“一把尺子”。</p>
+<h3 id="megatron">代价：谁不该用 Megatron</h3>
+<p>把优点说完，必须说代价。</p>
+<p><strong>第一，侵入性强。</strong> 模型必须按它的层重写，自定义结构要写 spec、要对齐张量切分方式。Bridge 降低了转换成本，但没有消除“理解它的切分”这件事。</p>
+<p><strong>第二，环境重。</strong> 官方推荐 Python 3.12+、PyTorch 2.6+，生产配置通常还要 Transformer Engine、NGC 容器、固定版本的 CUDA/NCCL。裸机安装能成功，但版本组合很挑。</p>
+<p><strong>第三，它是多机优先的。</strong> 单卡或笔记本上能跑，但跑的只是外壳，有趣的机制一个都碰不到。想学习分布式训练，小规模的 torchtitan 或 FSDP2 更合适。</p>
+<p><strong>第四，代码演进快。</strong> 类会改名，参数会从全局 <code>args</code> 迁到配置对象，文档行号会漂移。跟着 main 分支走，需要有人能读源码。</p>
+<p>所以选型不该按“谁最强”来，而该按“团队能维护到哪一层”来。一个粗略的分法是：</p>
+<ul>
+<li>参数小于 1B：DDP 或 FSDP2 足够</li>
+<li>1B 到 10B：FSDP2 加可选 TP，或 Megatron TP=2/4</li>
+<li>10B 到 70B：Megatron 的 TP+PP+DP 是主流</li>
+<li>100B 以上或 MoE：Megatron 加自研补丁，或 DeepSpeed-MoE</li>
+</ul>
+<p>如果团队里没有人能啃源码，Megatron 的学习成本会变成项目风险，而不是优势。</p>
+<h3 id="megatron_1">生态的另一面：国产芯片也在讲 Megatron 方言</h3>
+<p>Megatron 的影响力，在 NVIDIA 之外的硬件上反而看得更清楚。</p>
+<p>华为昇腾的 MindSpeed 做的事情很典型：通过 monkey-patch，在不修改 Megatron-LM 源码的前提下，把算子、通信、并行策略替换成昇腾版本。</p>
+<p>使用者只需要在 <code>pretrain_gpt.py</code> 里加一行 <code>import mindspeed.megatron_adaptor</code>，就能把原来的 Megatron 脚本跑到 NPU 上。</p>
+<p>官方说法是内置 100 多个主流模型，覆盖 Dense、MoE、SSM 和多模态。</p>
+<p>这说明了一件事：<strong>Megatron 的接口已经成了大模型并行训练的“通用语”。</strong> 国产芯片要承接模型生态，最现实的办法不是另起一套 API，而是让 Megatron 的脚本能跑在自己的硬件上。</p>
+<p>但另一面也很清楚。MindSpeed 26.2 配套的是 Megatron Core 0.18，而主线已经走到 0.20，年底还要发 0.21；更早的版本还停在 0.12.1。</p>
+<p>每一次上游重构，适配层都要跟着改。昇腾 A2、A3 机型目前暂不支持 FP8 训练，只能走 BF16。</p>
+<p>这些都是“兼容方言”的代价。</p>
+<p>从 NVIDIA 的角度看，这套逻辑是自洽的：模型层、训练层、推理层都可以开放，越多人用越好；真正控制住的，是下面那层执行栈——CUDA、cuBLAS、NCCL、Transformer Engine，以及把它们和硬件拓扑调在一起的知识。</p>
+<p>开放上面，是为了让下面的需求变大。</p>
+<h2 id="12">接下来 12 个月看什么</h2>
+<p>几个可以观察的节点。</p>
+<p><strong>Core 0.21 与统一训练循环。</strong> 计划 12 月发布的 0.21 会把 Bridge 的训练循环彻底并进 <code>megatron/training</code>，NeMo 26.12 是最后一个带独立 Bridge 的容器。</p>
+<p>合并是否真的降低了上手成本，要看第一批外部用户的迁移反馈。</p>
+<p><strong>MFSDP v2。</strong> Megatron 自己的 FSDP 实现还在开发中，目标是补上“不想用 TP/PP、但又想要 Megatron 生态”的那部分场景。它能不能和 FSDP2 正面竞争，是 2027 年的一个看点。</p>
+<p><strong>GTP 与更细的切分。</strong> 权重级切分目前还是实验特性。官方在 GB200 NVL72 上用约 280B 的 hybrid Mamba-MoE proxy，在 128 到 3,072 卡上保持了 93% 以上的弱扩展效率。</p>
+<p>如果它稳定下来，“单卡装不下”的边界会再往外推一步。</p>
+<p><strong>异构硬件仍是空白。</strong> 这一点容易被误读。Megatron 配置里经常出现 heterogeneous，但它多指模型结构、层族、模块布局的异构，不是“A100 和 H100 混在一个作业里自动均衡”。</p>
+<p>维护者在 2026 年 1 月明确回复过：所有并行策略仍假设同构 GPU。跨代、跨架构的自动调度，还在框架之外。</p>
+<h2 id="_4">小结</h2>
+<p>Megatron-LM 的七年，可以压缩成一句话：它一直在重新定义“模型可以被切多细”。</p>
+<p>从层内的矩阵，到层与层之间的流水线，到层族，到模块，到单个权重。每往下切一层，可调度的空间就大一分，能榨出的性能也多一分；每往下切一层，配置的复杂度、调试的门槛、对团队的要求也高一分。</p>
+<p>它的护城河不是代码，而是三样东西叠在一起：一套和 NVIDIA 硬件深度咬合的执行栈、一套被全行业当作对照基线的性能数字、一个连竞争对手的芯片都要兼容的接口标准。</p>
+<p>这三样东西，没有一样能靠读一遍 README 学会。</p>
+<p>对大多数团队来说，更现实的问题不是“要不要用 Megatron”，而是“现在这一仗，值不值得为最后 10 个点的 MFU 付出这些工程成本”。</p>
+<p>答案取决于模型规模、卡的数量，以及团队里有没有那个能读懂 <code>pipeline_parallel/schedules.py</code> 的人。</p>
+<h2 id="_5">免责声明</h2>
+<p>本文数据来自 NVIDIA 官方博客、GitHub release notes 与公开技术文档。性能数字为厂商在特定基准条件下的自报结果，不代表所有模型、硬件与配置都能复现。</p>
+<p>框架选型请结合自身集群、模型结构与团队能力评估。</p>
+<h2 id="_6">参考来源</h2>
+<ul>
+<li><a href="https://github.com/NVIDIA/Megatron-LM">NVIDIA/Megatron-LM —— GitHub 仓库主页</a></li>
+<li><a href="https://developer.nvidia.com/blog/setting-a-world-record-for-moe-pre-training-on-nvidia-gb300-nvl72/">NVIDIA 开发者博客 —— Setting a World Record for MoE Pre-Training on NVIDIA GB300 NVL72</a></li>
+<li><a href="https://developer.nvidia.com/blog/nvidia-blackwell-tops-mlperf-training-6-0-with-industry-leading-scale-and-performance/">NVIDIA 开发者博客 —— NVIDIA Blackwell Tops MLPerf Training 6.0</a></li>
+<li><a href="https://github.com/NVIDIA/Megatron-LM/releases/tag/core_v0.19.0">GitHub —— Megatron Core 0.19.0 Release Notes</a></li>
+<li><a href="https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/hybrid-model-migration.html">NVIDIA 文档 —— Migrate from GPTModel to HybridModel</a></li>
+<li><a href="https://docs.nvidia.com/nemo/megatron-bridge/nightly/unified-megatron.html">NVIDIA 文档 —— Unified Megatron-LM</a></li>
+<li><a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge">GitHub —— NVIDIA-NeMo/Megatron-Bridge</a></li>
+<li><a href="https://arxiv.org/abs/1909.08053">arXiv —— Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</a></li>
+<li><a href="https://arxiv.org/abs/2104.04473">arXiv —— Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM</a></li>
+<li><a href="https://developer.nvidia.com/blog/train-generative-ai-models-more-efficiently-with-new-nvidia-megatron-core-functionalities">NVIDIA 开发者博客 —— Train Generative AI Models More Efficiently with New NVIDIA Megatron-Core Functionalities</a></li>
+<li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4">Hugging Face —— NVIDIA Nemotron 3 Ultra 550B-A55B NVFP4</a></li>
+<li><a href="https://www.hiascend.com/document/detail/zh/MindSpeed/2620/productoverview/docs/zh/overview.md">昇腾社区 —— MindSpeed 产品概述</a></li>
+<li><a href="https://miraclefarms.github.io/notes/2026/09/14/megatron-core-year-in-review-model-partitioning">MiracleFarms —— Megatron Core 近一年演进：模型切分走向可编排</a></li>
+<li><a href="https://github.com/NVIDIA/Megatron-LM/issues/9232">GitHub —— Megatron Core 2026 Q4 Roadmap</a></li>
+<li><a href="https://arganzheng.life/megatron-deepspeed-torchtitan-architecture-and-source-guide.html">Arganzheng's Blog —— Megatron-LM、DeepSpeed 与 torchtitan 架构与选型对比</a></li>
+</ul>
+<h2 id="_7">相关阅读</h2>
+<ul>
+<li><a href="../posts/llm-finetuning-framework-comparison-2026.html">大模型微调框架对比：LLaMA-Factory、ms-swift、Unsloth、Axolotl、TRL、TorchTune 怎么选</a></li>
+<li><a href="../posts/llm-inference-framework-comparison-2026.html">大模型推理框架选型2026：vLLM、SGLang、TensorRT-LLM、Ollama、Xinference五大框架怎么选</a></li>
+<li><a href="../posts/moe-post-training-acceleration-nemo-automodel-2026.html">换一行代码提速 3.7 倍：NVIDIA NeMo AutoModel 与 MoE 后训练加速方法实测对比</a></li>
+</ul>
             
             
             <div class="affiliate-box jd">
