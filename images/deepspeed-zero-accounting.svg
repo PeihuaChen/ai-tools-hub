@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f8fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="780" fill="url(#bg1)"/>
+
+  <text x="60" y="88" fill="#111827" font-size="56" font-weight="800">70B 模型在 8 卡上的显存账单</text>
+  <text x="60" y="146" fill="#4b5563" font-size="34">按 16 字节/参数估算，仅模型状态，不含激活值</text>
+
+  <!-- legend -->
+  <g>
+    <rect x="60" y="176" width="26" height="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="96" y="194" fill="#1e3a8a" font-size="30">参数 2 字节</text>
+    <rect x="300" y="176" width="26" height="20" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+    <text x="336" y="194" fill="#155e75" font-size="30">梯度 2 字节</text>
+    <rect x="540" y="176" width="26" height="20" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="576" y="194" fill="#92400e" font-size="30">优化器 12 字节</text>
+  </g>
+
+  <text x="1020" y="230" fill="#6b7280" font-size="30" text-anchor="end">每卡合计</text>
+
+  <!-- row 1: DDP -->
+  <g>
+    <text x="60" y="306" fill="#111827" font-size="36" font-weight="700">数据并行</text>
+    <rect x="250" y="250" width="70" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="320" y="250" width="70" height="56" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+    <rect x="390" y="250" width="412.5" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="596" y="289" fill="#92400e" font-size="30" text-anchor="middle">优化器状态 840GB</text>
+    <text x="1020" y="290" fill="#111827" font-size="36" font-weight="800" text-anchor="end">1120 GB</text>
+  </g>
+
+  <!-- row 2: ZeRO-1 -->
+  <g>
+    <text x="60" y="406" fill="#111827" font-size="36" font-weight="700">ZeRO-1</text>
+    <rect x="250" y="350" width="70" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="320" y="350" width="70" height="56" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+    <rect x="390" y="350" width="51.6" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="1020" y="390" fill="#111827" font-size="36" font-weight="800" text-anchor="end">385 GB</text>
+  </g>
+
+  <!-- row 3: ZeRO-2 -->
+  <g>
+    <text x="60" y="506" fill="#111827" font-size="36" font-weight="700">ZeRO-2</text>
+    <rect x="250" y="450" width="70" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="320" y="450" width="8.6" height="56" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+    <rect x="328.6" y="450" width="51.6" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="1020" y="490" fill="#111827" font-size="36" font-weight="800" text-anchor="end">263 GB</text>
+  </g>
+
+  <!-- row 4: ZeRO-3 -->
+  <g>
+    <text x="60" y="606" fill="#111827" font-size="36" font-weight="700">ZeRO-3</text>
+    <rect x="250" y="550" width="8.6" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="258.6" y="550" width="8.6" height="56" fill="#cffafe" stroke="#0e7490" stroke-width="2"/>
+    <rect x="267.2" y="550" width="51.6" height="56" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="1020" y="590" fill="#111827" font-size="36" font-weight="800" text-anchor="end">140 GB</text>
+  </g>
+
+  <!-- 80GB line -->
+  <line x1="289.3" y1="212" x2="289.3" y2="620" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="8"/>
+  <text x="289.3" y="656" fill="#b91c1c" font-size="30" font-weight="700">单卡 80GB 上限</text>
+
+  <text x="60" y="706" fill="#111827" font-size="34">四根柱子全部越过红线：ZeRO-3 仍要 140GB/卡。</text>
+  <text x="60" y="750" fill="#4b5563" font-size="34">只靠 ZeRO 装不下 70B，还得加卡或卸载。</text>
+</svg>

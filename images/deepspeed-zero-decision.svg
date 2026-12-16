@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="880" viewBox="0 0 1080 880">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f8fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="880" fill="url(#bg3)"/>
+
+  <text x="60" y="88" fill="#111827" font-size="56" font-weight="800">2026 年怎么选：四个判断</text>
+  <text x="60" y="146" fill="#4b5563" font-size="34">从显存、机器数量、模型结构三个维度往下走</text>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="60" y="190" width="470" height="120" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="84" y="246" fill="#111827" font-size="36" font-weight="700">装得下吗？</text>
+    <text x="84" y="290" fill="#6b7280" font-size="30">7B–30B，单机或少量节点</text>
+    <line x1="540" y1="250" x2="574" y2="250" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="584,250 572,243 572,257" fill="#94a3b8"/>
+    <rect x="590" y="190" width="430" height="120" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+    <text x="614" y="248" fill="#15803d" font-size="36" font-weight="800">FSDP2</text>
+    <text x="614" y="292" fill="#166534" font-size="30">PyTorch 原生，默认选择</text>
+  </g>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="60" y="340" width="470" height="120" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="84" y="396" fill="#111827" font-size="36" font-weight="700">装不下，机器又少？</text>
+    <text x="84" y="440" fill="#6b7280" font-size="30">1–2 台，70B 级模型</text>
+    <line x1="540" y1="400" x2="574" y2="400" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="584,400 572,393 572,407" fill="#94a3b8"/>
+    <rect x="590" y="340" width="430" height="120" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="614" y="398" fill="#1d4ed8" font-size="36" font-weight="800">ZeRO-3 + CPU 卸载</text>
+    <text x="614" y="442" fill="#1e40af" font-size="30">半速换容量</text>
+  </g>
+
+  <!-- row 3 -->
+  <g>
+    <rect x="60" y="490" width="470" height="120" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="84" y="546" fill="#111827" font-size="36" font-weight="700">CPU 内存也不够？</text>
+    <text x="84" y="590" fill="#6b7280" font-size="30">或序列长到激活爆炸</text>
+    <line x1="540" y1="550" x2="574" y2="550" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="584,550 572,543 572,557" fill="#94a3b8"/>
+    <rect x="590" y="490" width="430" height="120" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="614" y="548" fill="#6d28d9" font-size="36" font-weight="800">NVMe 卸载 / Ulysses</text>
+    <text x="614" y="592" fill="#5b21b6" font-size="30">再降一个量级</text>
+  </g>
+
+  <!-- row 4 -->
+  <g>
+    <rect x="60" y="640" width="470" height="120" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+    <text x="84" y="696" fill="#111827" font-size="36" font-weight="700">70B+ 预训练？</text>
+    <text x="84" y="740" fill="#6b7280" font-size="30">或超大 MoE 集群</text>
+    <line x1="540" y1="700" x2="574" y2="700" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="584,700 572,693 572,707" fill="#94a3b8"/>
+    <rect x="590" y="640" width="430" height="120" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="614" y="698" fill="#b45309" font-size="36" font-weight="800">Megatron-LM</text>
+    <text x="614" y="742" fill="#92400e" font-size="30">3D 并行，改模型代码</text>
+  </g>
+
+  <text x="60" y="812" fill="#4b5563" font-size="30">RL 后训练另算：verl 用 FSDP2 / Megatron，</text>
+  <text x="60" y="852" fill="#4b5563" font-size="30">OpenRLHF 仍把 DeepSpeed 当训练底座。</text>
+</svg>

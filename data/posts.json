@@ -1,6 +1,25 @@
 {
-  "total": 232,
+  "total": 233,
   "posts": [
+    {
+      "slug": "opentelemetry-kubernetes-observability-standard-2026",
+      "title": "仅次于 Kubernetes：OpenTelemetry 凭什么成为可观测性事实标准",
+      "date": "2026-12-17",
+      "category": "AI开发平台",
+      "description": "OpenTelemetry于2026年5月从CNCF毕业，项目速度在240多个云原生项目中仅次于Kubernetes。本文拆解它凭什么成为事实标准：四信号、Collector管线与语义约定，并揭示标准统一后依然存在的成本与断链难题。",
+      "keywords": [
+        "OpenTelemetry",
+        "可观测性",
+        "CNCF",
+        "OTLP",
+        "分布式追踪",
+        "GenAI可观测性"
+      ],
+      "read_time": "14 分钟",
+      "word_count": 9061,
+      "view_count": 0,
+      "created_at": "2026-12-16 12:57:06"
+    },
     {
       "slug": "megatron-lm-3d-parallel-to-hybridmodel-2026",
       "title": "从 3D 并行到 HybridModel：Megatron-LM 七年演进与它的真正壁垒",

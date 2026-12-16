@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 1080 780">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f8fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="780" fill="url(#bg2)"/>
+
+  <text x="60" y="88" fill="#111827" font-size="56" font-weight="800">跨节点通信：3M 变成 0.75M</text>
+  <text x="60" y="146" fill="#4b5563" font-size="34">以模型大小 M 为单位，只统计跨节点流量</text>
+
+  <!-- legend -->
+  <g>
+    <rect x="60" y="176" width="26" height="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="96" y="194" fill="#1e3a8a" font-size="30">前向 gather</text>
+    <rect x="300" y="176" width="26" height="20" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="336" y="194" fill="#5b21b6" font-size="30">反向 gather</text>
+    <rect x="540" y="176" width="26" height="20" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="576" y="194" fill="#92400e" font-size="30">梯度 scatter</text>
+  </g>
+
+  <!-- row 1: ZeRO-3 -->
+  <g>
+    <text x="60" y="318" fill="#111827" font-size="40" font-weight="800">ZeRO-3</text>
+    <rect x="300" y="260" width="206.7" height="90" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="506.7" y="260" width="206.7" height="90" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <rect x="713.4" y="260" width="206.6" height="90" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="403.3" y="318" fill="#1e3a8a" font-size="36" font-weight="700" text-anchor="middle">1M</text>
+    <text x="610" y="318" fill="#5b21b6" font-size="36" font-weight="700" text-anchor="middle">1M</text>
+    <text x="816.7" y="318" fill="#92400e" font-size="36" font-weight="700" text-anchor="middle">1M</text>
+    <text x="1020" y="318" fill="#111827" font-size="40" font-weight="800" text-anchor="end">3M</text>
+  </g>
+
+  <text x="60" y="390" fill="#4b5563" font-size="32">每步三次集合通信，每次搬一个 M</text>
+
+  <!-- row 2: ZeRO++ -->
+  <g>
+    <text x="60" y="528" fill="#111827" font-size="40" font-weight="800">ZeRO++</text>
+    <rect x="300" y="470" width="103.3" height="90" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="411.3" y="470" width="51.7" height="90" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <line x1="407.3" y1="462" x2="407.3" y2="570" stroke="#6d28d9" stroke-width="2.5" stroke-dasharray="7"/>
+    <text x="407.3" y="450" fill="#5b21b6" font-size="34" font-weight="700" text-anchor="middle">0</text>
+    <line x1="351.7" y1="564" x2="330" y2="596" stroke="#94a3b8" stroke-width="2"/>
+    <text x="330" y="630" fill="#1e3a8a" font-size="34" font-weight="700" text-anchor="middle">0.5M</text>
+    <line x1="437.2" y1="564" x2="470" y2="596" stroke="#94a3b8" stroke-width="2"/>
+    <text x="470" y="630" fill="#92400e" font-size="34" font-weight="700" text-anchor="middle">0.25M</text>
+    <text x="1020" y="528" fill="#111827" font-size="40" font-weight="800" text-anchor="end">0.75M</text>
+  </g>
+
+  <text x="60" y="690" fill="#4b5563" font-size="32">qwZ 压到 0.5M · hpZ 消掉反向 · qgZ 压到 0.25M</text>
+  <text x="60" y="746" fill="#111827" font-size="34" font-weight="700">跨节点流量只剩四分之一，384 卡实测最高 2.16 倍</text>
+</svg>
