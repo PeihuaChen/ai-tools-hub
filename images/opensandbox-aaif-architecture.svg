@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="820" viewBox="0 0 1080 820">
+  <rect width="1080" height="820" fill="#f7f8fa"/>
+
+  <text x="54" y="76" fill="#111827" font-size="58" font-weight="700">OpenSandbox 的三层架构</text>
+  <text x="54" y="126" fill="#4b5563" font-size="34">编排、执行、出站各管一段，后端可替换</text>
+
+  <rect x="48" y="200" width="310" height="420" rx="16" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <rect x="48" y="200" width="310" height="8" rx="4" fill="#1d4ed8"/>
+  <text x="76" y="252" fill="#1d4ed8" font-size="32" font-weight="600">01</text>
+  <text x="76" y="306" fill="#111827" font-size="42" font-weight="700">生命周期编排</text>
+  <line x1="76" y1="330" x2="330" y2="330" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="76" y="382" fill="#4b5563" font-size="32">FastAPI 服务</text>
+  <text x="76" y="426" fill="#4b5563" font-size="32">Docker</text>
+  <text x="76" y="470" fill="#4b5563" font-size="32">Kubernetes</text>
+  <text x="76" y="514" fill="#4b5563" font-size="32">Fast Sandbox</text>
+  <text x="76" y="574" fill="#1d4ed8" font-size="32" font-weight="600">创建 · 暂停 · 销毁</text>
+
+  <rect x="385" y="200" width="310" height="420" rx="16" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <rect x="385" y="200" width="310" height="8" rx="4" fill="#0e7490"/>
+  <text x="413" y="252" fill="#0e7490" font-size="32" font-weight="600">02</text>
+  <text x="413" y="306" fill="#111827" font-size="42" font-weight="700">数据面执行</text>
+  <line x1="413" y1="330" x2="667" y2="330" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="413" y="382" fill="#4b5563" font-size="32">execd 守护进程</text>
+  <text x="413" y="426" fill="#4b5563" font-size="32">命令 · 文件</text>
+  <text x="413" y="470" fill="#4b5563" font-size="32">工作负载端口</text>
+  <text x="413" y="514" fill="#4b5563" font-size="32">入口网关</text>
+  <text x="413" y="574" fill="#0e7490" font-size="32" font-weight="600">直连沙箱不绕控制面</text>
+
+  <rect x="722" y="200" width="310" height="420" rx="16" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <rect x="722" y="200" width="310" height="8" rx="4" fill="#6d28d9"/>
+  <text x="750" y="252" fill="#6d28d9" font-size="32" font-weight="600">03</text>
+  <text x="750" y="306" fill="#111827" font-size="42" font-weight="700">出站安全</text>
+  <line x1="750" y1="330" x2="1004" y2="330" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="750" y="382" fill="#4b5563" font-size="32">逐沙箱出口策略</text>
+  <text x="750" y="426" fill="#4b5563" font-size="32">默认拒绝白名单</text>
+  <text x="750" y="470" fill="#4b5563" font-size="32">Credential Vault</text>
+  <text x="750" y="514" fill="#4b5563" font-size="32">入口网关</text>
+  <text x="750" y="574" fill="#6d28d9" font-size="32" font-weight="600">管连哪里与身份</text>
+
+  <rect x="48" y="668" width="984" height="88" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="72" y="722" fill="#1d4ed8" font-size="32" font-weight="600">统一 SDK：Python · Java/Kotlin · TS · C# · Go · CLI · MCP</text>
+</svg>

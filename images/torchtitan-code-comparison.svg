@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620">
+  <defs>
+    <linearGradient id="bgc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f8fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="620" fill="url(#bgc)"/>
+
+  <text x="60" y="88" fill="#111827" font-size="58" font-weight="800">13 倍的代码差距</text>
+  <text x="60" y="142" fill="#4b5563" font-size="32">核心代码行数 · 越短越轻</text>
+
+  <text x="1020" y="120" fill="#15803d" font-size="60" font-weight="800" text-anchor="end">7K</text>
+  <text x="1020" y="160" fill="#6b7280" font-size="30" text-anchor="end">TorchTitan</text>
+
+  <!-- row: TorchTitan -->
+  <text x="60" y="232" fill="#15803d" font-size="34" font-weight="700">TorchTitan</text>
+  <rect x="60" y="252" width="60" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="136" y="285" fill="#15803d" font-size="34" font-weight="800">7K 行</text>
+
+  <!-- row: Megatron-LM -->
+  <text x="60" y="368" fill="#1d4ed8" font-size="34" font-weight="700">Megatron-LM</text>
+  <rect x="60" y="388" width="460" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="536" y="421" fill="#1d4ed8" font-size="34" font-weight="800">93K 行</text>
+
+  <!-- row: DeepSpeed -->
+  <text x="60" y="504" fill="#6d28d9" font-size="34" font-weight="700">DeepSpeed</text>
+  <rect x="60" y="524" width="466" height="46" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="542" y="557" fill="#6d28d9" font-size="34" font-weight="800">94K 行</text>
+
+  <text x="60" y="600" fill="#6b7280" font-size="30">数据来自 TorchTitan 论文：核心 7K／9K、93K／269K、94K／194K</text>
+</svg>

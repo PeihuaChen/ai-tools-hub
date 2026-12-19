@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="383" viewBox="0 0 900 383">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a1e"/>
+      <stop offset="1" stop-color="#161638"/>
+    </linearGradient>
+    <linearGradient id="topbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="botbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f97316"/>
+      <stop offset="0.5" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="sub" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="383" fill="url(#bg)"/>
+  <rect width="900" height="383" fill="url(#grid)"/>
+  <rect width="900" height="4" fill="url(#topbar)"/>
+  <rect y="379" width="900" height="4" fill="url(#botbar)"/>
+
+  <rect x="48" y="42" width="266" height="30" rx="6" fill="none" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="64" y="62" fill="#67e8f9" font-size="14" font-weight="600" letter-spacing="0.5">AI 行业观察 · Agent 沙箱</text>
+
+  <circle cx="838" cy="57" r="24" fill="none" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.4"/>
+  <text x="838" y="64" fill="#c4b5fd" font-size="20" font-weight="700" text-anchor="middle">26</text>
+
+  <text x="48" y="128" fill="#ffffff" font-size="31" font-weight="800">首个进入 AAIF 的中国项目</text>
+  <text x="48" y="168" fill="#ffffff" font-size="31" font-weight="800">OpenSandbox 的沙箱野心</text>
+
+  <text x="48" y="204" fill="url(#sub)" font-size="18" font-weight="600">统一协议 · 三层架构 · 65 毫秒真相</text>
+
+  <text x="48" y="244" fill="#67e8f9" font-size="13" font-weight="500">▸ 从 alibaba 到 AAIF：一张身份证的三次改写</text>
+  <text x="48" y="266" fill="#fdba74" font-size="13" font-weight="500">▸ 65 毫秒是热路径，不等于冷启动可用</text>
+  <text x="48" y="288" fill="#c4b5fd" font-size="13" font-weight="500">▸ Credential Vault：真凭证不进沙箱</text>
+
+  <g font-size="12" font-weight="500">
+    <rect x="48" y="312" width="104" height="26" rx="13" fill="none" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="100" y="329" fill="#a5f3fc" text-anchor="middle">OpenSandbox</text>
+    <rect x="160" y="312" width="52" height="26" rx="13" fill="none" stroke="#6366f1" stroke-opacity="0.5"/>
+    <text x="186" y="329" fill="#c7d2fe" text-anchor="middle">AAIF</text>
+    <rect x="220" y="312" width="116" height="26" rx="13" fill="none" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="278" y="329" fill="#e9d5ff" text-anchor="middle">Firecracker</text>
+    <rect x="344" y="312" width="52" height="26" rx="13" fill="none" stroke="#f97316" stroke-opacity="0.5"/>
+    <text x="370" y="329" fill="#fed7aa" text-anchor="middle">E2B</text>
+    <rect x="404" y="312" width="76" height="26" rx="13" fill="none" stroke="#ec4899" stroke-opacity="0.5"/>
+    <text x="442" y="329" fill="#fbcfe8" text-anchor="middle">自托管</text>
+  </g>
+
+  <g transform="translate(628,110)">
+    <rect x="0" y="0" width="210" height="188" rx="10" fill="none" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="14" y="22" fill="#8b93f8" font-size="11">生命周期编排</text>
+    <rect x="14" y="34" width="182" height="46" rx="7" fill="#22d3ee" fill-opacity="0.08" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.3"/>
+    <text x="105" y="63" fill="#a5f3fc" font-size="12" text-anchor="middle">创建 · 暂停 · 销毁</text>
+    <text x="14" y="100" fill="#8b93f8" font-size="11">数据面执行</text>
+    <rect x="14" y="112" width="182" height="40" rx="7" fill="#a855f7" fill-opacity="0.08" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.3"/>
+    <text x="105" y="137" fill="#e9d5ff" font-size="12" text-anchor="middle">execd · 命令 · 文件</text>
+    <text x="14" y="170" fill="#8b93f8" font-size="11">出站安全 · 出口策略 + Vault</text>
+  </g>
+
+  <line x1="48" y1="352" x2="852" y2="352" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="48" y="370" fill="#64748b" font-size="11">18.5k star · 5 语言 SDK · 首个中国主导 AAIF 项目</text>
+  <text x="852" y="370" fill="#475569" font-size="11" text-anchor="end">AI 行业观察</text>
+</svg>

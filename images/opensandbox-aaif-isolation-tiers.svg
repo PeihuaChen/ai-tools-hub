@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="820" viewBox="0 0 1080 820">
+  <rect width="1080" height="820" fill="#f7f8fa"/>
+
+  <text x="54" y="76" fill="#111827" font-size="56" font-weight="700">四档隔离：强度与速度此消彼长</text>
+  <text x="54" y="126" fill="#4b5563" font-size="34">65 毫秒只属于最上档的预热热路径</text>
+
+  <rect x="54" y="180" width="972" height="118" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <rect x="54" y="180" width="10" height="118" rx="5" fill="#6d28d9"/>
+  <text x="90" y="228" fill="#111827" font-size="42" font-weight="700">Firecracker 微虚机</text>
+  <text x="90" y="274" fill="#4b5563" font-size="32">独立内核 · 需裸金属 KVM</text>
+  <rect x="758" y="214" width="250" height="50" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="883" y="248" fill="#6d28d9" font-size="32" font-weight="600" text-anchor="middle">强隔离 · 快</text>
+
+  <rect x="54" y="316" width="972" height="118" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <rect x="54" y="316" width="10" height="118" rx="5" fill="#1d4ed8"/>
+  <text x="90" y="364" fill="#111827" font-size="42" font-weight="700">Kata 轻量虚拟机</text>
+  <text x="90" y="410" fill="#4b5563" font-size="32">独立内核 · 需 KVM</text>
+  <rect x="758" y="350" width="250" height="50" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="883" y="384" fill="#1d4ed8" font-size="32" font-weight="600" text-anchor="middle">强隔离 · 秒级</text>
+
+  <rect x="54" y="452" width="972" height="118" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <rect x="54" y="452" width="10" height="118" rx="5" fill="#0e7490"/>
+  <text x="90" y="500" fill="#111827" font-size="42" font-weight="700">gVisor 用户态内核</text>
+  <text x="90" y="546" fill="#4b5563" font-size="32">拦截系统调用 · 中等开销</text>
+  <rect x="758" y="486" width="250" height="50" rx="12" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="883" y="520" fill="#0e7490" font-size="32" font-weight="600" text-anchor="middle">折中档 · 秒级</text>
+
+  <rect x="54" y="588" width="972" height="118" rx="14" fill="#f8fafc" stroke="#d9e2ec" stroke-width="2"/>
+  <rect x="54" y="588" width="10" height="118" rx="5" fill="#b45309"/>
+  <text x="90" y="636" fill="#111827" font-size="42" font-weight="700">runc 容器（默认）</text>
+  <text x="90" y="682" fill="#4b5563" font-size="32">共享宿主机内核</text>
+  <rect x="758" y="622" width="250" height="50" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="883" y="656" fill="#b45309" font-size="32" font-weight="600" text-anchor="middle">共享内核 · 最快</text>
+
+  <text x="54" y="766" fill="#6b7280" font-size="32">没有 KVM 时，只能回落到最下面这档容器</text>
+</svg>
